@@ -1,0 +1,39 @@
+﻿# CombatFinRiskAfrica data dictionary
+
+## Xente | Uganda
+
+[Provider](https://zindi.world/competitions/xente-fraud-detection-challenge/data).
+Source definitions from Xente_Variable_Definitions.csv in the private archive.
+Competition terms restrict redistribution. Keep files private. One payment
+event per TransactionId. The labelled training file covers November 2018
+to February 2019. The quality report uses only events before January 23 UTC.
+
+| Field | Meaning and baseline use |
+|---|---|
+| TransactionId | Unique event key for alignment only |
+| BatchId | Processing batch. Excluded because assignment time is unclear |
+| AccountId | Account identifier. Excluded because links span multiple customers |
+| SubscriptionId | Subscription identifier. Excluded pending relationship checks |
+| CustomerId | Groups prior observations only. Never an input category |
+| CurrencyCode | UGX. Validate units only |
+| CountryCode | 256. Validate geographic code only |
+| ProviderId | Item provider. Defer until routing time is known |
+| ProductId | Purchased item. Defer to a separate incremental comparison |
+| ProductCategory | Product group. Defer alongside product ID |
+| ChannelId | Customer channel. Defer pending availability checks |
+| Amount | Signed UGX. Use magnitude and negative-sign indicator |
+| Value | Documented absolute amount. Exclude due to discrepancies |
+| TransactionStartTime | UTC event start. Use for hour, weekday and strictly earlier activity |
+| PricingStrategy | Merchant pricing class. Exclude until timing is clear |
+| FraudResult | Provider flag, 1 fraud and 0 unflagged. Outcome only. Adjudication and reporting delay undocumented |
+
+[Quality audit](../reports/xente_quality.md) and [timing protocol](../reports/split_feasibility.md).
+All feature eligibility assumes customer, amount and event time are visible at start.
+
+## SuperLender | separate credit study
+
+[Provider](https://zindi.world/competitions/data-science-nigeria-challenge-1-loan-default-prediction/data).
+Likely Nigerian, unconfirmed. Competition restrictions apply. One repeat
+loan per systemloanid, grouped by customerid. July 2017 application times
+have no documented timezone. Good means settled on time and Bad means late.
+Approval plus term in days is a timing proxy only. Training remains on hold.

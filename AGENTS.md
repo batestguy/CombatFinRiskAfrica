@@ -1,0 +1,72 @@
+﻿# CombatFinRiskAfrica
+
+An End-to-End Credit Risk and Fraud Decisioning Platform for African Fintech
+
+## Start and finish
+
+Read this guide and `Naija Fintech Project.txt` before substantial work.
+Check sections 00 and 17–19. Resume at the first unverified gate. Preserve
+owner changes. Before finishing, update status, checks, evidence, failures,
+open questions and next action. Distinguish proposals from decisions.
+
+## Evidence and privacy
+
+Keep SuperLender repeat-loan lateness separate from Xente payment fraud.
+Nigerian origin is inferred for SuperLender. Xente is Ugandan. Never link
+identities across sources. Use genuine records for primary evaluation.
+Use labelled synthetic examples for tests and public demonstrations.
+Keep restricted files, personal data and sensitive logs private. Keep
+credentials outside the workspace. Review publication rights by artifact.
+
+Document country, dates, units, licence, source, keys and label generation
+in `docs/data_dictionary.md`. Cite primary sources and record uncertainty.
+Never invent metrics, prevented losses, regulatory obligations or compliance.
+
+## Validation
+
+Use only facts available at decision time. Test future events, missing
+history, duplicate keys, schema changes and join cardinality. Split by
+time with mature training labels. Fit transformations on training data.
+Freeze thresholds before final evaluation. Report baselines, periods,
+uncertainty, customer concentration and failed experiments. Obtain
+independent review of consequential modelling choices. Withhold performance
+claims when timing or sample size prevents credible validation.
+
+## Development
+
+Keep bronze, silver and gold in `dbt_project/models/`. Separate
+`src/models/credit/` and `src/models/fraud/`. Keep rules and cases in
+`src/serving/`, evaluations in `reports/` and limitations in `model_cards/`.
+Use four spaces in Python and descriptive snake_case names. Pin versions
+and record seeds. Name tests `tests/test_*.py` and functions `test_*`.
+
+Run the archive audit privately with `python scripts/inspect_zindi.py`.
+Once implemented, run from the root:
+
+- `python -m pytest -q`
+- `dbt build --project-dir dbt_project --profiles-dir dbt_project`
+- `python -m uvicorn src.serving.api:app --reload`
+
+Trace scoring through policy, case, deadline and human disposition.
+Verify replay, retry safety and offline fallback.
+
+## Risk Intelligence Copilot
+
+Follow the final workflow in section 00 and controls in sections 05 and 11.
+Use hosted DeepSeek Flash through LangChain. Reserve LangGraph for
+investigations with human review. Avoid local language models. Start
+regulatory RAG with PostgreSQL full-text search. Cite reviewed clauses
+and abstain without evidence. Validate Pydantic outputs against source
+facts. Keep tools read-only and scoring independent. Require human review
+before sending notices.
+
+Use synthetic hosted cases and cleared public excerpts only. Mock calls
+in CI. Default spend is zero. Require explicit budget approval, cap usage,
+log costs and fall back to templates. Evaluate 100 held-out questions.
+Report live and mocked results separately.
+
+## Contributions
+
+Use short imperative commits. In pull requests link related issues,
+summarize changes and checks, and report baseline and metric changes
+with evaluation dates. Verify phase gates before advancing.

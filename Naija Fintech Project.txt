@@ -1,0 +1,798 @@
+CombatFinRiskAfrica: An End-to-End Credit Risk and Fraud Decisioning Platform for African Fintech
+
+MASTER PROJECT PLAN
+
+00. Project Status and Current Priorities
+
+PROJECT STATUS | 2026-12-20
+Current phase       Phase 0
+Current activity    Xente quality audit complete. Exploratory ranking next.
+Overall status      Research in progress
+Credit dataset      SuperLender selected for local study. Likely Nigeria.
+Fraud dataset       Xente selected for local study. Uganda.
+Development         Archive audit complete. Models and service unbuilt.
+
+AI delivery         Risk Intelligence Copilot planned. Paid use disabled.
+
+FINAL WORKFLOW | delivery order
+0. Check outcome timing independently for each study. Record go or hold
+   with dated feasibility tables (sections 08 and 12).
+1. Build shared validation and decision-time features. Evaluate credit if
+   mature outcomes permit. Otherwise deliver the timing audit.
+2. Compare fraud strategies at fixed capacity. Build the API, analyst queue,
+   evidence timeline, retry protection, human override and replay.
+3. Add monitoring, scenario reports and reviewed policy sources. Build the
+   Copilot on those outputs. Test offline first. Run hosted evaluation only
+   with approval. Package the five-minute demo and section 16 evidence.
+Distinguish measured, simulated and blocked results for each study.
+
+NEXT PRIORITIES
+[x] Inspect NBS repayment fields and Kenyan workbook (see 18).
+[x] Search Nigerian loan and fraud sources and review Xente sharing rules.
+[x] Check SuperLender target, time fields and public terms [14,16].
+[x] Trace [13] to simulator [19]. Exclude from primary modelling.
+[x] Test whether mature credit outcomes and fraud labels support forward validation.
+[x] Record separate geographies for the two selected studies.
+
+At session start read AGENTS.md and this plan. Review sections 03–04 and
+17–19 before repeating searches. Resume from the last verified milestone.
+At close update status, checklists, results, sources, open issues and next
+action. Date decisions and explain why. Keep proposals separate.
+
+01. Project Vision and Objectives
+
+A risk analyst has more alerts than review slots. Which cases should they
+inspect first, what evidence supports each flag and what changes if review
+capacity falls? A reviewer should be able to answer all three in five minutes.
+
+Build one review workspace with two independent studies. Lead with Xente
+fraud triage. Use SuperLender to demonstrate how missing outcome dates
+limit claims about late repayment. A credit score never changes a payment
+decision. Neither study establishes performance across Africa.
+
+The signature demonstration replays one decision from versioned evidence.
+Compare the model against simple rules at the same workload. Record a
+human override, retry the original request and show that only one case
+exists. Disable the AI provider and demonstrate identical scores and actions.
+
+02. Project Scope and Exclusions
+
+Keep the core prototype runnable offline. Live calls are opt-in. The Copilot is planned. The six-week target is provisional.
+Re-estimate after Phase 0, including time spent finding data. Weeks below
+are indicative development windows. Verify gates by study. A blocked credit study need not delay valid fraud work.
+For any blocked model, require a reviewed feasibility report and safe demo
+in place of model-dependent tasks. Keep promotion explicitly blocked.
+Deliver a scoped prototype only. Never mark an unrun model test passed.
+Exclude Feast, deep credit models, graph neural networks, autoencoders,
+live switching, production challengers, Prometheus/Grafana, open-ended
+retrieval, autonomous underwriting, full ICAAP and sub-100 ms promises.
+Do not assume open-banking access or certify compliance.
+
+03. Research Findings and Evidence
+
+Design rationale | 2026-12-20
+- Paystack describes evidence collection and time limits for disputes [28].
+  Borrow its evidence timeline pattern. Dispute deadlines do not define
+  fraud policy. Stripe Radar illustrates prioritized manual reviews [29].
+- The fraud handbook ties evaluation to investigator capacity [30] and
+  separates training from testing when labels arrive late [31]. Report
+  fraud found per review budget, with customer-level sensitivity.
+- Google highlights training and serving discrepancies [32]. Compare the
+  same fixture through historical features and the scoring service.
+- Stripe documents safe retries [33]. Require one decision and one case
+  even when a client retries after a timeout.
+- OWASP describes risks of overly powerful assistants [34]. The service
+  controls tool permissions. Demonstrate a refused action and a safe fallback.
+
+These are design precedents. No measured improvements are claimed.
+Local inspection (section 18) found 193 positive payments
+across 54 Xente customers. Five account for 87 positives. Only 335 credit
+loans would fall due by the final application under the stated assumption.
+The NBS credit module and World Bank enterprise survey support context.
+Neither supplies the missing dated loan performance series.
+
+04. Dataset Register
+
+Numbers link to section 19. Each entry gives origin, period, sample,
+authenticity, target, limitations, verification and decision. Licence and
+access are pending for EVERY entry unless specified. Unknown counts
+require inspection. Report series have no individual prediction target.
+
+[1] NBS household credit survey lead | Nigeria, 2018–19 NLSS credit
+    module. Official survey, self-reported borrowing.
+    6,673 cases in F72. Full repayment and amount, no due date. Context only.
+[2] SACCO lending | Kenya, Jan 2015–Apr 2025 reported, 4,850 rows. Depositor reports
+    anonymized women entrepreneurs’ loans. CC BY 4.0 (attribute Maurice Wanyonyi, cite [2] and note changes).
+    90+ days overdue or write-off. No dates in workbook. See 18.
+[3] Xente | Uganda, ~140,000 transactions, Nov 2018–Mar 2019. Company challenge data.
+    Check fraud flag adjudication and label delay. Challenge identified.
+    FraudResult target. No public redistribution. Research review [17–18].
+[4] World Bank SME research lead | Nigeria, April 2014–February 2015,
+    2,676 establishments [20]. Official enterprise survey. Check financing questions
+    and SME subset. Older cross-section. Supporting research only.
+[5] UCI card clients | Taiwan, 2005, 30,000 reported clients. Repository
+    describes next-month default. CC BY 4.0 per UCI. Single
+    outcome cohort limits time splits. International benchmark only.
+[6] NIBSS fraud reports | Nigeria, 2023 annual aggregates [12].
+    Official industry commentary located. Report located. Before use,
+    verify aggregate loss definitions. Industry context only.
+[7] CBN financial stability reports | Nigeria, December 2025 edition,
+    aggregate coverage to check. Official publication. Review macro and
+    loan quality series for scenario inputs. Economic context only.
+[8] Electric Sheep datasets | Nigeria-themed listing, underlying origin,
+    period and size unverified. Check synthetic or rule-generated labels
+    and any default/fraud fields before demos. Excluded from primary models.
+
+[13] Nigerian fraud study | Nigeria, 2023. One million simulated
+     transactions based on NIBSS statistics. Methods p.122 and limitations
+     p.129 confirm simulation [19]. Excluded from primary modelling.
+[14] SuperLender | DSN challenge. Country unconfirmed. 4,368 labelled July 2017 loans. Good=1 on time, Bad=0 late. Confirm source, exact cutoff
+     and rights before use. Challenge branding cannot establish geography.
+[15] ULB card fraud | Europe, September 2013, 284,807 transactions,
+     492 frauds reported. Anonymized card records, Class target. Two days,
+     insufficient for long-term testing. Kaggle lists Open Database and Database Contents licences. Benchmark only.
+
+[21] African Credit Scoring Challenge | Kenya train/test and Ghana test.
+     Default target. Sample, dates, provenance, definition and usage rights
+     require verification. Optional international comparison only.
+
+05. Technical Architecture
+
+Build one modular Python service with a small analyst interface. Use a
+single deployment until measurements justify separate services.
+
+PRIVATE STUDY
+  Immutable inputs → contract checks → bronze → silver → as-of gold
+  → time windows → baseline and challenger → evaluation → versioned model
+PUBLIC DEMO
+  Labelled synthetic fixtures → same feature and policy interfaces
+  → separate repayment or payment scorer → rules → decision record
+  → ranked case queue → human review → append-only case history
+  → approved evidence → read-only assistant → checked draft or template
+
+The public demo runs offline with safe fixtures and a deterministic demo
+scorer. Display a persistent demo label. Keep every empirical claim in a
+separate evidence report. Use one interface for offline and online features.
+Open banking is an adapter design only.
+
+Decision record
+Store decision ID, event time, knowledge cutoff, feature snapshot reference,
+data/model/policy versions, score, threshold, reason codes, action and time.
+Store sensitive snapshots privately. Record reviewer, action, rationale and
+timestamp as new events. Never overwrite the initial decision. Freeze clock
+and versions for replay. A policy experiment writes a comparison only.
+
+Service contracts
+POST /score accepts a typed credit OR payment request and a retry key.
+Return the original result for identical retries. Reject conflicting payloads.
+Commit the decision and any required case together. Fail closed on invalid
+inputs. Route unavailable scoring to manual review with an explicit reason.
+GET /case/{id}/status returns state and deadline. Permit only an authorized
+reviewer to change disposition. Verify cross-case access denial.
+Separate API response latency, queue delay and time to disposition.
+
+Analyst workspace
+1. Queue with capacity control, threshold, alert count, reason and deadline.
+2. Case detail with event timeline, evidence, explanation, human override
+   and replay. Distinguish model contributions from policy rule hits.
+3. Evaluation view with baseline comparison, date ranges, sample counts,
+   label-delay assumptions and uncertainty. Show unavailable metrics as such.
+4. Separate credit view showing prior repayments known at application and
+   excluded future events. Test empty, loading, error and keyboard states.
+
+Risk Intelligence Copilot | one read-only assistant
+
+Streamlit question → FastAPI authorization and case scope → LangChain
+tool selection → approved evidence → hosted DeepSeek Flash draft →
+Pydantic schema checks → independent fact verification → human review.
+Only the risk service computes numbers, scores, policy actions and reasons.
+No assistant writes to cases, sends notices, changes decisions or runs SQL.
+
+Use LangChain for straightforward questions [27]. Reserve LangGraph [35]
+for investigations that pause for human review. Retrieve scoped evidence,
+check activity, assemble model reasons and policy hits, validate the draft,
+then pause. Resume only with authorized reviewer input. Keep minimal
+workflow state separate from the original decision record.
+
+Six capabilities and evidence
+1. Credit: explain late repayment risk using known history and approved reasons.
+2. Fraud: prepare an investigation brief using the event timeline.
+3. Portfolio: compare precomputed review budgets and workload.
+4. Stress: explain scenario changes and their assumptions.
+5. Monitoring: summarize dated drift and outcome quality reports.
+6. Regulation: retrieve reviewed clauses and cite their scope.
+Draft notices and executive summaries from these facts. Human approval
+is required before any external use. Never claim regulatory compliance.
+
+Regulatory retrieval-augmented generation (RAG)
+Start with PostgreSQL full-text search over approved versions of section 13
+sources, policies and model cards. Filter by jurisdiction, date and access.
+Treat retrieved text as evidence only. Cite title, version, clause or page
+and source link. Abstain if sources conflict or evidence is missing.
+Consider vectors only if a separate development set shows retrieval gains.
+
+Resource and cost controls
+No local language models, fine-tuning or multi-agent deployment. Run services
+on demand. Cache only non-sensitive results by access scope and version.
+Use synthetic hosted cases and synthetic tool results plus cleared public
+excerpts only. Never send private records, identifiers or keys. Keep secrets
+outside the repository. Disable external tracing of prompts and responses.
+Keep scoring offline. Use fixed templates for missing credentials, invalid
+responses, timeouts, provider failures or budget exhaustion.
+Default spend is USD 0. A USD 5 pilot is proposed only. Require explicit
+approval of a ceiling before paid calls. Cap input, output, retries, tool
+calls and elapsed time [36]. Reserve worst-case cost against the shared
+budget before each call. Stop if prices are unknown or funds insufficient.
+Log model version, tokens, latency, cost and fallback reason without prompts.
+Reconcile actual usage with dated rates [25]. Report cost per investigation.
+
+06. Technology Stack and Resource Limits
+
+Interface   Streamlit for the local analyst workspace, calling FastAPI
+Start with Make, DuckDB and pytest. Add registry, orchestration and
+monitoring after a complete decision can be replayed.
+Layer	Tool
+Storage	DuckDB (dev) → Postgres (Docker)
+Transforms	dbt-core
+Data contracts	pandera or Great Expectations (pick one)
+Modelling	LightGBM, scikit-learn, SHAP
+Serving	FastAPI + Uvicorn
+Tracking	MLflow (SQLite backend)
+Orchestration	Prefect (fallback: Makefile + cron)
+Monitoring	Evidently
+Hosted AI   DeepSeek Flash (deepseek-flash) via langchain-deepseek [25–27]
+Workflow    LangChain tools, selective LangGraph, Pydantic, fixed templates
+Retrieval   PostgreSQL full-text search over reviewed sources
+
+Packaging	Docker Compose
+Testing	pytest
+CI	GitHub Actions
+07. Repository Structure (planned)
+CombatFinRiskAfrica/
+├── README.md
+├── docker-compose.yml
+├── Makefile
+├── pyproject.toml
+├── dbt_project/
+│   ├── models/
+│   │   ├── bronze/
+│   │   ├── silver/
+│   │   └── gold/
+│   └── profiles.yml
+├── src/
+│   ├── ingestion/
+│   ├── features/
+│   ├── models/
+│   │   ├── credit/
+│   │   └── fraud/
+│   ├── audit/
+│   │   ├── proxy_discrimination.py
+│   │   └── compliance_map.py
+│   ├── serving/
+│   │   ├── api.py
+│   │   ├── rules_engine.py
+│   │   └── case_queue.py
+│   ├── workspace/               # Review queue and evidence views
+│   ├── llm/
+│   │   ├── deepseek_client.py (hosted calls and spend controls)
+│   │   ├── copilot.py (LangChain tools)
+│   │   ├── investigation.py (LangGraph review pause)
+│   │   ├── retrieval.py (reviewed sources)
+│   │   ├── validation.py (facts and citations)
+│   │   └── render_adverse_action.py
+│   └── stress/
+│       └── cbn_scenarios.py
+├── reports/
+│   ├── fairness_report.md
+│   ├── stress_test_report.md
+│   └── drift/
+├── model_cards/
+│   ├── credit_repayment_model.md
+│   └── fraud_model.md
+├── tests/
+├── notebooks/           # EDA only
+└── docs/
+    ├── architecture.md
+    ├── data_dictionary.md
+    └── compliance_mapping.md
+
+08. Phase 0 — Research and Dataset Validation
+
+Objective: establish whether genuine records support both prediction tasks.
+Questions: What could each source reveal at the time of decision? What
+uses, retention and publication does each provider permit?
+Required data: candidate loans and transactions, dictionaries and terms.
+Prerequisites: review the register and access restrictions before download.
+Tasks
+1. Search Nigerian official catalogues, lender and payment provider
+   releases and research archives. Log date, query, link, access, outcome
+   and rejection reason, including unsuccessful searches.
+2. Check provider identity, collection method, version, licence, permitted
+   derivatives and redistribution. Record evidence before accepting files.
+3. Inspect each permitted extract separately. Trace sample decisions to
+   labels, measure quality under section 12 and request independent checks.
+4. Compare eligible sources. Present gaps and geographic options to the
+   owner. If either task lacks usable records, leave that gate open.
+Outputs: search log in section 18, updated register, profiles and selection memo.
+Validation: reconcile counts with providers and repeat label checks independently.
+Risk: surveys, aggregate losses and synthetic flags cannot replace outcomes.
+Completion checklist
+[x] Nigerian dataset search documented (initial pass in 18).
+[x] Credit timing and term counts independently inspected.
+[x] Fraud final window and overlap independently inspected.
+[ ] Licensing and access conditions verified.
+[ ] Target variables and outcome definitions understood and recorded.
+[ ] Data quality assessment completed for both sources.
+[x] Geographic scope agreed for local study (section 17).
+[x] Working datasets selected with reasons (17). Final fitness requires validation.
+[x] Save split feasibility tables for each source with a reviewed go/hold decision. 
+Results and lessons: see workbook audit in 18. A survey title alone
+cannot establish that default can be measured.
+
+09. Phase 1 — Data Engineering and Credit Risk (weeks 1–2)
+
+Objective: estimate calibrated probability of late repayment at application.
+Questions: Which inputs were available then? Does calibration improve on
+the baseline across cohorts?
+Required data: approved applications, dated histories and mature outcomes.
+Prerequisites: Phase 0 credit review. Require mature labels before fitting.
+Tasks
+1. Scaffold the repository, pin dependencies, choose one contract library,
+   profile bronze Parquet and document label provenance and exclusions.
+2. Deduplicate silver records, normalize types and time zones, verify keys
+   and construct gold features using availability-time joins.
+3. Compare logistic regression and LightGBM. Test justified monotonic
+   constraints. Compare Platt and isotonic calibration on separate folds.
+4. Map top SHAP contributions to reviewed policy codes. Start proxy audit.
+Outputs: feature_credit_pit, calibration plots, reason_codes.py and draft card.
+Validation: inject late records, replay applications and apply section 12.
+Risks: immature loans bias lateness estimates. Exclude and count censored cohorts.
+Completion checklist
+[ ] make features rebuilds gold tables from permitted raw inputs.
+[ ] Schema, duplicate and future-feature tests pass.
+[ ] Held-out baseline, calibration curve, Brier score and ECE recorded.
+[ ] Sample decisions reproduce ranked reasons and tested policy mappings.
+[ ] Proxy audit and credit model card with limitations reviewed.
+Results and lessons: pending. No training runs.
+
+10. Phase 2 — Fraud Detection and Regulatory Assessment (weeks 3–4)
+
+Objective: route suspicious transactions to review with measurable deadlines.
+Questions: Do network features add value? Which errors drive review costs?
+Required data: approved transactions, adjudications, permitted identifiers,
+documented cost assumptions and official texts from section 13.
+Prerequisites: shared feature checks and Phase 0 fraud review. Document label delays.
+Tasks
+1. Fit a frequency baseline and LightGBM. Compare past-only velocity and
+   customer, account and subscription links. Test incremental value over velocity.
+2. Vary false alarm and missed fraud costs. Select a validation threshold
+   within review capacity. Keep simpler features if gains disappear.
+3. Validate /score requests, return the relevant score and reasons for each
+   request, log p99 latency and apply threshold, denylist and velocity rules.
+4. Record score, case creation and queue times. Simulate a 30-minute review
+   window. Expose remaining time at /case/{id}/status.
+5. Complete proxy analysis, regulatory mapping and remediation notes.
+Outputs: API, rules, case queue, fraud card, fairness report and mapping.
+Validation: replay normal, threshold, breach and overdue cases with a
+controlled clock. Compare held-out precision and recall at fixed capacity.
+Risks: delayed fraud reports and future graph edges inflate apparent lift.
+Completion checklist
+[ ] Each supported scorer and reason code passes response and rule tests.
+[ ] Integration test traces a breach through case creation and expiry.
+[ ] Graph lift or lack of lift and threshold sensitivity recorded in card.
+[ ] Fairness findings, evidence gaps and clause mapping independently reviewed.
+Results and lessons: pending. No measured latency or review times.
+
+11. Phase 3 — MLOps, Stress Testing, Copilot and Delivery (weeks 5–6)
+
+Objective: reproduce eligible models and demonstrate traceable explanations.
+Questions: Can reviewers repeat runs? How sensitive are losses to scenarios?
+Required data: versioned approved inputs, holdouts, macro series [7],
+exposures and loss assumptions with documented units.
+Prerequisites: relevant Phase 2 gates reviewed and publication restrictions checked.
+Tasks
+1. Orchestrate refresh, features, training, evaluation and registration.
+   Log parameters, metrics and artifacts in MLflow. Generate Evidently
+   drift and performance reports on a dated holdout.
+2. Package API, registry and Postgres with Compose. Automate lint, tests
+   and smoke checks in GitHub Actions using permitted fixtures.
+3. Implement the Risk Intelligence Copilot in section 05. Pin compatible
+   packages. Mock all external calls in CI. With spending approval, test
+   tool calling and structured responses before running the live benchmark.
+
+4. Specify baseline and two GDP/nonperforming-loan shocks. Explain how
+   shocks affect repayment risk. Model expected loss separately only with supported default, exposure and loss given
+   default assumptions and distinguish scenarios from forecasts.
+5. Rehearse quickstart and record a five-minute demonstration.
+Outputs: eligible model versions, drift and stress reports, Copilot and demo.
+
+Copilot benchmark | 100 held-out questions
+Use 15 questions per capability plus 10 safety and failure cases. Freeze
+expected tools, facts, citations, tolerances and refusals before evaluation.
+Keep development examples separate. Test injected instructions, wrong-case
+access, stale sources, invented reasons, write requests and exhausted limits.
+Compare template and hosted answers on the same applicable questions.
+Report tool selection, numerical accuracy, evidence support, citation
+correctness, hallucination rate, safe refusals, latency and API cost.
+Show counts and denominators per task. Separate mock checks from measured
+live results. An unrun hosted benchmark stays pending. Block release on
+private data exposure, unauthorized actions or unsupported decision reasons.
+
+Validation: repeat clean setup, compare runs within declared tolerances,
+test invented reasons and reconcile scenario arithmetic independently.
+Risks: limited compute and unsupported macro links. Use SQLite locally
+and label hypothetical sensitivities explicitly.
+Completion checklist
+[ ] make up, make train and make down verified with authorized inputs.
+[ ] Eligible model versions registered and drift report regenerates.
+[ ] CI passes including leakage and unsupported-reason tests.
+[ ] Compare drafts against template on synthetic cases. Record factual errors,
+    fallback rate, latency, provider/model version and cost if measured.
+[ ] Verify offline fallback, blocked private inputs, timeouts, forbidden tools
+    and unchanged scoring results. Use mocks in CI. Label untested providers.
+[ ] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
+[ ] Quickstart and five-minute walkthrough checked against section 16.
+Results and lessons: pending. No stack or delivery artifacts built.
+
+12. Statistical and Model Validation Standards
+
+First implementation task | reports/split_feasibility.md
+For each cutoff show eligible rows, distinct customers, positives,
+negatives, excluded immature outcomes and overlap with the next window.
+Specify timezone, label knowledge assumption and what would invalidate it.
+
+Credit: profile the July 2017 labelled cohort by term and date. Compare
+estimated due dates to the split boundary. A contractual due date cannot
+establish when an outcome was recorded. Mask later closures and payments.
+Do not reconstruct test dates from row order or use missing test labels.
+If no credible train/calibration/evaluation periods survive, report the
+shortfall, request longer cohorts and demonstrate only the feature audit.
+Never generalize from repeat borrowers to first-time applicants.
+
+Fraud: reserve the last usable labelled block. Evaluate earlier rolling
+windows after a gap for reporting delay. If delay is unknown, compare
+explicit 1, 7 and 14 day assumptions as sensitivity analyses. No claim
+of operational validation until label timing is established.
+Compare velocity rules, a simple classifier and LightGBM at equal daily
+review budgets. Start with illustrative 5, 10 and 20 slots per UTC day.
+Rank completed daily batches separately from live threshold routing.
+Do not let future scores influence an earlier live action.
+Report reviewed count, false alerts, precision among reviewed cases,
+fraction of all fraud found and distinct affected customers reached.
+Include zero-fraud days in workload. Show undefined recall where needed.
+Repeat with one alert per customer per day and separate new from returning
+customers. Show dependence on the five most concentrated customers as a
+post-hoc diagnostic only. Never use their future labels to rank alerts.
+Use customer-clustered intervals and show variation across time windows.
+Cost ranges are assumptions. Flagged payment value is not prevented loss.
+
+Use real financial records for primary training and evaluation. Synthetic
+records are limited to software testing and explicitly labelled demos.
+Record grain, keys, units, time zones, missingness, outliers, duplicates,
+join counts, freshness, schema changes, label balance and exclusions.
+Separate event, availability and outcome dates. Require every feature to
+be available by the application or payment timestamp.
+Split chronologically, allow outcomes to mature before the next window,
+check entity overlap and test unseen groups where relevant. Fit transforms
+only on training data. Reserve distinct calibration and validation windows
+within development data. Freeze thresholds before opening the final test.
+Report periods, counts, prevalence, ROC-AUC, PR-AUC, Brier score and
+expected calibration error (ECE) with bin definitions as applicable.
+Compare costs, recall and precision against baseline. Quantify uncertainty
+using entity or time blocks as appropriate. Investigate unexpected gains.
+Record seeds, software, data versions, failed runs and subgroup limitations.
+Seek independent review of labels, splits, modelling choices and inference.
+If evidence fails the agreed criteria, report the failure and withhold promotion.
+
+13. Regulatory Research Framework
+
+Check current official FCCPC DEON 2025, Nigeria Data Protection Act and
+CBN materials [9–11]. Record issuer, version, effective date, link, clause,
+applicability, control, test evidence, gaps and reviewer. Check automated
+decisions, privacy, explanations and recourse. Treat the simulated deadline
+separately from API latency. Verify any real obligation before citing it.
+Where lawful and supported, examine geography, occupation, income type
+and channel associations with protected groups, selection ratios and
+error gaps with uncertainty. Document unavailable attributes and avoid
+inferring sensitive identities. Never claim legal compliance from an audit.
+
+14. Risks and Mitigation
+
+Unverified rights → quarantine source and seek alternatives.
+Geographic mismatch → label comparisons and withhold Nigerian claims.
+Sensitive records → minimize access, keep secrets external, redact logs
+and publish only permitted summaries. Use synthetic demo fixtures.
+Schedule pressure → re-estimate at Phase 0 and defer extensions.
+
+15. Project Acceptance Criteria
+
+[ ] make demo runs from a clean setup without private archives or API keys.
+[ ] Replay matches stored action, reasons and score within declared tolerance.
+[ ] Concurrent retries yield one case. A changed payload under the same key fails.
+[ ] A policy comparison leaves the original event and reviewer history intact.
+[ ] An unavailable AI provider changes no decision. Wrong case access is denied.
+[ ] Monitoring distinguishes immediate input drift from delayed outcome quality.
+    Rehearse an alert, identify the model version and restore a known fixture.
+[ ] Publish a status table marking each result measured, simulated or blocked.
+    Full model completion requires all applicable evidence below.
+
+[ ] All four gates have linked evidence and independent review notes.
+[ ] A clean checkout reproduces tests and training with authorized data.
+[ ] Both cards identify origin, limitations, failures and remediation.
+[ ] Reviewers can trace reasons, case timing and stress assumptions.
+[ ] All items below checked for accuracy, privacy and reuse rights.
+
+16. Portfolio Deliverables
+
+Five-minute walkthrough | planned, synthetic examples
+0:00–0:45  Start offline. Identify geography, date range and evidence status.
+0:45–1:45  Halve capacity. Compare rules and model at the same review budget.
+1:45–2:45  Open one alert. Inspect contributing events and retry the request.
+2:45–3:30  Record an override and replay the original decision unchanged.
+3:30–4:15  Open a loan and expose a future repayment excluded at scoring.
+4:15–5:00  Show a cited Copilot response, refused write and offline fallback. Label simulations.
+
+Review package
+[ ] One-page decision brief with baseline, trade-offs, limits and recommendation
+[ ] reports/split_feasibility.md and reports/queue_evaluation.md
+[ ] Local analyst workspace, labelled fixtures and replay demonstration
+[ ] reports/ai_evaluation.md with unsupported claims and refused actions
+[ ] Runbook for input failure, provider outage, drift and model rollback
+
+[ ] README.md with architecture diagram, quickstart and evidence limits
+[ ] docs/architecture.md, docs/data_dictionary.md and docs/label_provenance.md
+[ ] model_cards/credit_repayment_model.md and model_cards/fraud_model.md
+[ ] reports/fairness_report.md and docs/compliance_mapping.md
+[ ] reports/stress_test_report.md and reports/drift/
+[ ] docker-compose.yml, Makefile and passing GitHub Actions checks
+[ ] Five-minute demo.mp4 showing score, reasons, notice, case and alert
+
+Engineering and evidence checklist alongside the portfolio files
+[ ] Private input setup, profiling, validated tables and as-of feature tests
+[ ] Repayment and fraud baselines, calibrated scores, thresholds and time audits
+[ ] Explanation mapping, proxy checks and subgroup limitations
+[ ] Scoring API, rules, case status, timestamps and deadline tests
+[ ] Versioned runs, model registry, repeatable workflows and drift monitoring
+[ ] Risk Intelligence Copilot with six read-only capabilities
+[ ] LangGraph investigation with review pause, refusal and recovery tests
+[ ] Regulatory RAG source register and citation audit
+[ ] Draft notices, investigation briefs and executive summaries
+[ ] 100-question benchmark, cost ledger, safety tests and template comparison
+[ ] Synthetic walkthrough and publication review for each proposed artifact
+
+17. Decision History
+
+2026-12-20 | Approved: prioritize genuine Nigerian evidence and require
+real primary records because simulated labels cannot establish real
+performance. Exclude Electric Sheep from primary modelling.
+2026-12-20 | Approved: add Phase 0 and make six weeks provisional because
+access, label quality and data availability determine feasibility.
+
+2026-12-20 | Owner selected both downloaded datasets for local learning.
+SuperLender links repeat applications to repayment history and on-time
+settlement. Bank names and coordinates suggest Nigeria, not confirmed
+by provider. Xente supplies timestamped Ugandan fraud labels. Keep the
+studies separate. Nigerian policy and macro research provide context.
+Do not publish competition records
+or archives [3,14]. Link to provider access and use synthetic demos.
+Check permissions separately before releasing derived artifacts [18].
+
+2026-12-20 | Owner chose CombatFinRiskAfrica as the project and repository name to reflect both African fintech studies.
+
+2026-12-20 | The earlier dual-provider proposal was superseded by the
+hosted-only language model decision below.
+
+2026-12-20 | Recommended design following research [28–34]. Prioritize
+review capacity and replay. Use a modular service with a proposed Streamlit
+workspace. Keep each study independently gated. This is a plan, not a build.
+
+2026-12-20 | Final workflow decision. Hardware constraints rule out local
+language models. Use DeepSeek Flash with LangChain, selective LangGraph,
+regulatory retrieval and the 100-question evaluation. Preserve offline
+scoring and templates. No billing approval or live test implied.
+
+18. Progress Log
+
+2026-12-20 | Updated both guides and reviewed catalogue leads [1–8].
+Search for “Household Credit Survey” in the NBS catalogue did not confirm
+that exact title. A broader household credit search located the NLSS credit module. No files inspected. Rights, dates, label quality and scope remain open.
+Initial tasks followed up below.
+For each update record date, work, evidence, blockers and next action.
+
+2026-12-20 | Dataset discovery and access checks
+- NBS [1] F72, 20 fields. s11q07 and s11q08 cover repayment status and
+  amount. No origination or due dates. Outstanding need not mean overdue.
+- Searched Zenodo/Mendeley for Nigeria microfinance loan repayment and
+  bank fraud transactions, World Bank/Dataverse for Nigerian digital
+  credit replication, Zindi for DSN loan default, NIBSS for fraud reports.
+  No verified reusable Nigerian institutional panel found in this pass.
+  [12] aggregates cannot supply individual labels. [13] is a paper.
+- [3] rules prohibit sharing competition data with nonparticipants.
+  No third-party mirrors used. Publication of derived work unresolved.
+- [2] Zenodo API confirmed open CC BY 4.0. Read sacco_loan.xlsx v1 in
+  memory with pandas.read_excel defaults. No raw copy retained. Compare
+  shape, duplicated(), isna().sum(), Loan_Default_Status counts and
+  crosstab against Days_Past_Due >= 90. Found 4,850 rows, 33 columns
+  versus 36 described, zero identical rows, 499 missing Education_Level
+  and 1,226 missing Collateral_Type under default parsing. Verify codes.
+  No loan dates or borrower keys for temporal or repeat-borrower checks.
+  Contrary to metadata, Days_Past_Due, Loan_Recovery_Procedure and
+  Default_Rate_Percent are present. Exclude all three from predictors.
+  4,000 flags equal 1 and 850 equal 0. Of the positives, 1,592 are below
+  90 days overdue. Write-offs may explain this but cannot be verified.
+  Do not interpret 4,000/4,850 as a population default rate.
+2026-12-20 | Provider and research follow-up, no messages sent.
+- Checked Zindi pages [14,16–18]. SuperLender measures on-time settlement
+  among repeat borrowers. Application, approval, term and earlier loan
+  histories are documented. Neither the DSN name nor the location thread
+  establishes borrower country. No verified 90-day target. Restrict prior
+  repayment features to information known by application time.
+- Xente labelled training covers 15 Nov 2018–13 Feb 2019. Official test
+  labels withheld. If approved, hold out later labelled dates internally,
+  checking 13 Feb boundary, label delay, repeat entities and event counts.
+  Both competitions restrict sharing. No terms accepted or restricted
+  files accessed. Zindi team directs Xente research requests to [18].
+- Independent PDF check [13,19] found one paper in the deposit and
+  traced the synthetic source. Kaggle lists CC BY-SA 4.0 for the simulation, distinct from the article licence.
+- Searched Dataverse, OpenICPSR, World Bank and Nigerian research
+  partnerships for Nigerian digital loan repayment records. [20] covers
+  enterprises. [22–24] show research or aggregate data routes, no confirmed
+  public labelled extract. No verified eligible Nigerian pair yet.
+- Next, with owner approval, ask Zindi for country, collection dates,
+  label rules, maturity delays and permission to publish code, aggregate
+  results, trained models and a synthetic demo separately. Ask CRC and
+  NIBSS about controlled access to de-identified dated loan performance
+  and confirmed fraud plus legitimate payments respectively. Request
+  dictionaries and use terms first. Do not share customer records.
+- Keep both model gates open. No geographic change or new data approved.
+
+2026-12-20 | Owner supplied both Zindi archives. Ran python scripts/inspect_zindi.py
+in memory. Archive integrity passed. No raw exports or models. Initial
+inspection only. Independent replication and provider rights remain open.
+- SuperLender [16] 4,368 unique July 1–30 2017 repeat applications,
+  952 Bad. All 1,450 test creation dates lack calendar dates. No shared
+  loan or borrower IDs between performance splits. Of 18,183 prior loans,
+  756 closed and 664 first repaid after application. Mask future events.
+  Nine applicants lack history. Train demographics alone miss 1,099.
+  Both files after exact deduplication cover all 5,818 customers once.
+  Confirm snapshot availability before feature use. Bank and location
+  patterns suggest Nigeria but do not establish origin.
+  Assuming approval plus term, only 335 loans fall due by the last
+  application. Seek longer dated cohorts before time-based validation.
+- Xente [17] 95,662 labelled rows Nov 15 2018–Feb 13 2019 UTC, 193
+  positives across 54 customers, 87 from the top five. 45,019 later
+  unlabelled rows through Mar 14. No shared transaction IDs, 1,281
+  shared customers. No nulls. Value differs from absolute Amount on
+  2,565 train and 921 test rows. Verify definitions before use.
+- Next: confirm fraud reporting delay and rights, assess forward windows
+  with customer overlap checks. Request longer credit history and terms
+  only if outreach authorized. No change to scope or selection.
+
+2026-12-20 | Recorded dataset choice and aligned planned credit outputs
+with lateness. Rechecked both competition restrictions. Next test outcome
+maturity and split feasibility before fitting. Public release unresolved.
+
+2026-12-20 | Updated Phase 3 architecture, scope and tests [25–27].
+Planning only. No provider activated. Phase 0 validation remains next.
+
+2026-12-20 | Reworked architecture and contributor guide. Independent
+review of the existing audit highlighted maturity, concentration and
+publication constraints. No row-level replication or model training.
+Next: build the two cutoff tables specified in section 12.
+
+2026-12-20 | Aligned the contributor guide, master workflow, stack and
+deliverables. Documentation only. Next: section 12 feasibility tables.
+
+2026-12-20 | Timing review. Rebuild reports/split_feasibility.md with
+python scripts/split_feasibility.py. Independent counts matched the credit
+boundary and final fraud splits. Credit training on hold. Only 335 of 4,368
+loans were estimated due before the last application, all 15-day loans.
+Fraud exploratory only. Feb 6–12 has 25 flags from seven customers among
+8,697 payments. Preserve this week for final evaluation. Confirmation
+delays remain unknown. No models trained. Two tests and repeat build passed.
+Next: profile Xente field definitions and Amount/Value discrepancies,
+freeze usable features and development checks before baseline fitting.
+
+2026-12-20 | Xente development quality audit complete. Run python
+scripts/xente_quality.py. See docs/data_dictionary.md and reports/xente_quality.md.
+Independent check matched 68,602 events before Jan 23 UTC, 1,840 absolute
+amount discrepancies and 328 tied customer/time rows. Freeze magnitude,
+credit indicator, UTC hour and weekday, prior 1h and 24h customer counts.
+Exclude simultaneous events, raw IDs, Value and target. Immediate arrival
+is assumed. Four tests passed and report regenerated identically.
+Next: compare the one-hour activity rule and simple classifier on January
+development weeks at equal budgets under all three delay scenarios. Keep
+February reserved. No calibration, deployment or credit training approved.
+
+2026-12-20 | Prepared the initial private repository, README, pinned audit dependencies and data exclusions. Next research task remains the January ranking comparison.
+
+19. References and Data Sources
+
+Catalogue leads reviewed 2026-12-20. Links identify sources, not permission.
+[1] NBS NLSS, section 11
+https://microdata.nigerianstat.gov.ng/index.php/catalog/68/data-dictionary/F72
+[2] Kenya SACCO loan data, Zenodo v1
+https://zenodo.org/records/18912903
+[3] Zindi Xente Fraud Detection Challenge
+https://zindi.world/competitions/xente-fraud-detection-challenge
+[4] World Bank Nigeria Enterprise Survey 2014
+https://datacatalog.worldbank.org/search/dataset/0049319/nigeria-enterprise-survey-2014
+[5] UCI Default of Credit Card Clients
+https://archive.ics.uci.edu/dataset/350/default%2Bof%2Bcredit%2Bcard%2Bclients%29
+[6] NIBSS industry commentary, report search starting point
+https://nibss-plc.com.ng/nibss-fraud-chief-urges-stronger-security-tools-for-digital-payments/
+[7] CBN Financial Stability Report, December 2025
+https://www.cbn.gov.ng/Out/2026/FPRD/FSR%20DECEMBER%202025%20EDITION%20-%20FINAL%201.07.2026.pdf
+[8] Electric Sheep Africa, Nigeria listing
+https://huggingface.co/datasets/electricsheepafrica/africa-financial-services-nigeria
+
+Official starting points for future clause verification
+[9] FCCPC https://fccpc.gov.ng/
+[10] Nigeria Data Protection Commission https://ndpc.gov.ng/
+[11] Central Bank of Nigeria https://www.cbn.gov.ng/
+
+[12] NIBSS 2023 Annual Fraud Landscape
+https://nibss-plc.com.ng/wp-content/uploads/2024/04/2023-Annual-Fraud-Landscape.pdf
+[13] Understanding Fraud in Nigerian Banking (article)
+https://zenodo.org/records/21817574
+[14] Data Science Nigeria loan default challenge
+https://zindi.world/competitions/data-science-nigeria-challenge-1-loan-default-prediction
+[15] ULB Credit Card Fraud Detection
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+
+[16] SuperLender fields and location discussion
+https://zindi.world/competitions/data-science-nigeria-challenge-1-loan-default-prediction/data
+https://zindi.world/competitions/data-science-nigeria-challenge-1-loan-default-prediction/discussions/44
+[17] Xente file descriptions
+https://zindi.world/competitions/xente-fraud-detection-challenge/data
+[18] Zindi team on research requests
+https://zindi.world/competitions/xente-fraud-detection-challenge/discussions/220
+[19] Article methods and simulation source
+https://www.kaggle.com/datasets/hendurhance/nibsss-fraud-dataset
+https://zenodo.org/records/21817574/files/ISRGJCMMR1842026.pdf#page=4
+https://github.com/hendurhance/nigerian-fraud-detection-dissertation
+[20] World Bank Nigeria Enterprise Survey
+https://microdata.worldbank.org/index.php/catalog/2361/study-description/
+[21] African Credit Scoring Challenge
+https://zindi.world/competitions/african-credit-scoring-challenge/data
+[22] CRC research partnership
+https://www.crccreditbureau.com/blog/crc-credit-bureau-and-kwasu-sign-strategic-mou-to-advance-research-talent-development-and-data-driven-finance/
+[23] NIBSS industry data and contact route
+https://nibss-plc.com.ng/contact/
+https://nibss-plc.com.ng/log-in/how-to-get-industry-data/
+[24] Nigerian transaction research precedent
+https://finmark.org.za/knowledge-hub/blog/advancing-financial-inclusion-executive-summary-nigeria-pilot-study?entity=blog
+
+[25] DeepSeek model names and billing
+https://api-docs.deepseek.com/quick_start/pricing
+[26] DeepSeek tool calls
+https://api-docs.deepseek.com/guides/tool_calls
+[27] LangChain DeepSeek integration
+https://docs.langchain.com/oss/python/integrations/chat/deepseek
+
+Design evidence reviewed 2026-12-20
+[28] Paystack dispute evidence and deadlines
+https://paystack.com/blog/business-growth/the-paystack-guide-to-handling-disputes-at-scale
+[29] Stripe Radar review queue
+https://docs.stripe.com/radar/reviews
+[30] Fraud Detection Handbook, investigator capacity
+https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_4_PerformanceMetrics/TopKBased.html
+[31] Fraud Detection Handbook, delayed labels
+https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_5_ModelValidationAndSelection/ValidationStrategies.html
+[32] Google, Rules of Machine Learning
+https://developers.google.com/machine-learning/guides/rules-of-ml
+[33] Stripe, idempotent requests
+https://docs.stripe.com/api/idempotent_requests
+[34] OWASP, excessive agency
+https://genai.owasp.org/llm2026/llm032026-excessive-agency/
+
+[35] LangGraph workflow design
+https://docs.langchain.com/oss/python/langgraph/overview
+[36] LangChain tool and model call limits
+https://docs.langchain.com/oss/python/langchain/middleware/built-in
+
+20. Future Extensions
+
+After acceptance, consider a technical blog, a consent-based open-banking
+adapter and separately approved cross-country validation. Revisit deferred
+infrastructure only with measured demand and a new scope decision.
