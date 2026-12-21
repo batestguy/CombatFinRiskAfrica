@@ -5,8 +5,7 @@
 **Update.** Steps 1–4 below ran on January only. At ten daily slots the
 amount rule tied logistic regression and LightGBM gained five hits.
 At twenty slots the amount rule led LightGBM by one. See the
-[comparison and uncertainty](../reports/xente_ranking.md). No model
-or operating threshold has been selected. Step 5 remains proposed.
+[comparison and uncertainty](../reports/xente_ranking.md). LightGBM is the evaluation candidate. No live threshold has been selected. The timing part of step 5 is complete. Account links remain untested.
 
 **Original research question.** At ten
 reviews per day, [logistic regression](../reports/xente_ranking.md) found
@@ -14,6 +13,24 @@ reviews per day, [logistic regression](../reports/xente_ranking.md) found
 Those results leave open whether a simple sort by absolute amount could
 do as well. The [audit](../reports/xente_quality.md) shows a wide amount
 range. It does not establish which features explain the result.
+
+## Working review unit
+
+One selected payment uses one slot. Reviewers assess that payment, even
+when another payment from the same customer has already been selected
+that UTC day. Count a hit only if the selected payment itself carries a
+fraud flag. Compare direct hits at equal daily capacity and report false
+alerts and distinct customer-days reviewed. Equal effort per payment is
+an assumption. Actual investigation times are unknown.
+
+Xente labels payments. There is no evidence that one review resolves
+every payment for a customer. As a sensitivity check, keep only the
+highest-ranked payment per customer per UTC day before filling slots.
+Report coverage separately. Selecting an unflagged payment from someone
+with a flagged payment that day adds coverage and zero direct hits.
+
+This definition applies to development. Revisit it before final evaluation
+if reviewers can investigate several linked payments as one case.
 
 ## What the evidence changes
 
@@ -68,7 +85,7 @@ review delays. Obtain arrival, investigation and confirmation timestamps
 and establish which unreviewed payments receive outcomes. Track daily input
 and queue changes separately from performance on mature cohorts.
 
-Freeze the model, inputs, review unit, capacity, tie handling and delay
-scenarios before any February scoring. Independent review remains required.
+Use the [frozen protocol](xente_protocol.md). Review and test the separate
+evaluator before scoring reserved payments.
 Seven affected customers in that week limit conclusions even after a clean
 replay. Credit training stays on hold pending longer dated cohorts.

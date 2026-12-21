@@ -4,7 +4,7 @@
 
 How many flagged payments can a small review team investigate each day? This project will compare simple rules and statistical models at the same review capacity. A separate lending study examines whether repayment outcomes were available in time to test predictions fairly.
 
-## Current status · Phase 0
+## Current status
 
 The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The review workspace and Risk Intelligence Copilot remain planned.
 
@@ -49,9 +49,20 @@ python scripts/xente_ranking.py
 
 The script regenerates two local aggregate CSVs. The Markdown report summarizes the results. Keep private inputs and generated tables out of version control.
 
-## Next milestone
+## Phases and stages
 
-Define whether a review covers a payment or a customer. Then test elapsed time since the previous payment separately from any account links. See the [research and next checks](docs/fraud_methods.md). Preserve February 6–12, 2019 for final evaluation.
+| Phase | Stages | Status |
+|---|---|---|
+| 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
+| 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
+| 2 · Fraud and review | Compare rankings, build case review and test decisions | Exploratory comparison complete. Review workflow pending. |
+| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Planned |
+
+The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
+
+## Reserved evaluation
+
+Each review covers one payment. Payment timing showed no consistent improvement. The [evaluation protocol](docs/xente_protocol.md) fixes ten daily reviews for the main comparison of LightGBM with payment amount. The evaluator still needs synthetic tests and independent review. See the [research and next checks](docs/fraud_methods.md). Preserve February 6–12, 2019 for final evaluation.
 
 The owner confirmed clearance for the reports and completion of Zindi’s code-sharing requirements. This repository includes original code, synthetic tests and aggregate reports. It grants no rights to the underlying datasets.
 

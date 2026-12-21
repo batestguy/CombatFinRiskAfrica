@@ -5,15 +5,17 @@ An End-to-End Credit Risk and Fraud Decisioning Platform for African Fintech
 ## Start and finish
 
 Read this guide and `Naija Fintech Project.txt` before substantial work.
-Check sections 00 and 17–19. Resume at the first unverified gate. Preserve
+Check sections 00 and 17–19. Plan by phase and stage without delivery dates
+or duration estimates. Start tasks only when the owner requests them.
+Check prerequisites and wait for direction before starting another task. Preserve
 owner changes. Before finishing, update status, checks, evidence, failures,
 open questions and next action. Distinguish proposals from decisions.
 
 For the current fraud handoff read `reports/xente_ranking.md` and
 `docs/fraud_methods.md`. Reproduce with Python 3.12 and the separate
 `requirements-ranking.txt` environment using `python scripts/xente_ranking.py`.
-Keep generated tables local. Preserve February until the review unit,
-model, capacity and evaluation protocol have been frozen and reviewed.
+Keep generated tables local. Follow docs/xente_protocol.md. Keep the reserve
+closed pending a tested, reviewed evaluator and owner direction.
 
 ## Evidence and privacy
 

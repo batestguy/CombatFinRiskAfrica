@@ -33,8 +33,47 @@ to that input within this sample. It cannot identify the cause of fraud.
 and seven days of delay, LightGBM selected 20 flagged payments and amount
 selected 19. On a different measure, amount covered all 21 flagged
 customer-days while LightGBM covered 20. Coverage includes reviews of
-unflagged payments on a flagged day. Decide which action reviewers can
-take before choosing a model. Keep February reserved.
+unflagged payments on a flagged day. The primary development measure counts direct hits.
+Without the cap, the 210 slots covered 131 distinct customer-days for
+LightGBM and 140 for amount. Both reached 20 of 21 flagged customer-days.
+The [review definition](../docs/fraud_methods.md#working-review-unit)
+keeps the cap as a sensitivity check. The final sample remains reserved.
+
+## Does time since the previous payment help?
+
+Keep the original inputs for now. At ten daily reviews the extra inputs
+produced no net gain under any assumed delay. Direct hits out of 29
+for the seven-day assumption were as follows.
+
+| Model | 5 reviews | 10 reviews | 20 reviews |
+|---|---:|---:|---:|
+| Logistic, original and timed | 18 | 23 | 29 |
+| LightGBM, original and timed | 23 | 28 | 28 |
+
+At ten reviews and seven days, both versions of each model selected the
+same flagged payments. Weekly hits were 4, 8, 11 for logistic and 4, 11,
+13 for LightGBM. Counts also matched within new and returning customers
+and after excluding the five most concentrated customers. With one slot
+per customer per day, both logistic versions found 19 and both tree
+versions found 20.
+
+Only the one-day delay at five slots improved direct hits for logistic,
+from 18 to 19. The paired 95% interval for the recall change ran from
+0 to +9.7 percentage points. At ten slots under that delay logistic
+gained one flag and lost another. These exploratory comparisons cover
+only 17 affected customers. Resampling customers holds fits and daily
+queues fixed. Identical observed hits cannot establish future equivalence.
+
+Run `python scripts/xente_ranking.py --timing` in the ranking environment.
+The two additional inputs are log(1 + seconds since the strictly prior
+customer payment) and a missing-history indicator. Missing gaps use zero
+alongside the indicator. All other inputs, fits and queue rules match
+the original comparison. No account links were added. Local outputs
+are xente_timing_ranking.csv and xente_timing_intervals.csv. All 462
+baseline rows and 192 original interval rows matched. The loader reads
+the shared file and filters by timestamp before feature construction.
+Reserved outcomes were excluded from fitting and evaluation. Results
+assume immediate event visibility and retrospective daily ranking.
 
 ## Original logistic baseline
 

@@ -37,6 +37,22 @@ flagged payment. A covered customer-day means any selected payment and
 any flagged payment share a customer and UTC date. This retrospective
 measure cannot establish that an earlier review would detect later fraud.
 
+### Time since the previous observed payment
+
+Run `python scripts/xente_elapsed.py` with the private archive. The audit
+used Python 3.14.4 and pandas 3.0.3 with the existing development cutoff.
+For each TransactionId, elapsed_seconds measures the gap to the latest
+strictly earlier UTC start for the same CustomerId. Simultaneous payments
+share the same history. Without an earlier observation, leave the gap
+missing and set no_history to true. This can reflect limited data history.
+
+Chronological replay matched all 68,602 payments. Of 328 payments sharing
+a customer and timestamp with another payment, 17 had no earlier history.
+Overall 3,004 lacked history. The other 65,598 had a median gap of 125
+seconds and a minimum of one second. Synthetic tests checked reordered,
+simultaneous and future rows. Arrival times are unavailable, so this
+assumes immediate observation. Predictive value remains untested.
+
 ## SuperLender | separate credit study
 
 [Provider](https://zindi.world/competitions/data-science-nigeria-challenge-1-loan-default-prediction/data).

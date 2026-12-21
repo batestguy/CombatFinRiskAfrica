@@ -49,7 +49,7 @@ def paired(batch, reference):
             *interval(positive, "delta")]
 
 
-def run():
+def run(timing=False):
     from lightgbm import LGBMClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
@@ -59,6 +59,15 @@ def run():
     with ZipFile(path) as archive, archive.open("training.csv") as stream:
         data = development(pd.read_csv(stream))
     x = features(data[INPUTS])
+    if timing:
+        if __package__:
+            from .xente_elapsed import COLUMNS, elapsed
+        else:
+            from xente_elapsed import COLUMNS, elapsed
+        gaps = elapsed(data[COLUMNS]).loc[x.index]
+        timed = x.assign(log_gap=np.log1p(gaps.elapsed_seconds.fillna(0)),
+                         no_history=gaps.no_history.astype(int))
+        timed["amount_abs"] = np.log1p(timed.amount_abs)
     data = data.set_index("TransactionId").loc[x.index]
     time = data.TransactionStartTime
     y = data.FraudResult
@@ -75,15 +84,19 @@ def run():
         week["seen"] = week.customer.isin(data.CustomerId[time < start])
         for lag in (1, 7, 14):
             train = eligible(time, start, lag)
-            for name, inputs in [("logit", x), ("no_size", x.drop(columns="amount_abs"))]:
+            variants = [("logit", x), ("no_size", x.drop(columns="amount_abs"))]
+            if timing:
+                variants.append(("timed_logit", timed))
+            for name, inputs in variants:
                 model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
                 model.fit(inputs.loc[train], y.loc[train])
                 week[f"{name}_{lag}d"] = model.decision_function(inputs.loc[mask])
-            tree = LGBMClassifier(n_estimators=100, learning_rate=0.05, num_leaves=7,
-                                  min_child_samples=100, random_state=SEED, n_jobs=1,
-                                  deterministic=True, force_col_wise=True, verbosity=-1)
-            tree.fit(x.loc[train], y.loc[train])
-            week[f"tree_{lag}d"] = tree.predict_proba(x.loc[mask])[:, 1]
+            for name, inputs in ([("tree", x), ("timed_tree", timed)] if timing else [("tree", x)]):
+                tree = LGBMClassifier(n_estimators=100, learning_rate=0.05, num_leaves=7,
+                                      min_child_samples=100, random_state=SEED, n_jobs=1,
+                                      deterministic=True, force_col_wise=True, verbosity=-1)
+                tree.fit(inputs.loc[train], y.loc[train])
+                week[f"{name}_{lag}d"] = tree.predict_proba(inputs.loc[mask])[:, 1]
         weeks.append(week)
     events = pd.concat(weeks, verify_integrity=True)
     if len(events) != 19718 or events.flag.sum() != 29 or events.day.nunique() != 21:
@@ -95,6 +108,9 @@ def run():
             scores = ["activity", "amount"] + [
                 f"{method}_{lag}d" for lag in (1, 7, 14)
                 for method in ("logit", "no_size", "tree")]
+            if timing:
+                scores.extend(f"timed_{method}_{lag}d" for lag in (1, 7, 14)
+                              for method in ("logit", "tree"))
             selections = {}
             for score in scores:
                 alerts = select(events, score, cap, unique)
@@ -115,6 +131,8 @@ def run():
                     references.extend(["logit_1d", "logit_7d", "logit_14d"])
                 else:
                     references.append(f"logit_{lag}")
+                if score.startswith("timed_tree"):
+                    references.append(score.removeprefix("timed_"))
                 limits = interval(batch[batch.flag == 1], "alert")
                 for reference in references:
                     if reference != score:
@@ -128,13 +146,17 @@ def run():
     results["recall"] = results.hits / results["flags"]
     results["reviews_per_hit"] = results.reviews / results.hits.replace(0, np.nan)
     folder = ROOT / "reports"
-    results.to_csv(folder / "xente_ranking.csv", index=False, na_rep="NA", float_format="%.6f")
+    prefix = "xente_timing" if timing else "xente"
+    results.to_csv(folder / f"{prefix}_ranking.csv", index=False, na_rep="NA", float_format="%.6f")
     pd.DataFrame(bounds, columns=names + ["reference", "recall_low", "recall_high",
                                          "gained", "lost", "difference_low",
                                          "difference_high"]).to_csv(
-        folder / "xente_intervals.csv", index=False, float_format="%.6f")
+        folder / f"{prefix}_intervals.csv", index=False, float_format="%.6f")
     print(results.query("slice == 'all'").to_string(index=False))
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--timing", action="store_true")
+    run(parser.parse_args().timing)
