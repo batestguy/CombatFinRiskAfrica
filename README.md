@@ -62,7 +62,7 @@ The project owner decides when each task starts. Tasks have no scheduled dates o
 
 ## Reserved evaluation
 
-Each review covers one payment. Payment timing showed no consistent improvement. The [evaluation protocol](docs/xente_protocol.md) fixes ten daily reviews for the main comparison of LightGBM with payment amount. The evaluator still needs synthetic tests and independent review. See the [research and next checks](docs/fraud_methods.md). Preserve February 6–12, 2019 for final evaluation.
+Each review covers one payment. Payment timing showed no consistent improvement. The [evaluation protocol](docs/xente_protocol.md) fixes ten daily reviews for the main comparison of LightGBM with payment amount. The evaluator passed synthetic checks and independent review. The reserved comparison is complete. Its results remain private. Any revised model needs fresh evaluation data. The next proposed task is to document the fraud model and its limitations in a model card.
 
 The owner confirmed clearance for the reports and completion of Zindi’s code-sharing requirements. This repository includes original code, synthetic tests and aggregate reports. It grants no rights to the underlying datasets.
 

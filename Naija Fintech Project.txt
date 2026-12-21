@@ -5,12 +5,13 @@ MASTER PROJECT PLAN
 00. Project Status and Current Priorities
 
 PROJECT STATUS
-Current phases      Phase 0 validation and Phase 2 exploratory fraud work
-Current activity    Reserved evaluation protocol frozen. No final scoring.
+Current phases      Phase 0 credit hold and Phase 2 fraud documentation
+Current activity    Reserved evaluation complete. Private report verified.
+Next on request     Draft the Xente fraud model card. See section 18.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
-Development         Exploratory fraud fits only. Credit and service unbuilt.
+Development         Offline fraud evaluation complete. Credit and service unbuilt.
 
 AI delivery         Risk Intelligence Copilot planned. Paid use disabled.
 
@@ -41,8 +42,9 @@ TASK CHECKLIST
 [x] Audit elapsed-time inputs before further fits.
 [x] Compare rankings with and without elapsed time on development data.
 [x] Freeze the evaluation protocol before opening the February reserve.
-[ ] Build and independently review the evaluator using synthetic tests.
-[ ] Run the reserved comparison only on owner direction.
+[x] Build and independently review the evaluator using synthetic tests.
+[x] Run the reserved comparison only on owner direction.
+[ ] Draft the fraud model card and review publication rights before sharing.
 
 At session start read AGENTS.md and this plan. Review sections 03–04 and
 17–19 before repeating searches. Resume at the first unverified stage in each study.
@@ -774,6 +776,27 @@ seven-day label delay. Full sensitivity grid specified. Independent review
 identified outcome isolation and development-only entry points. Check labels
 only after selections are locked. Nine tests passed for existing code.
 Separate evaluator pending. No reserved scoring or production decision.
+
+Reserved evaluator | Synthetic checks only
+The independent review found a partial-write risk. Fixed by completing
+the report before publishing it without replacement. All 16 tests passed,
+including seven evaluator tests also run in the ranking environment.
+The synthetic archive run exercised all three LightGBM fits and 18 queues.
+See docs/xente_protocol.md for reproduction. No private archive opened.
+Reserved scoring awaits owner direction. Staffing and reporting delays
+remain unknown.
+
+Reserved evaluation | Completed once under the frozen protocol
+The pinned evaluator verified the archive and outcome counts. Checked 153
+aggregate rows across nine scenarios against daily, customer subgroup and
+omission totals. Private evidence in reports/xente_reserved.csv. No deviations.
+Independent review covered interpretation. Keep findings private.
+For the model card, compare the pooled seven-day delay at ten daily slots
+with all sensitivity scenarios. Discuss affected-customer concentration,
+fixed queues, reporting delay assumptions and limits of end-of-day ranking.
+No production decision. Do not reuse this sample for tuning or validation.
+Proposed next task on owner direction is a fraud model card documenting
+sensitivity, limitations and requirements for fresh validation.
 
 19. References and Data Sources
 

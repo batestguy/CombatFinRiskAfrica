@@ -37,7 +37,7 @@ unflagged payments on a flagged day. The primary development measure counts dire
 Without the cap, the 210 slots covered 131 distinct customer-days for
 LightGBM and 140 for amount. Both reached 20 of 21 flagged customer-days.
 The [review definition](../docs/fraud_methods.md#working-review-unit)
-keeps the cap as a sensitivity check. The final sample remains reserved.
+keeps the cap as a sensitivity check. The [final evaluation](../docs/xente_protocol.md) is complete and its results are private.
 
 ## Does time since the previous payment help?
 

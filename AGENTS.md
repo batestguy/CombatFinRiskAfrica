@@ -11,11 +11,17 @@ Check prerequisites and wait for direction before starting another task. Preserv
 owner changes. Before finishing, update status, checks, evidence, failures,
 open questions and next action. Distinguish proposals from decisions.
 
-For the current fraud handoff read `reports/xente_ranking.md` and
+Next on owner direction, draft the Xente fraud model card under
+`model_cards/`. Read `docs/xente_protocol.md` and the final entry in
+section 18 first. Use the existing private report locally. If missing,
+request the original report instead of regenerating it. Keep any draft
+containing private findings local pending publication review.
+
+For the development comparison read `reports/xente_ranking.md` and
 `docs/fraud_methods.md`. Reproduce with Python 3.12 and the separate
 `requirements-ranking.txt` environment using `python scripts/xente_ranking.py`.
-Keep generated tables local. Follow docs/xente_protocol.md. Keep the reserve
-closed pending a tested, reviewed evaluator and owner direction.
+Keep generated tables local. Follow docs/xente_protocol.md. The reserved run is complete.
+Preserve reports/xente_reserved.csv privately. Do not rerun or tune on this week.
 
 ## Evidence and privacy
 

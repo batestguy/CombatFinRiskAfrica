@@ -62,3 +62,34 @@ interpretation only. Report all scenarios, including reversals and ties.
 Do not tune, replace the candidate, infer prevented losses or declare a
 deployment winner from this sample. Log deviations and preserve the
 original result. Changes after scoring require fresh evaluation data.
+
+## Implementation checks
+
+Run from the project root. The ordinary audit suite uses synthetic data.
+In the pinned Python 3.12 ranking environment these two commands run the
+evaluator tests and the synthetic archive integration check, respectively.
+
+```sh
+python -m unittest discover -s tests -p test_xente_reserved.py
+python -c "import runpy; runpy.run_path('tests/test_xente_reserved.py', run_name='__main__')"
+```
+
+The synthetic run uses a temporary project root and temporary archive.
+It exercises three LightGBM fits, both rankings, all nine scenarios,
+the fingerprint guard and refusal to overwrite. The audit suite also
+checks delayed outcome validation, missing days, tied scores, simultaneous
+events, training boundaries, concentration and failed report writes.
+These checks establish software behavior only.
+
+The private evaluation is complete. Preserve the original report and do
+not repeat the run. The command used from the project root was `python -m scripts.xente_reserved --run-reserved`. The evaluator
+checks the pinned versions and archive fingerprint. It writes the local
+aggregate report to `reports/xente_reserved.csv` using a same-volume hard
+link after flushing a complete temporary file. The filesystem must support
+hard links. An existing report blocks publication. Preserve it and record
+any failure before considering a rerun. Keep the report private.
+
+Read the all-payments row for delay 7 and capacity 10 first. Differences
+are recall fractions, tree minus amount. Low and high are paired interval
+limits for pooled rows. Omission ranks follow descending flag counts and
+exclude one customer at a time from both fixed selections.

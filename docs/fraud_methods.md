@@ -1,4 +1,8 @@
-# What should Xente test next?
+# Xente development experiments
+
+The [reserved evaluation](xente_protocol.md) is complete. The next proposed
+task is the fraud model card. The research plan below records the earlier
+development work.
 
 21 December 2026 · Research review and experiment handoff
 
@@ -85,7 +89,6 @@ review delays. Obtain arrival, investigation and confirmation timestamps
 and establish which unreviewed payments receive outcomes. Track daily input
 and queue changes separately from performance on mature cohorts.
 
-Use the [frozen protocol](xente_protocol.md). Review and test the separate
-evaluator before scoring reserved payments.
-Seven affected customers in that week limit conclusions even after a clean
-replay. Credit training stays on hold pending longer dated cohorts.
+The reviewed evaluator ran once. Preserve the private report and use
+fresh data for any new validation. Seven affected customers in the
+evaluation week limit conclusions. Credit training stays on hold pending longer dated cohorts.
