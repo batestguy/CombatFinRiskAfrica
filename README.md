@@ -6,12 +6,12 @@ How many flagged payments can a small review team investigate each day? This pro
 
 ## Current status · Phase 0
 
-The repository contains data audits, feature calculations and tests. Model training, the review workspace and the Risk Intelligence Copilot are planned.
+The first [January fraud comparison](reports/xente_ranking.md) is complete. The review workspace and Risk Intelligence Copilot remain planned.
 
 | Study | Evidence | Decision |
 |---|---|---|
 | SuperLender repeat loans | Only 335 of 4,368 loans were estimated due before the last application. All 335 had 15-day terms. Nigerian origin is inferred. | Hold training pending longer dated cohorts and reliable outcome timestamps. |
-| Xente payments in Uganda | The development sample contains 107 flags in 68,602 payments. Seven customers account for all 25 flags in the reserved week. | Evaluate rankings experimentally under different reporting delays. |
+| Xente payments in Uganda | At 10 daily reviews, logistic regression found 23 of 29 January flags across 210 reviews. The one-hour rule found zero. | Exploratory only. Just 17 customers had flags, and actual reporting delays are unknown. |
 
 The studies keep identities separate. Late settlement does not establish default. Fraud confirmation dates are unavailable.
 
@@ -38,8 +38,19 @@ python scripts/xente_quality.py
 
 The first script prints aggregate checks. The others regenerate the [timing assessment](reports/split_feasibility.md) and [payment quality report](reports/xente_quality.md). See the [data dictionary](docs/data_dictionary.md) for feature definitions.
 
+## Reproduce the January comparison
+
+Use a separate Python 3.12 environment and the authorized Xente archive.
+
+```sh
+python -m pip install -r requirements-ranking.txt
+python scripts/xente_ranking.py
+```
+
+The script regenerates two local aggregate CSVs. The Markdown report summarizes the results. Keep private inputs and generated tables out of version control.
+
 ## Next milestone
 
-Compare a one-hour activity rule and a simple classifier at 5, 10 and 20 daily review slots. Use January development windows and preserve February 6–12, 2019 for final evaluation.
+Compare LightGBM against the existing methods and a proposed amount-only rule at 5, 10 and 20 daily slots. See the [research findings and proposed experiment](docs/fraud_methods.md). Preserve February 6–12, 2019 for final evaluation.
 
 [Master project plan](Naija%20Fintech%20Project.txt) · [Contributor guide](AGENTS.md)

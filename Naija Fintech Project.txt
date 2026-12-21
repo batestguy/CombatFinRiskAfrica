@@ -4,13 +4,13 @@ MASTER PROJECT PLAN
 
 00. Project Status and Current Priorities
 
-PROJECT STATUS | 2026-12-20
+PROJECT STATUS | 2026-12-21
 Current phase       Phase 0
-Current activity    Xente quality audit complete. Exploratory ranking next.
+Current activity    January baseline complete. See docs/fraud_methods.md for proposed comparisons.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
-Development         Archive audit complete. Models and service unbuilt.
+Development         Exploratory fraud fits only. Credit and service unbuilt.
 
 AI delivery         Risk Intelligence Copilot planned. Paid use disabled.
 
@@ -705,6 +705,21 @@ development weeks at equal budgets under all three delay scenarios. Keep
 February reserved. No calibration, deployment or credit training approved.
 
 2026-12-20 | Prepared the initial private repository, README, pinned audit dependencies and data exclusions. Next research task remains the January ranking comparison.
+
+2026-12-21 | Compared the frozen one-hour rule and logistic regression.
+See reports/xente_ranking.md. Six tests passed. At ten daily reviews,
+23/29 flags versus zero across all three assumed delays. Only 17 affected
+customers. Actual confirmation times and publication rights remain open.
+Next compare LightGBM under identical January conditions. Keep February
+reserved and credit training on hold. No deployment or threshold decision.
+
+2026-12-21 | Research and verification. See docs/fraud_methods.md for
+linked evidence and proposed tests. Compare absolute amount alone and
+remove amount magnitude from logistic regression alongside LightGBM.
+These comparisons have not run. Independent review checked 168 aggregate
+rows and 24 interval rows. Repeat generation matched both files. Six tests
+passed. TensorFlow import emitted compatibility errors. No changes to
+installed tools. The daily budget and actual outcome delays remain unknown.
 
 19. References and Data Sources
 
