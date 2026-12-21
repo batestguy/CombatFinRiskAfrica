@@ -1,8 +1,14 @@
 # What should Xente test next?
 
-21 December 2026 · Targeted research review and proposed experiments
+21 December 2026 · Research review and experiment handoff
 
-**First establish how much the model adds beyond payment size.** At ten
+**Update.** Steps 1–4 below ran on January only. At ten daily slots the
+amount rule tied logistic regression and LightGBM gained five hits.
+At twenty slots the amount rule led LightGBM by one. See the
+[comparison and uncertainty](../reports/xente_ranking.md). No model
+or operating threshold has been selected. Step 5 remains proposed.
+
+**Original research question.** At ten
 reviews per day, [logistic regression](../reports/xente_ranking.md) found
 23 of 29 flags, with 187 false alerts. The one-hour count found zero.
 Those results leave open whether a simple sort by absolute amount could
@@ -21,7 +27,7 @@ range. It does not establish which features explain the result.
 
 These studies motivate tests. Their results do not predict performance in Uganda.
 
-## Proposed January experiment
+## January protocol and proposed follow-up
 
 1. **Lock the comparison before fitting.** Reuse January 2–8, 9–15 and
    16–22 UTC. Train on labels assumed available strictly before each week

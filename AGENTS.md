@@ -9,6 +9,12 @@ Check sections 00 and 17–19. Resume at the first unverified gate. Preserve
 owner changes. Before finishing, update status, checks, evidence, failures,
 open questions and next action. Distinguish proposals from decisions.
 
+For the current fraud handoff read `reports/xente_ranking.md` and
+`docs/fraud_methods.md`. Reproduce with Python 3.12 and the separate
+`requirements-ranking.txt` environment using `python scripts/xente_ranking.py`.
+Keep generated tables local. Preserve February until the review unit,
+model, capacity and evaluation protocol have been frozen and reviewed.
+
 ## Evidence and privacy
 
 Keep SuperLender repeat-loan lateness separate from Xente payment fraud.

@@ -6,7 +6,7 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS | 2026-12-21
 Current phase       Phase 0
-Current activity    January baseline complete. See docs/fraud_methods.md for proposed comparisons.
+Current activity    January five-method comparison complete. Review unit and timing features next.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -33,6 +33,9 @@ NEXT PRIORITIES
 [x] Trace [13] to simulator [19]. Exclude from primary modelling.
 [x] Test whether mature credit outcomes and fraud labels support forward validation.
 [x] Record separate geographies for the two selected studies.
+[x] Compare activity, amount, full and reduced logistic models and LightGBM.
+[ ] Define the review unit and audit elapsed-time inputs before further fits.
+[ ] Freeze the evaluation protocol before opening the February reserve.
 
 At session start read AGENTS.md and this plan. Review sections 03–04 and
 17–19 before repeating searches. Resume from the last verified milestone.
@@ -381,7 +384,8 @@ Completion checklist
 [ ] Integration test traces a breach through case creation and expiry.
 [ ] Graph lift or lack of lift and threshold sensitivity recorded in card.
 [ ] Fairness findings, evidence gaps and clause mapping independently reviewed.
-Results and lessons: pending. No measured latency or review times.
+Preliminary January results in reports/xente_ranking.md. Gains depend on
+review capacity and unit. No measured latency or review times.
 
 11. Phase 3 — MLOps, Stress Testing, Copilot and Delivery (weeks 5–6)
 
@@ -562,6 +566,11 @@ Engineering and evidence checklist alongside the portfolio files
 
 17. Decision History
 
+2026-12-21 | Owner confirmed report clearance and Zindi code sharing
+requirements met. Authorized public release of the existing repository
+and history. Keep source archives, row data and fitted objects private.
+This confirmation covers the current release. Review future artifacts separately.
+
 2026-12-20 | Approved: prioritize genuine Nigerian evidence and require
 real primary records because simulated labels cannot establish real
 performance. Exclude Electric Sheep from primary modelling.
@@ -720,6 +729,15 @@ These comparisons have not run. Independent review checked 168 aggregate
 rows and 24 interval rows. Repeat generation matched both files. Six tests
 passed. TensorFlow import emitted compatibility errors. No changes to
 installed tools. The daily budget and actual outcome delays remain unknown.
+
+2026-12-21 | Ran the January comparison in docs/fraud_methods.md.
+At ten daily slots LightGBM found 28/29, amount and logistic 23/29,
+logistic without magnitude 1/29, activity 0/29. At twenty slots amount
+found all 29 and LightGBM missed one. Eight tests passed. See
+reports/xente_ranking.md for sensitivity and reproduction. Earlier
+publication questions for this release resolved by owner confirmation
+in section 17. No final scoring, credit training or deployment.
+Next define the review unit, check timing and test elapsed time separately.
 
 19. References and Data Sources
 

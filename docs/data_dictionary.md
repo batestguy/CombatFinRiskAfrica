@@ -30,6 +30,13 @@ to February 2019. The quality report uses only events before January 23 UTC.
 [Quality audit](../reports/xente_quality.md) and [timing protocol](../reports/split_feasibility.md).
 All feature eligibility assumes customer, amount and event time are visible at start.
 
+In the [ranking comparison](../reports/xente_ranking.md), amount means
+absolute UGX for the rule and log(1 + absolute UGX) for fitted models.
+The reduced model keeps the sign only. A hit requires selection of the
+flagged payment. A covered customer-day means any selected payment and
+any flagged payment share a customer and UTC date. This retrospective
+measure cannot establish that an earlier review would detect later fraud.
+
 ## SuperLender | separate credit study
 
 [Provider](https://zindi.world/competitions/data-science-nigeria-challenge-1-loan-default-prediction/data).

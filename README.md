@@ -6,12 +6,12 @@ How many flagged payments can a small review team investigate each day? This pro
 
 ## Current status · Phase 0
 
-The first [January fraud comparison](reports/xente_ranking.md) is complete. The review workspace and Risk Intelligence Copilot remain planned.
+The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The review workspace and Risk Intelligence Copilot remain planned.
 
 | Study | Evidence | Decision |
 |---|---|---|
 | SuperLender repeat loans | Only 335 of 4,368 loans were estimated due before the last application. All 335 had 15-day terms. Nigerian origin is inferred. | Hold training pending longer dated cohorts and reliable outcome timestamps. |
-| Xente payments in Uganda | At 10 daily reviews, logistic regression found 23 of 29 January flags across 210 reviews. The one-hour rule found zero. | Exploratory only. Just 17 customers had flags, and actual reporting delays are unknown. |
+| Xente payments in Uganda | At 10 daily reviews LightGBM found 28 of 29 flags. Ranking by amount found 23. At 20 reviews amount found all 29 and LightGBM found 28. | Exploratory only. Just 17 customers had flags, and actual reporting delays are unknown. |
 
 The studies keep identities separate. Late settlement does not establish default. Fraud confirmation dates are unavailable.
 
@@ -51,6 +51,8 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 
 ## Next milestone
 
-Compare LightGBM against the existing methods and a proposed amount-only rule at 5, 10 and 20 daily slots. See the [research findings and proposed experiment](docs/fraud_methods.md). Preserve February 6–12, 2019 for final evaluation.
+Define whether a review covers a payment or a customer. Then test elapsed time since the previous payment separately from any account links. See the [research and next checks](docs/fraud_methods.md). Preserve February 6–12, 2019 for final evaluation.
+
+The owner confirmed clearance for the reports and completion of Zindi’s code-sharing requirements. This repository includes original code, synthetic tests and aggregate reports. It grants no rights to the underlying datasets.
 
 [Master project plan](Naija%20Fintech%20Project.txt) · [Contributor guide](AGENTS.md)
