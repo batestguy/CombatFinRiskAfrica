@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 2 fraud documentation
-Current activity    Reserved evaluation complete. Private report verified.
-Next on request     Draft the Xente fraud model card. See section 18.
+Current activity    Xente rights reviewed. January summary prepared.
+Next on request     Define the Phase 2 review workflow using synthetic cases.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -44,7 +44,9 @@ TASK CHECKLIST
 [x] Freeze the evaluation protocol before opening the February reserve.
 [x] Build and independently review the evaluator using synthetic tests.
 [x] Run the reserved comparison only on owner direction.
-[ ] Draft the fraud model card and review publication rights before sharing.
+[x] Draft the private fraud model card.
+[x] Review publication rights. New results remain private.
+[ ] Contact Xente at project close and record the response.
 
 At session start read AGENTS.md and this plan. Review sections 03–04 and
 17–19 before repeating searches. Resume at the first unverified stage in each study.
@@ -797,6 +799,40 @@ fixed queues, reporting delay assumptions and limits of end-of-day ranking.
 No production decision. Do not reuse this sample for tuning or validation.
 Proposed next task on owner direction is a fraud model card documenting
 sensitivity, limitations and requirements for fresh validation.
+
+Xente model card | Private draft complete
+Local evidence in model_cards/xente_private.md and reports/xente_reserved.csv.
+Checked nine pooled comparisons, links and Git exclusion. Original report
+unchanged. No rerun or tuning. No failed content checks. Actual label
+delays and review capacity remain unknown. Proposed next on owner request
+is an artifact-specific rights review. No sharing or deployment approved.
+
+Xente publication review | 2026-12-21
+Challenge rules [3] restrict sharing competition data. The Zindi team
+invited research requests [18]. Neither explicitly clears this new card.
+Earlier owner clearance covers the prior release. The email search failed,
+so separate correspondence could not be verified. No external contact made.
+Prepared model_cards/xente.md from existing January material only. Keep
+new aggregates, small groups and customer omissions private. Differences
+between omission totals can reveal individual contributions. Exclude the
+private report, source records and fitted objects from public releases.
+Owner plans to contact Xente at project close and remove disputed material
+on request. Ask about derived reports and whether Zindi review is needed.
+Proposed next on request is a synthetic review workflow specification.
+
+Phase 2 handoff | 2026-12-21
+All 16 synthetic tests passed with python -m pytest -q -p no:cacheprovider.
+The January card is ready for the repository. The private card and reserved
+report stay local. No fresh evaluation, live threshold or service deployment.
+Credit training remains on hold. Contact Xente at project close only.
+
+Next on owner direction, draft the synthetic review workflow specification
+using section 12 and the Phase 2 checklist. Trace one fictional payment
+from score and reason through policy, case creation, simulated 30-minute
+deadline and human disposition. Specify expected results for normal,
+boundary, overdue, duplicate retry, replay and offline fallback cases.
+Keep the end-of-day research ranking separate from live decisions.
+Flag open staffing and escalation assumptions for review before coding.
 
 19. References and Data Sources
 

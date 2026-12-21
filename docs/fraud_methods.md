@@ -1,7 +1,7 @@
 # Xente development experiments
 
-The [reserved evaluation](xente_protocol.md) is complete. The next proposed
-task is the fraud model card. The research plan below records the earlier
+The [reserved evaluation](xente_protocol.md) is complete. The [model card](../model_cards/xente.md)
+summarizes January only. Reserved results remain private. The research plan below records the earlier
 development work.
 
 21 December 2026 · Research review and experiment handoff

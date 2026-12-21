@@ -11,11 +11,11 @@ Check prerequisites and wait for direction before starting another task. Preserv
 owner changes. Before finishing, update status, checks, evidence, failures,
 open questions and next action. Distinguish proposals from decisions.
 
-Next on owner direction, draft the Xente fraud model card under
-`model_cards/`. Read `docs/xente_protocol.md` and the final entry in
-section 18 first. Use the existing private report locally. If missing,
-request the original report instead of regenerating it. Keep any draft
-containing private findings local pending publication review.
+On owner request, resume with the Phase 2 synthetic review workflow
+specification. Read the last entry in section 18 and docs/xente_protocol.md.
+This task needs no private files. Keep the January card in model_cards/xente.md
+separate from the local private draft. Never regenerate a missing reserved
+report. Request the original only if a later task requires it.
 
 For the development comparison read `reports/xente_ranking.md` and
 `docs/fraud_methods.md`. Reproduce with Python 3.12 and the separate

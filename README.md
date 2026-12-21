@@ -6,7 +6,7 @@ How many flagged payments can a small review team investigate each day? This pro
 
 ## Current status
 
-The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The review workspace and Risk Intelligence Copilot remain planned.
+The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The [Xente model card](model_cards/xente.md) explains the development results and limits. The review workspace and Risk Intelligence Copilot remain planned.
 
 | Study | Evidence | Decision |
 |---|---|---|
