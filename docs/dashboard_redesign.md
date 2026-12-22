@@ -7,7 +7,8 @@ It pairs Lagos, Nigeria with Kampala, Uganda. Both offline layouts start
 with Palm & Plum, white evidence panels and Strong (22%) background
 artwork. Adjust the theme and opacity independently without clearing the
 case or draft. Reloading restores the defaults. The [comparison](../prototypes/compare.html)
-opens both layouts. The connected workspace remains separate.
+opens both layouts. The local review service uses this same City portraits
+layout with a connection control enabled only on the local service page.
 
 The repository uses original denomination drawings. A private preview
 uses naira photographs from [Ismail Seghosime](https://www.pexels.com/photo/currency-in-nigeria-5671470/)
@@ -116,5 +117,5 @@ Keep the synthetic label visible in both modes.
    layouts, long notes, tied events, empty and failed loads, lost ownership,
    overdue cases and offline image loading. Repeat connected workflow tests.
 
-The visual choice is recorded above. Usability testing with analysts and
-integration into the connected service remain pending.
+The [workspace review](workspace_review.md) records the original findings,
+their resolution and the independent checks. Analyst usability testing remains pending.

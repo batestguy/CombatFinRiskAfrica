@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 2 fraud documentation
-Current activity    Private photo-led preview with saved news. Weekly search disabled.
-Next on request     Review the private layout before connected workspace integration.
+Current activity    Phase 2 City portraits integrated with local service. Weekly search disabled.
+Next on request     Review remaining Phase 2 evidence against the section 10 checklist.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -956,6 +956,43 @@ or deployment. Review the selected layout before service integration.
 Release checks: 24 tests passed. Offline retry and replay matched. Browser
 checks confirmed 22% on both illustrated previews and the private photo
 view. Verified the weekly task is disabled. No private files staged.
+
+Phase 2 pre-integration review | 2026-12-22
+See docs/workspace_review.md for six findings, reproduction and acceptance checks.
+Browser checks covered three layouts offline and a temporary connected service.
+Server denied a stale write but old evidence remained visible. Returning to a
+draft reset the action to Close case. Integration stays on hold for correction
+and independent recheck. Offline retry and replay passed. Weekly search disabled.
+Actual zoom and analyst testing remain pending. No service or design changes.
+
+Phase 2 workspace integration | 2026-12-22
+Resolved the six workspace findings documented in docs/workspace_review.md.
+Independent browser checks verified lost access, failed refresh and restored
+referral before integration. Service now serves the illustrated City portraits
+layout. The photo and saved news version remains offline and private.
+First connected browser check raced server startup. Added a readiness check.
+All 28 tests passed, including four browser cases. Offline service replay
+matched. Verified compact and phone controls and disabled weekly search.
+No live analyst study or actual 200% zoom test. No deployment or phase change.
+On request review section 10 evidence gaps before further work.
+
+Phase 2 handoff | 2026-12-22
+Resume on owner request with the section 10 evidence review. Start with
+docs/workspace_review.md and docs/payment_review.md. Check tests against
+each scorer and reason code, then trace a breach through expiry. Check
+model_cards/xente.md and reports/xente_ranking.md for graph and threshold
+evidence. Record missing evidence and the status of independent fairness
+and clause review. Keep the phase open until the checklist is supported.
+Do not repeat the reserved evaluation or start Phase 3 during that review.
+
+Rebuilt both layouts with python scripts/build_review_prototypes.py and
+verified identical file hashes. python -m scripts.demo_review produced one
+case, an unchanged retry and matching replay. python -m pytest -q
+-p no:cacheprovider passed 28 tests with the browser checks enabled.
+The service learns of an ownership change on the next request. Actual
+200% zoom and analyst usability remain untested. Credit remains on hold.
+The private news and banknote preview stays local. Confirmed the weekly
+task is disabled. No DeepSeek calls or deployment are part of this release.
 
 19. References and Data Sources
 

@@ -12,8 +12,7 @@ from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 from starlette.requests import Request
-from starlette.responses import JSONResponse
-from starlette.responses import FileResponse
+from starlette.responses import HTMLResponse, JSONResponse
 from starlette.routing import Route
 
 from .review import Action, Identifier, Payment, Review
@@ -76,9 +75,20 @@ def create_app(service=None, credentials=None):
         return JSONResponse({"demo": True, **result}, headers={
             "Cache-Control": "no-store", "Server-Timing": f"app;dur={elapsed:.3f}"})
 
-    async def dashboard(request):
-        return FileResponse(Path(__file__).resolve().parents[2] / "payment_review.html",
-                            headers={"Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
+    def dashboard(request):
+        # Enable only the bundled public design. Standalone previews stay offline.
+        template = Path(__file__).resolve().parents[2] / "prototypes" / "editorial.html"
+        html = template.read_text(encoding="utf-8").replace(
+            'data-service="offline"', 'data-service="local"', 1
+        ).replace("connect-src 'none'", "connect-src 'self'", 1)
+        return HTMLResponse(html, headers={
+            "Cache-Control": "no-store",
+            "Content-Security-Policy": (
+                "default-src 'none'; img-src data:; script-src 'unsafe-inline'; "
+                "style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; "
+                "base-uri 'none'; form-action 'none'"
+            ),
+        })
 
     return Starlette(routes=[
         Route("/", dashboard),

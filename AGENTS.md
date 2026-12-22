@@ -11,12 +11,15 @@ Check prerequisites and wait for direction before starting another task. Preserv
 owner changes. Before finishing, update status, checks, evidence, failures,
 open questions and next action. Distinguish proposals from decisions.
 
-The Phase 2 analyst workspace is payment_review.html. Offline alternatives
-are in prototypes/compare.html. Owner prefers the photo-led layout.
+The Phase 2 service serves prototypes/editorial.html at the root. Edit
+payment_review.html and the design inputs, then rebuild both offline
+layouts with python scripts/build_review_prototypes.py.
 Private news preview is data/private/naira/review.html. Keep it local.
 Keep the weekly search disabled. Revisit the public news workflow in
 Phase 3 stage 3 on owner request. See sections 05, 11 and 18.
-Review the remaining Phase 2 evidence gaps before advancing.
+Read docs/workspace_review.md for the independent recheck and integration.
+On owner request, review the remaining Phase 2 evidence against section
+10. Start with the handoff at the end of section 18. Keep Phase 3 on hold.
 Run the offline service demonstration with python -m scripts.demo_review.
 Read the last entry in section 18 and docs/payment_review.md.
 Keep data/private/ local. Keep the January card in model_cards/xente.md

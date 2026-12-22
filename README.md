@@ -6,6 +6,12 @@ How many flagged payments can a small review team investigate each day? This pro
 
 ## Current status
 
+**Phase 2 handoff.** The local service now uses City portraits. The
+[workspace review](docs/workspace_review.md) records the six corrections
+and the independent recheck. The next task is to assess the remaining
+evidence against section 10 of the [project plan](Naija%20Fintech%20Project.txt).
+See the final entry in section 18 for reproduction checks and open questions.
+
 The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The [Xente model card](model_cards/xente.md) explains the development results and limits. The local analyst workspace is available. The Risk Intelligence Copilot remains planned.
 
 | Study | Evidence | Decision |
@@ -32,11 +38,17 @@ fictional cases. The clock is paused. Reloading resets all preview actions.
 Expand the evidence, replay a decision, then enter a reason and save an
 action. Finish or release your current case before claiming the next.
 
-For stored cases, start the [local service](docs/payment_review.md#running-the-service)
+For stored cases in City portraits, start the [local service](docs/payment_review.md#running-the-service)
 and visit http://127.0.0.1:8000/ in your browser. Choose Connect and use
 a reviewer or lead key. The service queue starts empty until intake submits
 synthetic payments. Use Refresh queue for updated times and assignments.
 Disconnect returns to the fictional preview.
+
+Use Compact view to hide the city strip and appearance controls. Go to
+decision focuses the reason field. Choose an action before saving. Draft
+reasons and actions stay together while switching cases. Access loss
+clears drafts. If a request fails, refresh before trying another action.
+See the [browser review](docs/workspace_review.md) for tested scenarios.
 
 Install the requirements below, then run `python -m scripts.demo_review`.
 This offline exercise uses a temporary database and disposable in-memory
@@ -54,6 +66,12 @@ python -m pytest -q -p no:cacheprovider
 ```
 
 Tests use synthetic fixtures and require no private archives or paid services.
+
+For the optional browser checks, install `playwright==1.65.2` in the test
+environment and use Edge or Playwright Chromium. Run
+`python -m pytest tests/test_review_browser.py -q -p no:cacheprovider`.
+Without browser dependencies these checks are skipped. Rebuild generated
+layouts after editing the base HTML or design files and before testing.
 
 ## Reproduce the private audits
 
