@@ -6,7 +6,7 @@ How many flagged payments can a small review team investigate each day? This pro
 
 ## Current status
 
-The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The [Xente model card](model_cards/xente.md) explains the development results and limits. The review workspace and Risk Intelligence Copilot remain planned.
+The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The [Xente model card](model_cards/xente.md) explains the development results and limits. The local analyst workspace is available. The Risk Intelligence Copilot remains planned.
 
 | Study | Evidence | Decision |
 |---|---|---|
@@ -14,6 +14,35 @@ The [January comparison](reports/xente_ranking.md) covers two rules, two logisti
 | Xente payments in Uganda | At 10 daily reviews LightGBM found 28 of 29 flags. Ranking by amount found 23. At 20 reviews amount found all 29 and LightGBM found 28. | Exploratory only. Just 17 customers had flags, and actual reporting delays are unknown. |
 
 The studies keep identities separate. Late settlement does not establish default. Fraud confirmation dates are unavailable.
+
+## Run a local payment review
+
+Open [City portraits](prototypes/editorial.html) locally for the selected
+Lagos and Kampala layout. It starts with Palm & Plum and a 22% illustrated
+watermark. The [design notes](docs/dashboard_redesign.md) explain the
+private photo and news preview and the deferred Phase 3 automation.
+
+Open the [design comparison](prototypes/compare.html) locally to switch
+between two independent offline prototypes. Both use fictional Ugandan
+payments. Project & photos includes the Lagos and Kampala image credits.
+Rebuild both studies with `python scripts/build_review_prototypes.py`.
+
+Open [payment_review.html](payment_review.html) in a browser for five
+fictional cases. The clock is paused. Reloading resets all preview actions.
+Expand the evidence, replay a decision, then enter a reason and save an
+action. Finish or release your current case before claiming the next.
+
+For stored cases, start the [local service](docs/payment_review.md#running-the-service)
+and visit http://127.0.0.1:8000/ in your browser. Choose Connect and use
+a reviewer or lead key. The service queue starts empty until intake submits
+synthetic payments. Use Refresh queue for updated times and assignments.
+Disconnect returns to the fictional preview.
+
+Install the requirements below, then run `python -m scripts.demo_review`.
+This offline exercise uses a temporary database and disposable in-memory
+credentials. It scores a fictional payment, claims and closes the case,
+retries the request and replays the decision. No private data is needed.
+See the [review workflow](docs/payment_review.md) for service controls.
 
 ## Run the tests
 

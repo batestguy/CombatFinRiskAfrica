@@ -1,0 +1,39 @@
+body{--green:#006447;--mint:#e0f2e9;--line:#dcded6;--muted:#52625e;background:#f6f4ed;color:#152e28;font-family:"Segoe UI",sans-serif}
+header{background:#073e32;padding:13px 3.5%;border-bottom:3px solid #bc8848}
+.brand svg{width:38px}.brand span{color:#90ecc0}header .badge{background:#205849;color:white}
+main{width:93%;max-width:1550px;margin:18px auto}h1{font:normal 38px/1.12 Georgia,serif;letter-spacing:-1.2px}
+.photos{display:grid;grid-template-columns:1.35fr 1fr;gap:5px;margin:0 0 20px}
+figure{margin:0;position:relative;isolation:isolate;overflow:hidden;background:#153e33;color:white}
+figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2}
+figure:first-child img{object-position:center 36%}
+figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061e1ce6,transparent 85%);z-index:-1}
+figcaption{padding:74px 24px 17px}figcaption b{font:normal 29px Georgia;display:block}figcaption span,.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:700}
+figcaption span{border-left:4px solid #68d7a0;padding-left:8px}figure+figure span{border-color:#f3bc50}
+.kicker{color:var(--green);margin-bottom:5px}.panel{border-radius:8px;box-shadow:none}.pad{padding:17px 20px}
+.entry{padding:14px 18px}.entry[aria-current=true]{background:#e8f4ec}.entry small{font-size:12px}.layout{margin-top:16px;gap:16px}
+.chart{background:#f6f7f2;border-color:#dfe5dc}.track{background:#b6cec2;height:4px;margin:38px 9px 18px}.dot{top:-5px}
+.dot em{position:absolute;bottom:17px;white-space:nowrap;right:-8px;color:#00583f;font:600 11px "Segoe UI",sans-serif}
+#result:not(:empty){padding:10px 12px;background:#edf6ee;margin-top:12px;border-left:3px solid var(--green)}
+#decision{margin-top:12px}textarea{margin:5px 0}.actions{margin:4px 0}.actions select{flex:1}
+.reason{background:#eef6f1;padding:10px 13px;border-left:3px solid #00754b;margin-top:10px;font-size:13px}
+footer a,dialog a{color:var(--green)}footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+#about{max-width:min(880px,94%);padding:24px}#about p{margin:14px 0}#about .photos{margin-top:16px}
+#about figcaption{padding:100px 15px 15px}.stripe{display:inline-block;width:26px;height:15px;background:linear-gradient(90deg,#008751 33%,white 33% 66%,#008751 66%);vertical-align:middle;border:1px solid #ffffff45;margin-right:7px}
+.desk{background:#eff3f4;color:#112b38;--line:#d7e1e3;--green:#006849}
+.desk header{background:#102b37;border-color:#008751}.desk h1{font:650 28px "Segoe UI",sans-serif}
+.desk .panel{border-radius:6px}.desk .chart{background:#f4f8f9}.desk .entry{padding:13px 16px}
+.desk .facts{grid-template-columns:1fr 1fr;gap:12px}.desk .facts>div:first-child{grid-column:1/-1}
+.desk .facts>div+div{padding-left:0;border:0}.desk .money{font-size:31px}
+.desk .actions>*{width:100%;flex:auto}.desk textarea{min-height:126px}
+.desk .entry strong,.desk time,.desk .num{font-family:Consolas,monospace}
+.desk .entry strong{letter-spacing:.3px}.desk .pad{padding:18px}
+.desk .layout{grid-template-columns:minmax(290px,25%) minmax(0,1fr)}
+@media(min-width:1120px){
+.desk #detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(272px,34%);align-content:start;background:transparent;border:0;gap:0 16px}
+.desk #detail>.pad{background:white;border:1px solid var(--line);grid-column:1}
+.desk #detail>.pad:first-child{border-radius:6px 6px 0 0}
+.desk #detail>.pad:nth-child(2):not(:last-child){border-top:0;border-radius:0 0 6px 6px}
+.desk #detail>.pad:last-child{grid-column:2;grid-row:1/3;align-self:start;border-top:4px solid var(--green);border-radius:6px}
+.desk #detail>.pad:last-child h3{font-size:19px}.desk #replay{width:100%}
+}
+@media(max-width:730px){.photos{grid-template-columns:1fr 1fr}figcaption,#about figcaption{padding:64px 10px 12px}figcaption b{font-size:19px}figcaption span{font-size:9px;letter-spacing:.4px;padding:0;border:0}h1{font-size:28px}.desk .layout{grid-template-columns:1fr}.pad,.desk .pad{padding:14px}.dot em{font-size:10px}.brand{font-size:16px}#about{padding:14px}.desk .money{font-size:25px}.actions select{min-width:140px}}

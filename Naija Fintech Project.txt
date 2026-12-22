@@ -6,12 +6,12 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 2 fraud documentation
-Current activity    Xente rights reviewed. January summary prepared.
-Next on request     Define the Phase 2 review workflow using synthetic cases.
+Current activity    Private photo-led preview with saved news. Weekly search disabled.
+Next on request     Review the private layout before connected workspace integration.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
-Development         Offline fraud evaluation complete. Credit and service unbuilt.
+Development         Offline fraud evaluation complete. Local demo service only. Credit on hold.
 
 AI delivery         Risk Intelligence Copilot planned. Paid use disabled.
 
@@ -46,6 +46,8 @@ TASK CHECKLIST
 [x] Run the reserved comparison only on owner direction.
 [x] Draft the private fraud model card.
 [x] Review publication rights. New results remain private.
+[x] Specify payment review and trace a real development event privately.
+[x] Review staffing scenarios and propose escalation and handover rules.
 [ ] Contact Xente at project close and record the response.
 
 At session start read AGENTS.md and this plan. Review sections 03–04 and
@@ -414,6 +416,13 @@ Stages
    packages. Mock all external calls in CI. With spending approval, test
    tool calling and structured responses before running the live benchmark.
 
+   Future design review requested by owner: consider a separate weekly
+   fintech news workflow using DeepSeek for summaries of cleared public
+   material. Decide whether multiple agents are warranted before changing
+   section 05. Keep search, source checks and publishing separate from
+   scoring and case records. This proposal is outside the six benchmarked
+   capabilities. No live calls, schedule or spending approved by this note.
+
 4. Specify baseline and two GDP/nonperforming-loan shocks. Explain how
    shocks affect repayment risk. Model expected loss separately only with supported default, exposure and loss given
    default assumptions and distinguish scenarios from forecasts.
@@ -549,7 +558,7 @@ Walkthrough stages | planned, synthetic examples
 Review package
 [ ] One-page decision brief with baseline, trade-offs, limits and recommendation
 [ ] reports/split_feasibility.md and reports/queue_evaluation.md
-[ ] Local analyst workspace, labelled fixtures and replay demonstration
+[x] Local analyst workspace, labelled fixtures and replay demonstration
 [ ] reports/ai_evaluation.md with unsupported claims and refused actions
 [ ] Runbook for input failure, provider outage, drift and model rollback
 
@@ -565,7 +574,7 @@ Engineering and evidence checklist alongside the portfolio files
 [ ] Private input setup, profiling, validated tables and as-of feature tests
 [ ] Repayment and fraud baselines, calibrated scores, thresholds and time audits
 [ ] Explanation mapping, proxy checks and subgroup limitations
-[ ] Scoring API, rules, case status, timestamps and deadline tests
+[x] Scoring API, rules, case status, timestamps and deadline tests (local payment demo)
 [ ] Versioned runs, model registry, repeatable workflows and drift monitoring
 [ ] Risk Intelligence Copilot with six read-only capabilities
 [ ] LangGraph investigation with review pause, refusal and recovery tests
@@ -833,6 +842,120 @@ deadline and human disposition. Specify expected results for normal,
 boundary, overdue, duplicate retry, replay and offline fallback cases.
 Keep the end-of-day research ranking separate from live decisions.
 Flag open staffing and escalation assumptions for review before coding.
+
+Phase 2 review specification | 2026-12-22
+Owner confirmed real Xente data for private work. Follow up at project close.
+docs/payment_review.md gives a fictional public example and acceptance cases.
+Local only, run python data/private/build_review.py to write data/private/review.md.
+Selected one qualifying January payment before January 23 without using flags.
+Unique keys, two prior-hour counts, test points and deadline arithmetic passed.
+Sandbox startup failed. The approved local run succeeded. No reserved evaluation.
+Scoring rules, review times and disposition are simulated. Service tests remain
+unrun because the service is unbuilt. On request review staffing, overflow,
+escalation, clock boundaries and override permissions before coding.
+
+Phase 2 staffing review | 2026-12-22
+Ran python data/private/review_capacity.py on January 1–22 development
+arrivals with December 31 history. Private results in data/private/review_capacity.md.
+All 12 scenarios completed. Day coverage, keys, queue examples and capacity
+ordering passed. Detailed outcomes remain in the private report.
+No labels or reserve evaluation. Simulated service times cannot establish
+staffing needs. No implementation tests yet. See docs/payment_review.md
+for proposed settings. Confirm staffing, escalation, override and rule
+defaults with owner before coding. No live policy approved.
+
+Phase 2 local scoring and queue | 2026-12-22
+Owner proceeded with demo settings. Implemented src/serving and scripts/demo_review.py.
+Independent review covered concurrent retries, case access and replay. Restricted
+intake and evidence access, recorded both handover actors and froze replay inputs.
+Initial test runs hit Windows temporary directory permissions and a database lock.
+Used an isolated temporary directory and closed test connections explicitly.
+python -m pytest -q -p no:cacheprovider passed all 24 tests including rollback,
+concurrent claims, offline routing, expiry and replay without the current clock.
+python -m scripts.demo_review closed one case with unchanged retry and matching
+replay. git diff --check passed. Flags refresh on requests. No external notices,
+live scoring, private evaluation or deployment. No staffed manager inbox.
+Next on request build the local analyst workspace. Live staffing remains unknown.
+
+Phase 2 analyst workspace | 2026-12-22
+payment_review.html opens offline with five synthetic cases and a paused clock.
+The local service also serves it at / with optional reviewer connection.
+Checked the desktop layout and 375-pixel width, search, replay, closure and
+claim in Edge. A temporary local service passed claim, replay, closure and
+empty queue checks. All 24 Python tests passed. Preview changes reset on
+reload. Connected times update on manual refresh. No real payments or
+publication. Next on request review remaining Phase 2 evidence gaps.
+
+Phase 2 workspace redesign planning | 2026-12-22
+Reviewed the current queue and case view, Stripe risk insights, W3C color
+guidance and two Wikimedia Commons photo descriptions and licences.
+Proposal in docs/dashboard_redesign.md. The first queue reason hides a
+second trigger in FR-1048. Photo placement and crop remain open. No images
+installed, no user testing or interface changes. On request compare the
+two layouts before implementation. Phase 2 evidence review remains pending.
+
+Phase 2 design comparison | 2026-12-22
+Open prototypes/compare.html. A pairs Lagos and Kampala above the queue.
+B keeps both cities in the project overview. Nigeria is the project home.
+Uganda is the payment study. Both standalone files use synthetic cases.
+Photo credits and licences appear under Project & photos. Browser checks
+covered image loading, replay, close, claim and widths 375, 768 and 1360.
+The connected interface remains unchanged. Owner layout choice and analyst
+usability feedback remain open. No production or public release.
+
+Phase 2 theme exploration | 2026-12-22
+Both prototypes now offer five themes and off, 3%, 5% or 8% watermark.
+Original decorative denomination outlines reference the CBN currency gallery
+https://www.cbn.gov.ng/currency/gallery.html. No banknote photographs used.
+Browser checks passed for both layouts, all theme and opacity combinations,
+retained draft notes, replay and 375, 768 and 1360 pixel widths. The original
+layout colours and 5% are preview defaults pending owner selection.
+
+Phase 2 colour preview | 2026-12-22
+Owner requested Palm & Plum with white accents and 8% currency artwork.
+Set both offline preview defaults accordingly. Connected design unchanged.
+
+Private photo preview | 2026-12-22
+Owner requested real naira photos. Local data/private/naira/compare.html
+shows two offline Palm & Plum previews at 8% with Pexels photos credited
+inside each page. Tested themes, opacity, draft retention, replay and three
+viewport widths. No public redistribution or change to the service.
+Review currency reproduction permissions before any public use.
+
+Phase 2 private news preview | 2026-12-22
+Owner prefers the photo-led view. Open data/private/naira/review.html.
+Palm & Plum, 16% currency photos, Lagos and Kampala captions. The sidebar
+rotates five dated reports every five seconds, with pause, navigation,
+all sources and credited illustrative photos. Tested 375–1360 widths,
+rotation, pause, images and case replay. Private only. No scoring changes.
+Windows task CombatFinRiskAfrica-WeeklyNews runs weekly.py --refresh on
+Mondays at 08:00 Lagos, first scheduled 28 December. Interactive login,
+internet, installed Codex and ChatGPT allowance required. Read-only web
+research in a temporary folder, no case data or paid model API. Five-story
+dry run passed. Scheduled execution itself is pending. See news-status.txt.
+Reopen the file after updates. Keep last edition on failed validation.
+Stories ranked by local relevance, impact and recency, with a 30-day
+fallback. No independent measure of popularity. Review photo rights before
+publication. No integration with the planned hosted Copilot yet.
+
+Phase 2 hold and Phase 3 planning | 2026-12-22
+Owner deferred automated news to the future DeepSeek design. Disabled
+CombatFinRiskAfrica-WeeklyNews and verified Disabled in Windows. The
+existing five saved stories still rotate locally. Sections 05, 11 and 17
+currently specify one read-only Copilot. Multiple agents for public news
+remain a design question for Phase 3 stage 3. No DeepSeek calls made.
+
+Phase 2 documentation and release scope | 2026-12-22
+Owner selected City portraits with Palm & Plum, white panels and Strong
+22% opacity. See docs/dashboard_redesign.md. Publish the synthetic service,
+tests, design comparison, illustrated watermark and credited city images.
+Keep source data, private reports, banknote photos, news snapshot and local
+updater outside Git. Weekly search remains disabled. No hosted integration
+or deployment. Review the selected layout before service integration.
+
+Release checks: 24 tests passed. Offline retry and replay matched. Browser
+checks confirmed 22% on both illustrated previews and the private photo
+view. Verified the weekly task is disabled. No private files staged.
 
 19. References and Data Sources
 

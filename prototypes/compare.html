@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare review designs · CombatFinRiskAfrica</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f2ec;color:#12372d;font:15px/1.45 "Segoe UI",sans-serif}
+header{background:#073d31;color:white;padding:20px 3%;border-bottom:4px solid #b78e54;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+h1{font:normal 30px Georgia;margin:4px 0}small{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.8px;color:#adedd0}
+nav{display:flex;gap:6px;flex-wrap:wrap}button,a{font:600 14px "Segoe UI",sans-serif;border-radius:6px;border:1px solid #9fb8b0;padding:9px 14px;color:white;background:transparent;cursor:pointer}
+button[aria-pressed=true],button:hover{background:white;color:#103c30}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 2% 20px}section{min-width:0}h2{margin:0;font-size:19px}p{margin:4px 0;color:#415b55;font-size:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0;flex-wrap:wrap}
+a{color:#00553e;background:white;text-decoration:none}.stage{overflow:hidden;border:1px solid #c4d2c8;border-radius:9px;background:white}
+iframe{border:0;transform-origin:top left;display:block}main.single{grid-template-columns:1fr}footer{margin:0 2% 22px;color:#405a51}
+@media(max-width:920px){main{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body>
+<header><div><small>CombatFinRiskAfrica · Nigeria</small><h1>Two ways to review a payment</h1></div>
+<nav aria-label="View layout"><button data-mode="both" aria-pressed="true">Compare</button><button data-mode="a">A · City portraits</button><button data-mode="b">B · Review desk</button></nav></header>
+<main>
+<section id="a"><div class="row"><div><h2>A · City portraits</h2><p>Lagos and Kampala above the review queue.</p></div><a href="editorial.html" target="_blank" rel="noopener">Open A ↗</a></div><div class="stage"><iframe title="City portraits prototype" src="editorial.html"></iframe></div></section>
+<section id="b"><div class="row"><div><h2>B · Review desk</h2><p>Decisions beside the evidence. Cities under Project &amp; photos.</p></div><a href="desk.html" target="_blank" rel="noopener">Open B ↗</a></div><div class="stage"><iframe title="Review desk prototype" src="desk.html"></iframe></div></section>
+</main>
+<footer>Try replaying FR-1048 in each design. Both use the same fictional Ugandan payments. Your actions stay in each preview until you reset or reload.</footer>
+<script>
+let mode="both";
+function fit(){
+ document.querySelector("main").classList.toggle("single",mode!=="both");
+ document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ for(const s of document.querySelectorAll("section")){
+ s.hidden=mode!=="both"&&s.id!==mode;
+ if(s.hidden)continue;
+ const f=s.querySelector("iframe"), w=f.parentElement.clientWidth,scale=mode==="both"&&innerWidth>650?Math.min(1,w/1320):1;
+ const h=scale===1?Math.max(700,innerHeight-220):1160;
+ f.style.width=Math.floor(w/scale)+"px";f.style.height=h+"px";f.style.transform="scale("+scale+")";f.parentElement.style.height=Math.ceil(h*scale+2)+"px";
+ }
+}
+document.querySelector("nav").onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;fit()}};
+window.onresize=fit;fit()
+</script></body></html>

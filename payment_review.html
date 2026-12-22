@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment review · CombatFinRiskAfrica</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#15293c;font:14px/1.45 "Segoe UI",Arial,sans-serif;--line:#dce4e9;--muted:#506578;--green:#006e63;--mint:#e4f5ef}
+header,.row,.brand,.tags,.tabs,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row{justify-content:space-between}
+header{background:#102839;color:white;padding:15px max(4%,calc((100% - 1340px)/2));justify-content:space-between}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.5px}.brand span{color:#79dfc4}.brand svg{width:32px}
+main{width:92%;max-width:1340px;margin:28px auto}.layout{display:grid;grid-template-columns:minmax(295px,30%) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:15px}small,.muted,time{color:var(--muted);font-size:13px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #bfced7;background:white;border-radius:7px;padding:9px 13px}button{font-weight:600;cursor:pointer}button:hover{background:#edf5f6}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2887e4;outline-offset:2px}
+.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#00594f}.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:5px;font-size:12px;font-weight:600;background:var(--mint);color:var(--green)}header .badge{background:#284656;color:#a6f1da}.warn{background:#fff1d7;color:#894a00}.late{background:#fce7e7;color:#ad3035}.neutral{background:#edf2f6;color:#445d70}
+.panel{border:1px solid var(--line);border-radius:13px;background:white;box-shadow:0 2px 4px #10283905;overflow:hidden}.pad{padding:20px 23px}.line{border-bottom:1px solid var(--line)}.tabs{gap:18px;margin:15px 0 12px}.tabs button{padding:3px 0 7px;border:none;border-bottom:2px solid transparent;border-radius:0;font-size:13px;color:var(--muted)}.tabs [aria-pressed=true]{color:var(--green);border-color:var(--green)}
+input,textarea{width:100%}textarea{resize:vertical;min-height:68px;margin:9px 0}.entry{display:block;text-align:left;border-radius:0;border:none;border-bottom:1px solid var(--line);width:100%;padding:17px 21px;font-weight:400}.entry[aria-current=true]{background:#ecf8f4;box-shadow:inset 4px 0 var(--green)}.entry .row+.row{margin-top:8px}.entry strong{font-size:16px}.entry .row{gap:5px}.num,.badge,time{font-variant-numeric:tabular-nums}.num{font-weight:650}.big{font-size:29px;letter-spacing:-.8px;line-height:1.3}.eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}.facts{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px;margin:20px 0}.facts>div+div{border-left:1px solid var(--line);padding-left:22px}.facts .num{font-size:21px;display:block;margin-top:5px}.facts .money{font-size:26px}.track{position:relative;height:8px;border-radius:8px;background:#dbe7eb;margin:25px 9px 14px}.dot{position:absolute;width:14px;height:14px;top:-3px;transform:translateX(-50%);border-radius:50%;background:#138678;border:2px solid white;box-shadow:0 0 0 1px #138678}.dot.current{background:#15293c;box-shadow:0 0 0 2px #15293c}.chart{background:#f5f8fa;border:1px solid #e5ecef;padding:15px 18px;border-radius:9px;margin:14px 0}.chart time{font-size:12px}.events{padding-left:20px}.events li{padding:4px}.actions{margin-top:8px}details{margin-top:14px}summary{cursor:pointer;color:var(--green);font-weight:600}#message:not(:empty){margin:14px 0;border-left:4px solid var(--green);padding:12px;background:white}#message.error{border-color:#b33636;color:#99252a}.empty{padding:30px;color:var(--muted)}#detail{overflow-wrap:anywhere}.ghost{background:transparent;color:white;border-color:#718591}.ghost:hover{background:#284656}dialog{border:none;border-radius:12px;max-width:min(420px,92%)}dialog::backdrop{background:#12283988}dialog input{margin:15px 0}footer{margin:20px 0;font-size:12px;color:var(--muted)}
+@media(max-width:950px){.layout{grid-template-columns:275px minmax(0,1fr);gap:12px}.pad,.entry{padding:15px}.facts{grid-template-columns:1fr 1fr}.facts>div:first-child{grid-column:1/-1}.facts>div+div{padding-left:0;border:none}}
+@media(max-width:730px){.layout{grid-template-columns:1fr}.brand{font-size:16px}header{gap:8px}main{margin:17px auto}#list{max-height:235px;overflow:auto}h1{font-size:25px}.big{font-size:23px}.actions>*{flex:auto}.facts{gap:10px}.tabs{margin:9px 0}.chart{padding:12px}.chart time{font-size:11px}}
+</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M18 2 33 8v11q0 11-15 19Q3 30 3 19V8Z" fill="none" stroke="#77debf" stroke-width="3"/><path d="m10 20 5 5 11-12" fill="none" stroke="#fff" stroke-width="3"/></svg><div>CombatFinRisk<span>Africa</span></div></div><div class="tags"><span class="badge">Synthetic demo</span><span id="mode">Offline preview</span><button class="ghost" id="connect" hidden>Connect</button></div></header>
+<main><div class="row"><div><h1>Payment review</h1><p class="muted" id="intro">Review the evidence and record your decision.</p></div><div class="tags"><span id="clock" class="muted"></span><button id="reset">Reset demo</button></div></div>
+<div role="status" id="message"></div>
+<div class="layout"><aside class="panel"><div class="pad line"><div class="row"><h2>Review queue</h2><span class="badge neutral" id="count"></span></div><div class="tabs" id="tabs"></div><input id="search" type="search" placeholder="Find a case" aria-label="Find a case by ID"></div><div id="list"></div><div class="pad muted">Earliest deadline first</div></aside>
+<section id="detail" class="panel" aria-label="Case review"></section></div>
+<footer>Demo rules v1 · All times in UTC · Decisions do not affect real payments.</footer></main>
+<dialog id="login"><form id="sign"><h2>Local review service</h2><p>Use your reviewer or shift lead access key. It stays in memory until you disconnect.</p><input id="secret" type="password" autocomplete="off" aria-label="Reviewer access key" required><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Connect</button></div></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const utc=t=>new Date(t*1000).toISOString().slice(11,19), money=n=>Number(n).toLocaleString("en-US");
+let rows=[],current,tab="Open",key="",busy=false,actor="r1",drafts={},selected;
+const base=Date.UTC(2026,0,14,10,24)/1000;
+const labels={SCORE_LIMIT:"Score threshold",VELOCITY:"Frequent payments",LIST_MATCH:"Demo list match",SCORER_UNAVAILABLE:"Scorer unavailable"};
+function notice(s="",error=false){$("message").textContent=s;$("message").className=error?"error":""}
+function reset(){
+ rows=[[1048,125000,[55,37,16,12,3],4],[1049,37500,[52,46,30,19,8,2],8],[1050,82000,[43,22,9],13],[1051,18000,[],17,true],[1052,210000,[49,31,12,4],24]].map(([id,amount,mins,left,listed],i)=>{
+ const start=base-(30-left)*60,score=(amount>=50000?40:0)+(mins.length>=3?40:0), hits=[];
+ if(score>=80)hits.push("SCORE_LIMIT");if(mins.length>=5)hits.push("VELOCITY");if(listed)hits.push("LIST_MATCH");
+ return {decision:{case_id:"FR-"+id,score,hits,prior_count:mins.length,threshold:80,deadline:start+1800,created:start},remaining:left*60,owner:i?null:"r1",state:i?"waiting":"claimed",[i?"hiddenEvidence":"evidence"]:{payment_id:"PAY-"+(7201+i),amount,start:new Date(start*1000).toISOString(),history:mins.map(m=>new Date((start-m*60)*1000).toISOString())},events:[{at:start,kind:"queued",actor:"system"},...i?[]:[{at:start+300,kind:"claim",actor:"r1"},{at:start+1500,kind:"warning",actor:"system"}]]}
+ });actor="r1";tab="Open";drafts={};$("search").value="";current=rows[0];$("clock").textContent="14 Jan 2026 · 10:24 UTC · Paused";notice();render()
+}
+const id=r=>r.decision.case_id,short=r=>id(r).slice(0,8),closed=r=>r.state==="closed";
+function timer(r){let t=Math.ceil(r.remaining);return closed(r)?'<span class="badge neutral">Closed</span>':'<span class="badge '+(r.overdue?'late':t<=300?'warn':'neutral')+'">'+(r.overdue?"Overdue":!t?"Due now":Math.floor(t/60)+"m "+String(t%60).padStart(2,"0")+"s left")+'</span>'}
+function list(){
+ const open=rows.filter(r=>!closed(r));$("count").textContent=open.length+" open";
+ $("tabs").innerHTML=(key?["Open","Waiting","Claimed"]:["Open","Waiting","Closed"]).map(t=>'<button aria-pressed="'+(tab===t)+'" data-tab="'+t+'">'+t+'</button>').join("");
+ const shown=rows.filter(r=>(tab==="Open"?!closed(r):r.state===tab.toLowerCase())&&id(r).toLowerCase().includes($("search").value.toLowerCase()));
+ $("list").innerHTML=shown.map(r=>'<button class="entry" data-id="'+esc(id(r))+'" aria-current="'+(current&&id(r)===id(current))+'"><span class="row"><strong>'+esc(short(r))+'</strong>'+timer(r)+'</span><span class="row"><small>'+esc(labels[r.decision.hits[0]])+'</small><span class="num">'+(r.decision.score??"—")+' pts</span></span><span class="row"><small>'+esc(r.owner? "Reviewer "+r.owner.toUpperCase():"Waiting")+'</small><time>Due '+utc(r.decision.deadline)+'</time></span></button>').join("")||'<div class="empty">No matching cases.</div>';
+}
+function evidence(r){
+ const e=r.evidence,d=r.decision,start=Date.parse(e.start)/1000,prior=(e.history||[]).map(t=>Date.parse(t)/1000).filter(t=>t>=start-3600&&t<start).sort((a,b)=>a-b);
+ return '<div class="facts"><div><span class="eyebrow">Payment amount</span><span class="num money">UGX '+money(e.amount)+'</span></div><div><span class="eyebrow">Demo score</span><span class="num">'+(d.score??"Unavailable")+(d.score===null?"":" pts")+'</span><small>Threshold '+d.threshold+'</small></div><div><span class="eyebrow">Review due</span><span class="num">'+utc(d.deadline)+'</span><small>30-minute window</small></div></div>'+
+ '<div class="tags">'+d.hits.map(h=>'<span class="badge warn">'+esc(labels[h])+'</span>').join("")+'</div></div><div class="pad line"><div class="row"><h3>Payment activity</h3><small>Previous 60 minutes</small></div>'+
+ (e.history===null?'<p>History unavailable. Manual review required.</p>':'<div class="chart"><div class="row"><b>'+prior.length+' earlier payments</b><small>● Current payment</small></div><div class="track" aria-hidden="true">'+prior.map(t=>'<span class="dot" title="'+utc(t)+' UTC" style="left:'+((t-start+3600)/36)+'%"></span>').join("")+'<span class="dot current" style="left:100%"></span></div><div class="row">'+[60,45,30,15,0].map(m=>'<time>'+utc(start-m*60).slice(0,5)+'</time>').join("")+'</div></div>')+
+ (d.score===null?'Scoring unavailable. Review manually.':'<p class="muted">Amount of at least UGX 50,000 <b>+'+(Math.abs(e.amount)>=50000?40:0)+'</b> &nbsp; · &nbsp; Three or more earlier payments <b>+'+(prior.length>=3?40:0)+'</b></p>')+
+ '<details><summary>Evidence and case history</summary><p>Payment '+esc(e.payment_id)+' · '+esc(e.start)+'</p><p>Earlier starts · '+(prior.map(utc).join(", ")||"None recorded")+'</p><ol class="events">'+r.events.map(a=>'<li><time>'+utc(a.at)+'</time> · '+esc(a.kind)+' · '+esc(a.actor)+(a.note?" — "+esc(a.note):"")+'</li>').join("")+'</ol></details>'
+}
+function render(){
+ list();let r=current;
+ if(!r){$("detail").innerHTML='<div class="empty">Select a case from the queue to begin.</div>';return}
+ let mine=r.owner===actor, first=rows.find(x=>!x.owner&&!closed(x)),available=!rows.some(x=>x.owner===actor&&!closed(x)),canClaim=!r.owner&&first&&id(first)===id(r)&&available&&actor!=="lead";
+ const options=closed(r)?[]:mine?[["close","Close case"],["refer","Refer to lead"],["release","Return to queue"]]:canClaim?[["claim","Claim case"]]:actor==="lead"&&r.owner?[["takeover","Take ownership"],["release","Return to queue"]]:[];
+ $("detail").innerHTML='<div class="pad line"><div class="row"><div class="tags"><h2>Case '+esc(short(r))+'</h2><span class="badge">'+esc(closed(r)?"Closed":mine?"Assigned to you":r.owner||"Waiting")+'</span></div>'+timer(r)+'</div>'+
+ (r.evidence?evidence(r):'<p style="margin-top:18px">Claim this case to see its payment history and evidence.</p>')+
+ '</div><div class="pad"><div class="row"><h3>'+(closed(r)?"Decision recorded":"Review decision")+'</h3>'+(r.evidence?'<button id="replay">Replay decision</button>':'')+'</div><p id="result" role="status"></p>'+
+ (options.length?'<form id="decision"><label for="note">Reason for action</label><textarea id="note" required maxlength="300" placeholder="Record what you checked and why…">'+esc(drafts[id(r)]||"")+'</textarea><div class="actions"><select aria-label="Action" id="choice">'+options.map(([a,b])=>'<option value="'+a+'">'+b+'</option>').join("")+'</select><button class="primary">Save action</button></div></form>':closed(r)?'<p>'+esc(r.events.at(-1).note)+'</p>':'<p class="muted">'+(actor==="lead"?"Waiting for a reviewer to claim this case.":!available?"Finish or release your current case before claiming another.":"Claim the earliest waiting case first.")+'</p>')+'</div>';
+ if($("note"))$("note").oninput=()=>drafts[id(r)]=$("note").value;
+ if($("decision"))$("decision").onsubmit=submit;
+ if($("replay"))$("replay").onclick=()=>run(async()=>{
+ let text;
+ if(key){const v=await api("/case/"+id(r)+"/replay");text=(v.matches?"Original matches.":"Replay differs.")+" At 81 points: "+v.comparison.action.replaceAll("_"," ")}
+ else{const p=r.evidence, count=p.history.length,score=(Math.abs(p.amount)>=50000?40:0)+(count>=3?40:0);text=(score===r.decision.score?"Score matches. ":"Score differs. ")+"At an 81-point threshold: "+(count>=5||r.decision.hits.includes("LIST_MATCH")?"review still required.":"no review.")}
+ $("result").textContent=text
+ })
+}
+async function api(path,body){
+ const res=await fetch(path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,redirect:"error",cache:"no-store"});
+ if(!res.ok)throw Error(({401:"Access key rejected.",403:"This action is not permitted.",404:"Case access changed. Refresh the queue.",409:"Case changed or unavailable. Refresh the queue.",422:"Check your reason and try again."})[res.status]||"Service unavailable.");
+ return res.json()
+}
+async function run(fn){
+ if(busy)return;busy=true;notice();$("detail").inert=true;$("detail").setAttribute("aria-busy","true");$("list").inert=true;
+ try{await fn()}catch(e){notice(e.message+" No automatic retry.",true)}finally{busy=false;$("detail").inert=false;$("detail").removeAttribute("aria-busy");$("list").inert=false}
+}
+async function choose(r){
+ current=r;if(key)$("detail").textContent="Loading case…";if(key&&r&&(r.owner===actor||actor==="lead"))current=await api("/case/"+id(r)+"/status");
+ render()
+}
+async function refresh(target){
+ notice("Loading queue…");const data=await api("/queue");rows=data.cases;actor=data.viewer;
+ $("mode").textContent="Local service · "+actor.toUpperCase();$("clock").textContent="Updated "+utc(Date.now()/1000)+" UTC";$("reset").textContent="Refresh queue";$("connect").textContent="Disconnect";
+ await choose(rows.find(r=>id(r)===target)||rows.find(r=>r.owner===actor)||rows[0]);notice()
+}
+function submit(event){
+ event.preventDefault();const action=$("choice").value,rationale=$("note").value.trim(),r=current;
+ if(!rationale){notice("Add a reason before saving.",true);return}
+ run(async()=>{
+ if(key){await api("/case/"+id(r)+"/action",{action,rationale});delete drafts[id(r)];current=null;$("detail").textContent="Action saved. Refreshing queue…";await refresh(id(r))}
+ else{
+ r.events.push({kind:action,note:rationale,actor,at:base});
+ if(action==="close")r.state="closed";
+ if(action==="release"){r.owner=null;r.state="waiting";r.hiddenEvidence=r.evidence;delete r.evidence}
+ if(action==="claim"){r.owner=actor;r.state="claimed";r.evidence=r.hiddenEvidence}
+ delete drafts[id(r)];render()
+ }
+ notice("Saved · "+short(r)+" · "+({claim:"Claimed",close:"Closed",release:"Returned to queue",refer:"Referral recorded",takeover:"Ownership changed"})[action])
+ })
+}
+$("search").oninput=list;
+$("tabs").onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;list()}};
+$("list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)run(async()=>{await choose(rows.find(r=>id(r)===b.dataset.id));if(innerWidth<=730)$("detail").scrollIntoView()})};
+$("reset").onclick=()=>run(()=>key?refresh(current&&id(current)):reset());
+if(location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname))$("connect").hidden=false;
+$("connect").onclick=()=>{if(busy)return;if(key){location.reload();return}$("login").showModal()};
+$("cancel").onclick=()=>$("login").close();
+$("login").onclose=()=>{$("secret").value=""};
+$("sign").onsubmit=e=>{e.preventDefault();key=$("secret").value;$("login").close();run(async()=>{try{tab="Open";drafts={};$("search").value="";await refresh()}catch(err){key="";reset();$("mode").textContent="Offline preview";$("connect").textContent="Connect";$("reset").textContent="Reset demo";throw err}})};
+reset();
+</script></body></html>

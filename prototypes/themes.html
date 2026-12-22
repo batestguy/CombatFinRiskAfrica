@@ -1,0 +1,58 @@
+<style>
+body[data-theme]{background-color:var(--paper);color:var(--ink);--mint:var(--tint);--muted:#495961;--line:#d8dfdd;position:relative;isolation:isolate}
+body[data-theme] header{background:var(--top);border-color:var(--trim)}
+body[data-theme] header .badge{background:#ffffff19}
+body[data-theme] .brand span{color:var(--tint)}
+body[data-theme] .entry[aria-current=true],body[data-theme] .chart,body[data-theme] .reason,body[data-theme] #result:not(:empty){background:var(--tint)}
+body[data-theme] .reason,body[data-theme] .dot{border-left-color:var(--green)}
+body[data-theme] .dot{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+body[data-theme] .dot.current{background:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+body[data-theme] .dot em{color:var(--green)}
+body[data-theme] .primary:hover{background:var(--top)}
+body[data-theme] .track{background:#98ada9}
+body[data-theme="Palm & Plum"] #palette{background:white;border:1px solid #e5dce6;padding:10px 14px;border-radius:8px}
+body[data-theme="Palm & Plum"] .chart{background:white;border-color:#e0d7e2}
+body[data-theme="Palm & Plum"] .track{background:#a1c8bb}
+body[data-theme] .entry:hover{background:var(--tint)}
+body[data-theme] .entry[aria-current=true]{box-shadow:inset 4px 0 var(--green)}
+#pattern{position:absolute;inset:0;pointer-events:none;z-index:-1;background-size:625px 410px}
+#palette{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px;font-size:13px}
+#palette label{font-weight:600;display:flex;align-items:center;gap:9px}
+#palette select{padding:7px;font-size:13px;max-width:100%}
+#chips{display:flex;gap:4px}#chips i{display:block;width:22px;height:22px;border:1px solid #0002;border-radius:50%}
+#pattern+header,body[data-theme] .panel:not(#detail){background-clip:padding-box}
+body[data-theme] main>.row:first-of-type,body[data-theme] #intro,body[data-theme] #clock,body[data-theme] footer{background:var(--paper)}
+@media(max-width:580px){#palette{gap:8px}#chips{display:none}#palette label{width:100%;justify-content:space-between}#pattern{background-size:410px 269px}}
+@media print{#pattern,#palette{display:none}}
+</style>
+<div id="pattern" aria-hidden="true"></div>
+<div id="palette">
+<label>Colour theme <select id="themeChoice"></select></label><span id="chips" aria-hidden="true"></span>
+<label>Currency watermark <select id="shade"><option value="0">Off</option><option value="3">Whisper · 3%</option><option value="5">Subtle · 5%</option><option value="8">Visible · 8%</option><option value="12">Soft · 12%</option><option value="16">Clear · 16%</option><option value="22">Strong · 22%</option></select></label>
+</div>
+<script>
+(()=>{
+ const themes=[
+ ["Nigerian Heritage","#073e32","#006447","#f6f4ed","#bc8848","#152e28","#e8f4ec"],
+ ["Lagos Harbour","#102b37","#006849","#eff3f4","#008751","#112b38","#e4f2ef"],
+ ["Adire","#222957","#35448d","#eff2fc","#cb8755","#19204a","#e5e9fb"],
+ ["Terracotta","#512d23","#923c22","#faf0df","#d9964e","#40271e","#f8e6d9"],
+ ["Palm & Plum","#43213d","#046355","#f7f1f9","#55bba3","#322137","#e2f3f0"]
+ ];
+ const el=id=>document.getElementById(id),choose=el("themeChoice"),shade=el("shade");
+ themes.forEach(([name],i)=>choose.add(new Option((i+1)+" · "+name,i)));
+ choose.value=String(DEFAULT_THEME);shade.value="DEFAULT_SHADE";
+ function apply(){
+ const [name,...colors]=themes[Number(choose.value)];
+ document.body.dataset.theme=name;
+ ["top","green","paper","trim","ink","tint"].forEach((k,i)=>document.body.style.setProperty("--"+k,colors[i]));
+ el("chips").innerHTML=colors.slice(0,4).map(c=>'<i title="'+c+'" style="background:'+c+'"></i>').join("");
+ const pieces=[[98,65,-16,"50 kobo"],[323,46,11,"₦200"],[532,105,-24,"₦1"],[197,212,17,"₦1,000"],[417,228,-9,"₦5"],[76,338,13,"₦500"],[325,357,-15,"₦10"],[545,349,19,"₦20"]];
+ const shapes=pieces.map(([x,y,angle,label])=>'<g transform="translate('+x+' '+y+') rotate('+angle+')"><rect x="-72" y="-34" width="144" height="68" rx="5"/><rect x="-66" y="-28" width="132" height="56" rx="3"/><path d="M-65 -16 Q-50 0 -65 16 M65 -16 Q50 0 65 16"/><ellipse rx="45" ry="23"/><ellipse rx="48" ry="26"/><text fill="'+colors[0]+'" stroke="none" text-anchor="middle" y="7" font-family="Georgia,serif" font-size="21" font-weight="bold">'+label+'</text></g>').join("");
+ const graphic='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 410" width="625" height="410" fill="none" stroke="'+colors[0]+'" stroke-width="2">'+shapes+'</svg>';
+ el("pattern").style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(graphic)+'")';
+ el("pattern").style.opacity=Number(shade.value)/100;
+ }
+ choose.onchange=shade.onchange=apply;apply();
+})();
+</script>

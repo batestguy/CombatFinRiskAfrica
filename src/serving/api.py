@@ -1,0 +1,93 @@
+"""Local demo only. No network providers or payment actions."""
+import os
+import secrets
+import logging
+from collections import deque
+from math import ceil
+from pathlib import Path
+from time import perf_counter
+
+from pydantic import TypeAdapter, ValidationError
+from starlette.applications import Starlette
+from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+from starlette.responses import FileResponse
+from starlette.routing import Route
+
+from .review import Action, Identifier, Payment, Review
+
+key_type = TypeAdapter(Identifier)
+
+
+def create_app(service=None, credentials=None):
+    timings = deque(maxlen=1000)
+    def authenticate(request):
+        keys = credentials if credentials is not None else {
+            name: os.getenv("DEMO_" + name.upper()) for name in ("r1", "r2", "lead", "ingress")
+        }
+        header = request.headers.get("authorization", "")
+        matches = [name for name, value in keys.items()
+                   if value and secrets.compare_digest(header.encode(), ("Bearer "+value).encode())]
+        if len(matches) != 1:
+            raise HTTPException(401)
+        return matches[0]
+
+    async def endpoint(request: Request):
+        nonlocal service
+        started = perf_counter()
+        actor = authenticate(request)
+        scoring = request.method == "POST" and "cid" not in request.path_params
+        if (actor == "ingress") != scoring:
+            raise HTTPException(403)
+        if service is None:
+            directory = Path("data/private")
+            directory.mkdir(parents=True, exist_ok=True)
+            service = Review(directory / "demo.sqlite3", pause=os.getenv("DEMO_PAUSE") == "1")
+        cid = request.path_params.get("cid")
+        try:
+            if request.method == "POST":
+                data = await request.body()
+                if len(data) > 500000:
+                    raise HTTPException(413)
+                if cid:
+                    action = Action.model_validate_json(data)
+                    result = await run_in_threadpool(service.case, cid, actor, action)
+                else:
+                    key = key_type.validate_python(request.headers.get("idempotency-key"))
+                    result = await run_in_threadpool(service.score, key, Payment.model_validate_json(data))
+            elif cid:
+                result = await run_in_threadpool(service.case, cid, actor,
+                                                 replay=request.url.path.endswith("/replay"))
+            else:
+                result = await run_in_threadpool(service.queue, actor)
+                result["viewer"] = actor
+        except ValidationError:
+            raise HTTPException(422) from None
+        elapsed = (perf_counter()-started)*1000
+        if scoring:
+            timings.append(elapsed)
+            if len(timings) >= 100:
+                sample = sorted(timings)
+                logging.getLogger("uvicorn.error").info(
+                    "Demo score handler p99_ms=%.3f n=%d",
+                    sample[ceil(len(sample)*0.99)-1], len(sample))
+        return JSONResponse({"demo": True, **result}, headers={
+            "Cache-Control": "no-store", "Server-Timing": f"app;dur={elapsed:.3f}"})
+
+    async def dashboard(request):
+        return FileResponse(Path(__file__).resolve().parents[2] / "payment_review.html",
+                            headers={"Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
+
+    return Starlette(routes=[
+        Route("/", dashboard),
+        Route("/score", endpoint, methods=["POST"]),
+        Route("/queue", endpoint),
+        Route("/case/{cid}/status", endpoint),
+        Route("/case/{cid}/replay", endpoint),
+        Route("/case/{cid}/action", endpoint, methods=["POST"]),
+    ])
+
+
+app = create_app()

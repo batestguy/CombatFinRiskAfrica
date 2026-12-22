@@ -11,9 +11,15 @@ Check prerequisites and wait for direction before starting another task. Preserv
 owner changes. Before finishing, update status, checks, evidence, failures,
 open questions and next action. Distinguish proposals from decisions.
 
-On owner request, resume with the Phase 2 synthetic review workflow
-specification. Read the last entry in section 18 and docs/xente_protocol.md.
-This task needs no private files. Keep the January card in model_cards/xente.md
+The Phase 2 analyst workspace is payment_review.html. Offline alternatives
+are in prototypes/compare.html. Owner prefers the photo-led layout.
+Private news preview is data/private/naira/review.html. Keep it local.
+Keep the weekly search disabled. Revisit the public news workflow in
+Phase 3 stage 3 on owner request. See sections 05, 11 and 18.
+Review the remaining Phase 2 evidence gaps before advancing.
+Run the offline service demonstration with python -m scripts.demo_review.
+Read the last entry in section 18 and docs/payment_review.md.
+Keep data/private/ local. Keep the January card in model_cards/xente.md
 separate from the local private draft. Never regenerate a missing reserved
 report. Request the original only if a later task requires it.
 
