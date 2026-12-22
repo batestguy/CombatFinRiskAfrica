@@ -105,11 +105,49 @@ Send Authorization with the Bearer scheme. POST /score also needs an
 Idempotency-Key. See scripts/demo_review.py for the request format.
 History is a trusted fixture of same-customer UTC starts known at cutoff.
 Use one entry per prior event, including ties. Null means unavailable.
-GET /queue lists visible summaries. POST /case/{id}/action requires action
-and rationale. Use claim, release, refer or close. The lead can release
+GET /queue lists visible summaries. POST /case/{id}/action requires
+`action`, `rationale` and the integer `revision` shown when the reviewer
+made the decision. Use claim, release, refer or close. The lead can release
 or take over an assigned case using takeover before closing. GET
 /case/{id}/status and GET /case/{id}/replay require ownership or lead access.
 Replay supports version 1 only and rejects unknown versions.
+
+### Saving an action safely
+
+1. Read the revision from the selected queue item for a claim, or from
+   the authorized case status for an assigned case. It starts at zero.
+2. Submit that exact revision with the action. Never refresh the revision
+   silently just before sending. Each accepted human action advances it
+   once, including a referral that leaves the owner unchanged. Automatic
+   time warnings do not invalidate a draft or extend a deadline.
+3. Older clients that omit the revision receive 422. A stale revision
+   on a visible case returns 409. Access restrictions still apply. Reload
+   the queue and read the updated case before deciding again.
+4. If the save succeeded but refreshing failed, the action stands. Refresh
+   the queue only. If the save response was lost, use **Refresh queue**
+   in the same tab to check the receipt. A missing receipt is inconclusive.
+   Check history or ask the lead to verify before submitting again.
+
+The dashboard creates one random `action_id` per submission (32 lowercase
+hex characters). API callers may omit it, losing receipt lookup. For the
+same reviewer role and ID, repeating the same case and normalized action
+returns the recorded result. Changing the case, action, rationale or
+revision returns 409. A new action and its receipt commit together.
+The local database creates the receipt table on startup if missing.
+
+GET /action/{action_id}/receipt returns only the recorded action kind to
+the same reviewer role, even after release or closure. It does not restore
+case access. The browser keeps the pending lookup in memory. Reloading,
+disconnecting or starting another submission loses that lookup. Receipts
+persist in the local database. The demo uses role credentials, so it cannot
+distinguish people sharing the same role key.
+
+Authorized status includes `eligible_history`. These are UTC starts within
+the previous hour, including the lower boundary and excluding simultaneous
+payments. The chart groups duplicate starts and preserves fractional
+seconds in the evidence list. The confirmed reasons and rule hits determine
+the explanation. An offline scorer can leave visible history without
+producing an activity score or velocity hit.
 
 The example's delays illustrate the stages. The service enqueues at case
 creation in the same transaction. Times are Unix seconds. Flags appear

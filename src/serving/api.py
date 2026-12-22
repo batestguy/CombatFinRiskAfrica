@@ -45,6 +45,7 @@ def create_app(service=None, credentials=None):
             directory.mkdir(parents=True, exist_ok=True)
             service = Review(directory / "demo.sqlite3", pause=os.getenv("DEMO_PAUSE") == "1")
         cid = request.path_params.get("cid")
+        action_id = request.path_params.get("action_id")
         try:
             if request.method == "POST":
                 data = await request.body()
@@ -59,6 +60,8 @@ def create_app(service=None, credentials=None):
             elif cid:
                 result = await run_in_threadpool(service.case, cid, actor,
                                                  replay=request.url.path.endswith("/replay"))
+            elif action_id is not None:
+                result = await run_in_threadpool(service.action_receipt, action_id, actor)
             else:
                 result = await run_in_threadpool(service.queue, actor)
                 result["viewer"] = actor
@@ -72,7 +75,8 @@ def create_app(service=None, credentials=None):
                 logging.getLogger("uvicorn.error").info(
                     "Demo score handler p99_ms=%.3f n=%d",
                     sample[ceil(len(sample)*0.99)-1], len(sample))
-        return JSONResponse({"demo": True, **result}, headers={
+        payload = result if action_id is not None else {"demo": True, **result}
+        return JSONResponse(payload, headers={
             "Cache-Control": "no-store", "Server-Timing": f"app;dur={elapsed:.3f}"})
 
     def dashboard(request):
@@ -97,6 +101,7 @@ def create_app(service=None, credentials=None):
         Route("/case/{cid}/status", endpoint),
         Route("/case/{cid}/replay", endpoint),
         Route("/case/{cid}/action", endpoint, methods=["POST"]),
+        Route("/action/{action_id}/receipt", endpoint),
     ])
 
 

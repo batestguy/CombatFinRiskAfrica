@@ -23,6 +23,9 @@ body.compact .layout{margin-top:8px;grid-template-columns:minmax(260px,28%) minm
 body.compact .pad{padding:10px 14px}
 body.compact .facts,body.compact .chart{margin:8px 0}
 body.compact .track{margin-top:14px}
+.track:has(.nearNow){margin-top:40px!important}
+.track .nearNow{transform:translate(-50%,-22px)}
+.track .nearNow::after{content:"";position:absolute;top:100%;left:50%;height:11px;border-left:1px solid #075b4b}
 body.compact textarea{min-height:48px}
 @media(min-width:1100px){
  body.compact #decision{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin-top:0}
@@ -44,6 +47,7 @@ body.compact textarea{min-height:48px}
 const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const utc=t=>new Date(t*1000).toISOString().slice(11,19), money=n=>Number(n).toLocaleString("en-US");
 let rows=[],current,tab="Open",key="",busy=false,actor="r1",drafts={},queueScroll=0;
+let pendingReceipt=null;
 const base=Date.UTC(2026,0,14,10,24)/1000;
 const labels={SCORE_LIMIT:"Score threshold",VELOCITY:"Frequent payments",LIST_MATCH:"Demo list match",SCORER_UNAVAILABLE:"Scorer unavailable"};
 function notice(s="",error=false){$("message").textContent=s;$("message").className=error?"error":""}
@@ -51,7 +55,7 @@ function reset(){
  rows=[[1048,125000,[55,37,16,12,3],4],[1049,37500,[52,46,30,19,8,2],8],[1050,82000,[43,22,9],13],[1051,18000,[],17,true],[1052,210000,[49,31,12,4],24]].map(([id,amount,mins,left,listed],i)=>{
  const start=base-(30-left)*60,score=(amount>=50000?40:0)+(mins.length>=3?40:0), hits=[];
  if(score>=80)hits.push("SCORE_LIMIT");if(mins.length>=5)hits.push("VELOCITY");if(listed)hits.push("LIST_MATCH");
- return {decision:{case_id:"FR-"+id,score,hits,prior_count:mins.length,threshold:80,deadline:start+1800,created:start},remaining:left*60,owner:i?null:"r1",state:i?"waiting":"claimed",[i?"hiddenEvidence":"evidence"]:{payment_id:"PAY-"+(7201+i),amount,start:new Date(start*1000).toISOString(),history:mins.map(m=>new Date((start-m*60)*1000).toISOString())},events:[{at:start,kind:"queued",actor:"system"},...i?[]:[{at:start+300,kind:"claim",actor:"r1"},{at:start+1500,kind:"warning",actor:"system"}]]}
+ return {decision:{case_id:"FR-"+id,score,hits,reasons:[...(amount>=50000?["AMOUNT"]:[]),...(mins.length>=3?["ACTIVITY"]:[])],prior_count:mins.length,threshold:80,deadline:start+1800,created:start},remaining:left*60,owner:i?null:"r1",state:i?"waiting":"claimed",[i?"hiddenEvidence":"evidence"]:{payment_id:"PAY-"+(7201+i),amount,start:new Date(start*1000).toISOString(),history:mins.map(m=>new Date((start-m*60)*1000).toISOString())},events:[{at:start,kind:"queued",actor:"system"},...i?[]:[{at:start+300,kind:"claim",actor:"r1"},{at:start+1500,kind:"warning",actor:"system"}]]}
  });actor="r1";tab="Open";drafts={};$("search").value="";current=rows[0];$("clock").textContent="14 Jan 2026 · 10:24 UTC · Paused";notice();render()
 }
 const id=r=>r.decision.case_id,short=r=>id(r).slice(0,8),closed=r=>r.state==="closed";
@@ -70,25 +74,31 @@ function groupedStarts(prior){
  for(const time of prior)groups.set(time,(groups.get(time)||0)+1);
  return [...groups]
 }
+function startLabel(iso){return iso.slice(11).replace(/(Z|[+]00:00)$/,"")}
 function timeline(groups,start){
  return groups.map(([time,count])=>{
-  const label=utc(time)+" UTC · "+count+" payment"+(count===1?"":"s");
-  return '<span class="dot'+(count>1?' cluster':'')+'" title="'+label+'" style="left:'+((time-start+3600)/36)+'%">'+(count>1?'×'+count:'')+'</span>'
+  const label=esc(startLabel(time))+" UTC · "+count+" payment"+(count===1?"":"s");
+  const secondsAgo=start-Date.parse(time)/1000;
+  return '<span class="dot'+(count>1?' cluster':'')+(secondsAgo<300?' nearNow':'')+'" title="'+label+'" style="left:'+(100-secondsAgo/36)+'%">'+(count>1?'×'+count:'')+'</span>'
  }).join("")
 }
 function evidence(r){
- const e=r.evidence,d=r.decision,start=Date.parse(e.start)/1000,prior=(e.history||[]).map(t=>Date.parse(t)/1000).filter(t=>t>=start-3600&&t<start).sort((a,b)=>a-b);
+ const e=r.evidence,d=r.decision,start=Date.parse(e.start)/1000;
+ // Connected cases use service-filtered timestamps. Offline fixtures contain only eligible starts.
+ const history=Object.hasOwn(r,"eligible_history")?r.eligible_history:e.history;
+ const prior=[...(history||[])].sort();
  const groups=groupedStarts(prior);
  return '<div class="facts"><div><span class="eyebrow">Payment amount</span><span class="num money">UGX '+money(e.amount)+'</span></div><div><span class="eyebrow">Demo score</span><span class="num">'+(d.score??"Unavailable")+(d.score===null?"":" pts")+'</span><small>Threshold '+d.threshold+'</small></div><div><span class="eyebrow">Review due</span><span class="num">'+utc(d.deadline)+'</span><small>30-minute window</small></div></div>'+
  '<div class="tags">'+d.hits.map(h=>'<span class="badge warn">'+esc(labels[h])+'</span>').join("")+'</div></div><div class="pad line"><div class="row"><h3>Payment activity</h3><small>Previous 60 minutes</small></div>'+
- (e.history===null?'<p>History unavailable. Manual review required.</p>':'<div class="chart"><div class="row"><b>'+prior.length+' earlier payments</b><small>● Current payment</small></div><div class="track" aria-hidden="true">'+timeline(groups,start)+'<span class="dot current" style="left:100%"></span></div><div class="row">'+[60,45,30,15,0].map(m=>'<time>'+utc(start-m*60).slice(0,5)+'</time>').join("")+'</div></div>')+
- (d.score===null?'Scoring unavailable. Review manually.':'<p class="muted">Amount of at least UGX 50,000 <b>+'+(Math.abs(e.amount)>=50000?40:0)+'</b> &nbsp; · &nbsp; Three or more earlier payments <b>+'+(prior.length>=3?40:0)+'</b></p>')+
- '<details><summary>Evidence and case history</summary><p>Payment '+esc(e.payment_id)+' · '+esc(e.start)+'</p><p>Earlier starts · '+(groups.map(([t,n])=>utc(t)+(n>1?" ×"+n:"")).join(", ")||"None recorded")+'</p><ol class="events">'+r.events.map(a=>'<li><time>'+utc(a.at)+'</time> · '+esc(a.kind)+' · '+esc(a.actor)+(a.note?" — "+esc(a.note):"")+'</li>').join("")+'</ol></details>'
+ (history===null?'<p>History unavailable. Manual review required.</p>':'<div class="chart"><div class="row"><b>'+(d.prior_count??prior.length)+' earlier payments</b><small>● Current payment</small></div><div class="track" aria-hidden="true">'+timeline(groups,start)+'<span class="dot current" style="left:100%"></span></div><div class="row">'+[60,45,30,15,0].map(m=>'<time>'+utc(start-m*60).slice(0,5)+'</time>').join("")+'</div></div>')+
+ (d.score===null?'Scoring unavailable. Review manually.':'<p class="muted">Amount of at least UGX 50,000 <b>+'+(d.reasons.includes("AMOUNT")?40:0)+'</b> &nbsp; · &nbsp; Three or more earlier payments <b>+'+(d.reasons.includes("ACTIVITY")?40:0)+'</b></p>')+
+ '<details><summary>Evidence and case history</summary><p>Payment '+esc(e.payment_id)+' · '+esc(e.start)+'</p><p>Earlier starts · '+(groups.map(([t,n])=>esc(startLabel(t))+(n>1?" ×"+n:"")).join(", ")||"None recorded")+'</p><ol class="events">'+r.events.map(a=>'<li><time>'+utc(a.at)+'</time> · '+esc(a.kind)+' · '+esc(a.actor)+(a.note?" — "+esc(a.note):"")+'</li>').join("")+'</ol></details>'
 }
 function render(){
  if(current&&!matchesFilter(current))current=null;
  list();let r=current;
  if(!r){$("detail").innerHTML='<div class="empty">Select a case from the queue to begin.</div>';return}
+ if(drafts[id(r)]?.revision!==r.revision)delete drafts[id(r)];
  let mine=r.owner===actor, first=rows.find(x=>!x.owner&&!closed(x)),available=!rows.some(x=>x.owner===actor&&!closed(x)),canClaim=!r.owner&&first&&id(first)===id(r)&&available&&actor!=="lead";
  const options=closed(r)?[]:mine?[["close","Close case"],["refer","Refer to lead"],["release","Return to queue"]]:canClaim?[["claim","Claim case"]]:actor==="lead"&&r.owner?[["takeover","Take ownership"],["release","Return to queue"]]:[];
  $("detail").innerHTML='<div class="pad line"><div class="caseNav"><button id="backQueue">← Back to queue</button>'+(options.length?'<button id="jump">Go to decision ↓</button>':'')+'</div><div class="row"><div class="tags"><h2 tabindex="-1" id="caseHeading">Case '+esc(short(r))+'</h2><span class="badge">'+esc(closed(r)?"Closed":mine?"Assigned to you":r.owner||"Waiting")+'</span></div>'+timer(r)+'</div>'+
@@ -108,7 +118,7 @@ function render(){
    $("choice").value="";$("choice").required=true
   }
   if(valid)$("choice").value=saved.action;
-  const remember=()=>drafts[id(r)]={action:$("choice").value,note:$("note").value,owner:r.owner};
+  const remember=()=>drafts[id(r)]={action:$("choice").value,note:$("note").value,owner:r.owner,revision:r.revision};
   $("note").oninput=remember;$("choice").onchange=remember
  }
  if($("decision"))$("decision").onsubmit=submit;
@@ -134,7 +144,7 @@ async function run(fn){
    $("clock").textContent="Queue stale · Refresh required";
    $("detail").textContent="Refresh the queue to verify access before continuing."
   }
-  notice(e.message+" No automatic retry.",true)
+  notice(e.saved?e.saved+". Queue refresh failed. Refresh before continuing.":e.message+" No automatic retry.",true)
  }finally{
   busy=false;$("detail").inert=false;$("detail").removeAttribute("aria-busy");
   $("list").inert=false;$("tabs").inert=false;$("search").readOnly=false
@@ -145,9 +155,32 @@ async function choose(r){
  render()
 }
 async function refresh(target){
+ let confirmation="",unconfirmed=false;
+ if(pendingReceipt){
+  notice("Checking the last save…");
+  try{
+   const receipt=await api("/action/"+pendingReceipt.id+"/receipt");
+   if(receipt.recorded!==pendingReceipt.action)throw Error("Unexpected receipt. Ask the lead to verify the action.");
+   confirmation=pendingReceipt.saved;
+   pendingReceipt=null
+  }catch(e){
+   if(e.status!==404)throw e;
+   confirmation="No receipt found yet. Check the case before submitting again.";
+   unconfirmed=true
+  }
+ }
+ try{
+  await loadQueue(target)
+ }catch(e){
+  if(confirmation&&!unconfirmed)e.saved=confirmation;
+  throw e
+ }
+ notice(confirmation,unconfirmed)
+}
+async function loadQueue(target){
  notice("Loading queue…");const data=await api("/queue");rows=data.cases;actor=data.viewer;
  for(const cid of Object.keys(drafts)){
-  if(!rows.some(r=>id(r)===cid&&r.owner===drafts[cid].owner))delete drafts[cid]
+  if(!rows.some(r=>id(r)===cid&&r.owner===drafts[cid].owner&&r.revision===drafts[cid].revision))delete drafts[cid]
  }
  $("intro").textContent="Synthetic service · Times shown at last refresh.";
  $("mode").textContent="Local service · "+actor.toUpperCase();$("clock").textContent="Updated "+utc(Date.now()/1000)+" UTC";$("reset").textContent="Refresh queue";$("connect").textContent="Disconnect";
@@ -159,7 +192,22 @@ function submit(event){
  if(!action||!r||!matchesFilter(r))return;
  if(!rationale){notice("Add a reason before saving.",true);return}
  run(async()=>{
- if(key){await api("/case/"+id(r)+"/action",{action,rationale});if(action==="claim")tab="Open";delete drafts[id(r)];current=null;$("detail").textContent="Action saved. Refreshing queue…";await refresh(id(r))}
+ const saved="Saved · "+short(r)+" · "+({claim:"Claimed",close:"Closed",release:"Returned to queue",refer:"Referral recorded",takeover:"Ownership changed"})[action];
+ if(key){
+  const action_id=crypto.randomUUID().replaceAll("-","");
+  pendingReceipt=null;
+  try{await api("/case/"+id(r)+"/action",{action,rationale,revision:r.revision,action_id})}
+  catch(e){
+   if(!e.status||e.status>=500){
+    pendingReceipt={id:action_id,action,saved};
+    e.message="Save unconfirmed. Refresh the queue to check the receipt before trying again."
+   }
+   throw e
+  }
+  if(action==="claim")tab="Open";
+  delete drafts[id(r)];current=null;$("detail").textContent="Action saved. Refreshing queue…";
+  try{await refresh(id(r))}catch(e){e.saved=saved;throw e}
+ }
  else{
  r.events.push({kind:action,note:rationale,actor,at:base});
  if(action==="close"){r.state="closed";tab="Closed"}
@@ -167,7 +215,7 @@ function submit(event){
  if(action==="claim"){tab="Open";r.owner=actor;r.state="claimed";r.evidence=r.hiddenEvidence}
  delete drafts[id(r)];render()
  }
- notice("Saved · "+short(r)+" · "+({claim:"Claimed",close:"Closed",release:"Returned to queue",refer:"Referral recorded",takeover:"Ownership changed"})[action])
+ notice(saved)
  })
 }
 $("compact").onclick=()=>{

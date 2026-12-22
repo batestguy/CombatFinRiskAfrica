@@ -18,6 +18,10 @@ are unknown. Unflagged payments may still warrant investigation.
 
 ## How the rankings work
 
+The [link audit](../reports/xente_links.md) examines shared use. Identifier meaning,
+permitted operational use and arrival time remain unresolved. Both link
+features stay excluded. Their incremental predictive value is unknown.
+
 The baseline puts the largest absolute amounts first. LightGBM uses log
 payment magnitude in Ugandan shillings, sign, UTC hour and weekday, and
 counts of strictly earlier customer payments within one hour and one day.
@@ -43,6 +47,15 @@ The lead reversed at twenty slots. Limiting reviews to one per customer
 per day also narrowed the ten-slot result to 20 versus 19 hits. Adding
 elapsed time gave no consistent benefit. These development comparisons
 informed the evaluation design and cannot establish future performance.
+
+## Arrival-order threshold sensitivity
+
+The [single-split study](../reports/xente_thresholds.md) and the
+[rolling comparison](../reports/xente_policy_v1.md) address arrival-order
+decisions. Reviewers cannot replace earlier admissions with later scores.
+The development comparison provides no basis for approving a fixed
+cutoff. The demonstration uses an independent points scale. Additional
+aggregates and subgroup results remain private.
 
 ## Limits and next evidence
 

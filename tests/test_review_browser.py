@@ -76,6 +76,49 @@ def test_offline_review(page, path):
         assert page.evaluate("document.documentElement.scrollWidth") <= width
 
 
+@pytest.mark.parametrize("layout", ["editorial", "desk"])
+def test_recorded_evidence(page, layout):
+    page.context.set_offline(True)
+    page.goto((ROOT / f"prototypes/{layout}.html").as_uri())
+    page.evaluate("""() => {
+        const starts = Array(5).fill("2020-01-01T09:59:59.999900Z");
+        current.evidence.start = "2020-01-01T10:00:00Z";
+        current.evidence.history = [...starts, current.evidence.start];
+        current.eligible_history = starts;
+        current.decision.reasons = ["AMOUNT", "ACTIVITY"];
+        render();
+    }""")
+    assert "5 earlier payments" in page.inner_text(".chart")
+    assert "09:59:59.999900 ×5" in page.text_content("#detail details")
+    assert page.evaluate("""() => document.querySelector('.cluster').getBoundingClientRect().bottom
+        < document.querySelector('.dot.current').getBoundingClientRect().top""")
+    assert page.locator(".reason").count() == 1
+    page.evaluate("""() => {
+        current.evidence.history = Array(5).fill("2020-01-01T09:57:00Z");
+        current.eligible_history = current.evidence.history;
+        Object.assign(current.decision, {hits:["SCORER_UNAVAILABLE"], score:null,
+            prior_count:null, reasons:[]});
+        render();
+    }""")
+    assert "Scoring unavailable" in page.inner_text("#detail")
+    assert "triggered a separate review rule" not in page.inner_text("#detail")
+    for hit in ("LIST_MATCH", "VELOCITY"):
+        page.evaluate("""hit => {
+            current.evidence.amount = 1;
+            if(hit==="LIST_MATCH")current.eligible_history=[];
+            else current.eligible_history=current.evidence.history;
+            Object.assign(current.decision,{hits:[hit], score:hit==="LIST_MATCH"?0:40,
+                reasons:hit==="LIST_MATCH"?[]:["ACTIVITY"], prior_count:current.eligible_history.length});
+            render();
+        }""", hit)
+        assert page.locator(".reason").count() == int(hit == "VELOCITY")
+    page.fill("#note", "Outdated draft")
+    page.select_option("#choice", "close")
+    page.evaluate("() => {current.revision=2; render()}")
+    assert not page.input_value("#note")
+    assert not page.input_value("#choice")
+
+
 def test_connected_recovery(page):
     with TemporaryDirectory() as directory, socket.socket() as sock:
         now = datetime.now(UTC)
@@ -83,7 +126,7 @@ def test_connected_recovery(page):
         payment = Payment.model_validate(dict(
             synthetic=True, payment_id="P1", customer="fixture", currency="UGX",
             amount=50000, start="2020-01-01T10:00:00Z",
-            history=["2020-01-01T09:59:00Z"] * 5 + ["2020-01-01T10:00:00Z"]))
+            history=["2020-01-01T09:59:59.999900Z"] * 5 + ["2020-01-01T10:00:00Z"]))
         cid = service.score("demo", payment)["case_id"]
         token = secrets.token_urlsafe()
         sock.bind(("127.0.0.1", 0))
@@ -122,15 +165,23 @@ def test_connected_recovery(page):
             assert page.input_value("#note") == "Escalate receipts"
             page.click("#replay")
             page.get_by_text("Original matches.", exact=False).wait_for()
+            page.route("**/queue", lambda route: route.abort())
             page.click("#decision button")
-            page.get_by_text("Referral recorded", exact=False).wait_for()
+            page.wait_for_selector("#message.error")
+            assert "Referral recorded" in page.inner_text("#message")
+            assert "Queue" in page.inner_text("#message")
+            assert not page.is_visible("#decision")
+            page.unroute("**/queue")
+            page.click("#reset")
+            page.wait_for_selector("#choice")
             case = service.case(cid, "lead")
             assert case["state"] == "claimed"
             assert sum(e["kind"] == "refer" for e in case["events"]) == 1
             assert page.input_value("#choice") == ""
             page.select_option("#choice", "close")
             page.fill("#note", "Unsubmitted private note")
-            service.case(cid, "lead", Action(action="takeover", rationale="Handover"))
+            service.case(cid, "lead", Action(action="takeover", rationale="Handover",
+                                             revision=case["revision"]))
             page.click("#decision button")
             page.wait_for_selector("#message.error")
             assert not page.is_visible(".chart") and not page.is_visible("#decision")
@@ -140,16 +191,64 @@ def test_connected_recovery(page):
             page.get_by_text("Failed to fetch", exact=False).wait_for()
             assert not page.is_visible(".chart") and not page.is_visible("#decision")
             page.unroute("**/queue")
-            service.case(cid, "lead", Action(action="release", rationale="Reassign"))
+            service.case(cid, "lead", Action(action="release", rationale="Reassign",
+                                             revision=service.case(cid, "lead")["revision"]))
             page.click("#reset")
             page.wait_for_selector("#choice option[value=claim]", state="attached")
             assert not page.input_value("#note")
             page.fill("#note", "Draft claim")
-            service.case(cid, "r1", Action(action="claim", rationale="Other tab"))
+            service.case(cid, "r1", Action(action="claim", rationale="Other tab",
+                                           revision=service.case(cid, "lead")["revision"]))
             page.click("#reset")
             page.wait_for_selector(".chart")
             assert page.input_value("#choice") == ""
             assert not page.input_value("#note")
+
+            # A request that never arrived must not be described as saved.
+            page.route("**/action", lambda route: route.abort())
+            page.select_option("#choice", "refer")
+            page.fill("#note", "Request never delivered")
+            page.click("#decision button")
+            page.get_by_text("Save unconfirmed", exact=False).wait_for()
+            page.unroute("**/action")
+            page.click("#reset")
+            page.get_by_text("No receipt found", exact=False).wait_for()
+            assert not page.locator(".events li").filter(has_text="Request never delivered").count()
+            assert page.input_value("#note") == "Request never delivered"
+
+            # Save reaches the service, but the client never sees the response.
+            def drop_acknowledgement(route):
+                assert route.fetch().ok
+                route.abort()
+
+            page.route("**/action", drop_acknowledgement)
+            page.select_option("#choice", "refer")
+            page.fill("#note", "Verify after lost response")
+            page.click("#decision button")
+            page.get_by_text("Save unconfirmed", exact=False).wait_for()
+            page.unroute("**/action")
+            page.click("#reset")
+            page.wait_for_selector(".chart")
+            assert page.input_value("#choice") == ""
+            assert not page.input_value("#note")
+            assert page.locator(".events li").filter(has_text="Verify after lost response").count() == 1
+            assert "Referral recorded" in page.inner_text("#message")
+
+            for action, confirmed in (("release", "Returned to queue"), ("close", "Closed")):
+                page.route("**/action", drop_acknowledgement)
+                page.select_option("#choice", action)
+                page.fill("#note", "Confirm using receipt")
+                page.click("#decision button")
+                page.get_by_text("Save unconfirmed", exact=False).wait_for()
+                page.unroute("**/action")
+                page.click("#reset")
+                page.locator("#message").filter(has_text=confirmed).wait_for()
+                assert not page.is_visible(".chart")
+                if action == "release":
+                    page.fill("#note", "Claim again")
+                    page.click("#decision button")
+                    page.wait_for_selector(".chart")
+            assert service.case(cid, "lead")["state"] == "closed"
         finally:
             server.should_exit = True
             worker.join(5)

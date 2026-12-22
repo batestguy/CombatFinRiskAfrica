@@ -6,11 +6,16 @@ How many flagged payments can a small review team investigate each day? This pro
 
 ## Current status
 
-**Phase 2 handoff.** The local service now uses City portraits. The
-[workspace review](docs/workspace_review.md) records the six corrections
-and the independent recheck. The next task is to assess the remaining
-evidence against section 10 of the [project plan](Naija%20Fintech%20Project.txt).
-See the final entry in section 18 for reproduction checks and open questions.
+**Phase 2 remains open.** The [integrity audit](reports/data_integrity.md)
+and [label register](docs/label_provenance.md) cover measurement limits
+and unresolved provider questions. The [workspace review](docs/workspace_review.md)
+records the verified local corrections. The [methods audit](reports/methods_audit.md)
+sets out the remaining evidence checks. The [forward validation protocol](docs/xente_policy_validation.md)
+defines the next experiment following the [cutoff study](reports/xente_thresholds.md).
+The [rolling replay](reports/xente_policy_v1.md) and [baseline review](reports/baseline_review.md)
+are complete. New outcome tables and charts remain private. The table
+below describes the previously released completed-day comparison.
+See section 18 of the [project plan](Naija%20Fintech%20Project.txt) for the handoff.
 
 The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The [Xente model card](model_cards/xente.md) explains the development results and limits. The local analyst workspace is available. The Risk Intelligence Copilot remains planned.
 
@@ -102,14 +107,14 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 |---|---|---|
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
 | 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
-| 2 · Fraud and review | Compare rankings, build case review and test decisions | Exploratory comparison complete. Review workflow pending. |
+| 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
 | 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Planned |
 
 The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
 
 ## Reserved evaluation
 
-Each review covers one payment. Payment timing showed no consistent improvement. The [evaluation protocol](docs/xente_protocol.md) fixes ten daily reviews for the main comparison of LightGBM with payment amount. The evaluator passed synthetic checks and independent review. The reserved comparison is complete. Its results remain private. Any revised model needs fresh evaluation data. The next proposed task is to document the fraud model and its limitations in a model card.
+Each review covers one payment. Payment timing showed no consistent improvement. The [evaluation protocol](docs/xente_protocol.md) fixes ten daily reviews for the main comparison of LightGBM with payment amount. The evaluator passed synthetic checks and independent review. The reserved comparison is complete. Its results remain private. Any revised model or policy needs fresh evaluation data.
 
 The owner confirmed clearance for the reports and completion of Zindi’s code-sharing requirements. This repository includes original code, synthetic tests and aggregate reports. It grants no rights to the underlying datasets.
 

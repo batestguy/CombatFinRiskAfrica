@@ -29,12 +29,16 @@ def main():
             decision = send("/score", payment, "ingress")
             base = "/case/" + decision["case_id"]
             print("SYNTHETIC DEMO |", decision["score"], decision["reasons"], decision["hits"])
-            print("Waiting:", send("/queue")["waiting"])
+            queue = send("/queue")
+            print("Waiting:", queue["waiting"])
             now += timedelta(minutes=5)
-            send(base+"/action", dict(action="claim", rationale="Review receipts"))
-            print("Seconds remaining:", send(base+"/status")["remaining"])
+            send(base+"/action", dict(action="claim", rationale="Review receipts",
+                                       revision=queue["cases"][0]["revision"]))
+            status = send(base+"/status")
+            print("Seconds remaining:", status["remaining"])
             now += timedelta(minutes=7)
-            send(base+"/action", dict(action="close", rationale="Verified synthetic receipts"))
+            send(base+"/action", dict(action="close", rationale="Verified synthetic receipts",
+                                       revision=status["revision"]))
             print("Disposition:", send(base+"/status")["state"])
             print("Retry unchanged:", send("/score", payment, "ingress") == decision)
             print("Replay matches:", send(base+"/replay")["matches"])

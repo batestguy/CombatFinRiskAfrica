@@ -1,5 +1,36 @@
 # Phase 2 workspace review · 22 December 2026
 
+## Methods audit follow-up · local corrections verified
+
+The [methods audit](../reports/methods_audit.md) identified four more
+defects after the initial integration. This follow-up supersedes its
+open status for those defects only. The scenarios use fictional payments.
+
+| Failure | Correction | Recheck |
+|---|---|---|
+| An outdated lead action affected a new owner | Compare the displayed revision within the transaction that records the action. | Stale release, takeover and close leave the new state and deadline intact. Simultaneous referrals on the same revision record once. |
+| A saved referral appeared to fail | Keep confirmation when refreshing fails. Look up a receipt when the response is lost. | A dropped referral, return or close response can be reconciled after refresh. A request that never arrived has no receipt. |
+| Earlier payments vanished at millisecond precision | The service selects eligible timestamps. The list retains fractional seconds and the timeline separates recent markers from the current payment. | Five starts 100 microseconds before payment appear as five. Simultaneous starts stay excluded. |
+| The explanation claimed a velocity rule fired during fallback | Read recorded hits and reasons. | Both layouts cover the combined, list-only, velocity-only and unavailable cases. |
+
+The initial regression checks failed before the fixes. An independent
+review then found a draft race between queue and detail reads and a gap
+when a lost save response removed the case from view. Both were corrected.
+The independent recheck verified that a stale note never enters the form
+and a closed action can be confirmed with an empty queue.
+
+Rebuilding twice produced identical files. All 56 tests passed including
+29 service and six browser checks. The disposable demonstration closed a
+case, preserved the retry and reproduced the original decision. See the
+[action contract](payment_review.md#saving-an-action-safely) for the
+revision requirement and limits of receipt lookup.
+
+Still open are the distinction between case age and waiting since requeue,
+staffed workload measurement, actual 200% zoom and analyst observation.
+No model, live payment, external notice or deployment was involved.
+
+## Earlier integration review
+
 **Decision after recheck** City portraits is integrated with the local
 service. The two high findings passed independent browser review before
 integration. The findings below describe the original reproductions.

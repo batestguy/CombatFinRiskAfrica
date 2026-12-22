@@ -18,8 +18,8 @@ Private news preview is data/private/naira/review.html. Keep it local.
 Keep the weekly search disabled. Revisit the public news workflow in
 Phase 3 stage 3 on owner request. See sections 05, 11 and 18.
 Read docs/workspace_review.md for the independent recheck and integration.
-On owner request, review the remaining Phase 2 evidence against section
-10. Start with the handoff at the end of section 18. Keep Phase 3 on hold.
+For the Phase 2 correction order read reports/methods_audit.md and the
+latest handoff in section 18. Keep Phase 3 on hold.
 Run the offline service demonstration with python -m scripts.demo_review.
 Read the last entry in section 18 and docs/payment_review.md.
 Keep data/private/ local. Keep the January card in model_cards/xente.md
@@ -33,6 +33,10 @@ Keep generated tables local. Follow docs/xente_protocol.md. The reserved run is 
 Preserve reports/xente_reserved.csv privately. Do not rerun or tune on this week.
 
 ## Evidence and privacy
+
+Use graphs and direct annotations in dashboard work and subsequent tasks
+when they clarify the evidence. Label units, periods and denominators.
+Keep restricted results in local views only.
 
 Keep SuperLender repeat-loan lateness separate from Xente payment fraud.
 Nigerian origin is inferred for SuperLender. Xente is Ugandan. Never link

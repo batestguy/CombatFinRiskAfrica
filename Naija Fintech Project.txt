@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 2 fraud documentation
-Current activity    Phase 2 City portraits integrated with local service. Weekly search disabled.
-Next on request     Review remaining Phase 2 evidence against the section 10 checklist.
+Current activity    Phase 2 correction 5 complete. Baseline comparison reviewed.
+Next on request     Assess calibration and cutoff stability using existing development outputs.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -48,6 +48,13 @@ TASK CHECKLIST
 [x] Review publication rights. New results remain private.
 [x] Specify payment review and trace a real development event privately.
 [x] Review staffing scenarios and propose escalation and handover rules.
+[x] Correct and independently recheck the four local review defects.
+[x] Audit observed outcomes, repeated payment records and amount precision.
+[x] Freeze the rolling validation plan and comparable arrival-time baselines.
+[x] Implement and independently check the evaluator, then run the development comparison.
+[x] Review paired baseline costs and reasons for missed flags.
+[ ] Evaluate calibration, cutoff stability, subgroup burden and staffing limits.
+[ ] Complete independent fairness and regulatory review before sign-off.
 [ ] Contact Xente at project close and record the response.
 
 At session start read AGENTS.md and this plan. Review sections 03–04 and
@@ -141,7 +148,7 @@ require inspection. Report series have no individual prediction target.
 [13] Nigerian fraud study | Nigeria, 2023. One million simulated
      transactions based on NIBSS statistics. Methods p.122 and limitations
      p.129 confirm simulation [19]. Excluded from primary modelling.
-[14] SuperLender | DSN challenge. Country unconfirmed. 4,368 labelled July 2017 loans. Good=1 on time, Bad=0 late. Confirm source, exact cutoff
+[14] SuperLender | DSN challenge. Country unconfirmed. 4,368 labelled July 2017 loans. Good=1 on time, Bad=0 not settled on time. Confirm source, exact cutoff
      and rights before use. Challenge branding cannot establish geography.
 [15] ULB card fraud | Europe, September 2013, 284,807 transactions,
      492 frauds reported. Anonymized card records, Class target. Two days,
@@ -392,12 +399,15 @@ Validation: replay normal, threshold, breach and overdue cases with a
 controlled clock. Compare held-out precision and recall at fixed capacity.
 Risks: delayed fraud reports and future graph edges inflate apparent lift.
 Completion checklist
-[ ] Each supported scorer and reason code passes response and rule tests.
-[ ] Integration test traces a breach through case creation and expiry.
+[x] Each supported scorer and reason code passes response and rule tests (local points demo only).
+[x] Integration test traces a breach through case creation and expiry.
 [ ] Graph lift or lack of lift and threshold sensitivity recorded in card.
 [ ] Fairness findings, evidence gaps and clause mapping independently reviewed.
-Preliminary January results in reports/xente_ranking.md. Gains depend on
-review capacity and unit. No measured latency or review times.
+See reports/methods_audit.md for the limits of the two local checks above.
+January rankings used rolling fits. The threshold replay used one selection
+week. Rolling development comparison now complete in reports/xente_policy_v1.md.
+Independent validation on a fresh period remains open. No measured
+production latency or handling times.
 
 11. Phase 3 — MLOps, Stress Testing, Copilot and Delivery
 
@@ -993,6 +1003,179 @@ The service learns of an ownership change on the next request. Actual
 200% zoom and analyst usability remain untested. Credit remains on hold.
 The private news and banknote preview stays local. Confirmed the weekly
 task is disabled. No DeepSeek calls or deployment are part of this release.
+
+Phase 2 evidence review | 2026-12-22
+Scope was the four section 10 checks. Phase 2 stays open. Read
+docs/workspace_review.md and docs/payment_review.md. Independent review
+confirmed the model evidence gaps below. No reserved evaluation, deployment,
+change to scoring or Phase 3 work. Credit remains on hold.
+
+Stages 1 and 2 | Open. model_cards/xente.md lines 21–52 and
+reports/xente_ranking.md lines 42–76 cover earlier customer activity and
+timing. No comparison isolates the contribution of account or subscription
+links over velocity. Lack of a comparison cannot establish zero benefit.
+The 5, 10 and 20 slots compare completed days. The demo cutoff of 80 is
+illustrative. Neither establishes an arrival-time threshold under varying
+false alarm costs, missed fraud costs and review capacity. Confirmation
+delays remain unknown. Keep February sealed. A future threshold study
+needs documented assumptions, earlier validation, a frozen cutoff and
+fresh evaluation data for independent precision, recall and workload.
+
+Stages 3 and 4 | Passed for the synthetic service only. See
+tests/test_review_service.py, test_demo_reasons_and_isolated_rules and
+test_velocity_case_through_expiry. Added six response checks covering
+AMOUNT, ACTIVITY, both or neither and isolated SCORE_LIMIT, VELOCITY and
+LIST_MATCH. Existing tests cover combined hits and SCORER_UNAVAILABLE.
+Five prior payments and 1 UGX opened a velocity case. Remaining seconds
+were 1800, 1, 0 and 0. Only the last observation, one second past due,
+was overdue and showed lead escalation. The service uses points v1 only.
+Handler latency logging exists in src/serving/api.py. No measured live
+latency, analyst study or actual 200% zoom evidence was verified.
+
+Stage 5 | Open. reports/fairness_report.md and docs/compliance_mapping.md
+are absent. No independent sign-off located for proxy findings, evidence
+gaps, clause applicability or remediation. Document these and obtain
+independent review before closing this item.
+
+Checks | python -m pytest -q tests/test_review_service.py -p no:cacheprovider
+passed 8 before additions and 15 after. python -m scripts.demo_review
+showed one waiting case, unchanged retry and matching replay. Browser
+checks were not repeated. Next proposed owner-directed task is the link
+feasibility audit in docs/fraud_methods.md line 46. Establish permitted
+use, availability at scoring and cross-customer overlap before modelling.
+
+Phase 2 stage 1 | 2026-12-22 | Link feasibility complete
+See reports/xente_links.md and the local annotated chart in
+data/private/xente_links.html. Ran python -m scripts.xente_links twice
+with matching totals. Independent source review confirmed strictly earlier
+distinct other customers and delayed updates for ties. Concentration
+figures remain in the local report. Full-period concentration is descriptive only. No fraud labels,
+reserved evaluation, model changes or deployment. The graph lift question
+remains open pending provider evidence on semantics, timing and permitted
+use. No evidence supports treating shared use as wrongdoing.
+20 tests passed across test_xente_links, test_xente_quality and
+test_review_service. Checked chart labels and local exclusion from Git.
+Owner preference recorded for annotated graphs where useful. Next proposed
+task is threshold scenario design for the existing baseline. Keep Phase 3
+and credit on hold. Fairness and clause review remain outstanding.
+
+Phase 2 stage 2 | 2026-12-22 | Threshold sensitivity
+See reports/xente_thresholds.md and model_cards/xente.md. January
+selection and replay used separate weeks. Detailed results remain local. No live approval or fresh validation.
+Independent review prompted daily exhaustion records and separate summaries
+by capacity and cutoff. Eight threshold, ranking and quality tests passed.
+Repeat development runs reproduced the scenario table. Checked the local
+annotated graph visually. No reserved evaluation, service or dashboard
+change. Graph lift is still unresolved so the combined checklist stays open.
+Next on request assess proxy evidence and fairness limitations. Keep credit
+and Phase 3 on hold.
+
+2026-12-22 | Methods and prior work audit from Phase 1
+Audit brief, severity, sources, validation and next steps in
+reports/methods_audit.md. Verified credit timing and saved development
+tables. Independent checks covered model selection and local service.
+All 40 existing tests passed and the disposable demo replay matched.
+Targeted fictional cases exposed stale lead actions, ambiguous save
+feedback, timestamp precision loss and an incorrect fallback explanation.
+These remain unfixed. Documentation handoffs reconciled.
+Ran python -m scripts.xente_fold_audit --ties in the ranking environment.
+January seven-day fits reproduced 28 and 23 hits at ten daily slots.
+Customer exclusion diagnostics remain local. Earlier calendar
+blocks permit three exploratory outer tests, with sparse outcomes.
+No new threshold selected. No reserved run, deployment or phase change.
+Proposed first correction on owner request is case revision checking and
+dashboard evidence integrity. Freeze the validation plan before further
+selection. Label provenance, fairness and applicable clauses remain open.
+Keep credit training, weekly search and Phase 3 on hold.
+
+2026-12-22 | Phase 2 correction 1 | Local payment review
+Scope, before/after checks and independent follow-up in docs/workspace_review.md.
+Updated action contract in docs/payment_review.md. Stale submissions are
+rejected. Save receipts support lost acknowledgements. Both rebuilt layouts
+use the stored rule hits and service-filtered evidence. The initial checks
+reproduced failures. Independent review exposed stale draft text and missing
+confirmation after close or return. Recheck passed after correction.
+python scripts/build_review_prototypes.py reproduced both file hashes.
+python -m pytest -q -p no:cacheprovider passed all 56 tests including the
+browser cases. python -m scripts.demo_review closed the synthetic case,
+preserved retry and matched replay. No reserved run, external service,
+deployment or phase change. Existing clients must submit revision.
+Next on request check outcome coverage, repeat batches, matching payment
+signatures and fractional amounts. Do not merge or drop suspected duplicates
+without evidence. Record unresolved provider questions before selecting
+new thresholds. Keep Phase 3, credit training and weekly search on hold.
+
+2026-12-22 | Phase 2 correction 2 | Data integrity and label provenance
+Checked official definitions, both archive fingerprints and original
+development payments. See docs/label_provenance.md and reports/data_integrity.md.
+Retain original payments. Independent enumeration checked how matching
+events affect later activity counts. Batch is not a confirmed investigation unit.
+Keep signed precision and exclude Value. Confirmation timing, negative
+coverage, posting semantics and credit due rules remain unresolved.
+Independent review prompted explicit loan date and integer term checks.
+python -m scripts.audit_integrity and the --chart option reproduced counts.
+Inspected local data/private/xente_integrity.png. All 70 tests passed,
+including 14 integrity checks. No source edits to records, model fits,
+reserved evaluation, contact or release. Next on request freeze the
+validation plan with delayed outcomes, equivalent arrival-time baselines,
+batch sensitivity, cost and uncertainty rules before fitting. Phase 3,
+weekly search and credit training remain on hold.
+
+2026-12-22 | Phase 2 correction 3 | Forward validation design frozen
+Version 1 is docs/xente_policy_validation.md. Use python -m scripts.check_policy_design
+before implementation. The checker verifies the normalized protocol fingerprint,
+calendar and expected coverage without loading any payments. The first text
+comparison caught abbreviated month names. Explicit months resolved the mismatch.
+Independent review confirmed nine lag/week pairs, 19,718 test payments and
+1,296 planned weekly policy rows. Added fit-level maturity and overlap reporting,
+strict pooled cost sign rules for tied exclusions and explicit logistic score scale.
+Primary research comparison is tree versus amount at ten daily slots, a seven-day
+delay and ten illustrative units per miss. These are assumptions. No fitted model,
+performance result or operational threshold follows. Next on request implement
+and independently test the evaluator on fictional cases before development fits.
+Preserve prior outputs and sealed February results. Credit, Phase 3 and weekly
+search remain on hold. Record later design changes as dated amendments.
+
+2026-12-22 | Phase 2 correction 4 | Rolling development replay
+See reports/xente_policy_v1.md, docs/xente_policy_validation.md and the
+January model card. Frozen calendar, independent review and synthetic
+integration preceded development fits. Corrected fixture ordering and
+date ranges, unsupported rows and coverage checks. All 83 tests passed.
+The pinned Python 3.12 environment ran scripts.xente_policy --development.
+38 fits, 1,296 weekly rows, 72 paired scenarios. The in-memory repeat
+matched all 16 tables. python -m scripts.check_policy_results reconciled
+selection and queue arithmetic. Three annotated charts inspected locally.
+Preserve data/private/policy_v1. No external release or reserved run.
+Tree and amount were compared on identical payment streams.
+The detailed paired comparisons remain private. No live cutoff selected. Next on request review the paired
+baseline comparisons already computed, threshold drift and displacement
+before considering amendments. No tuning on test outcomes. Credit,
+weekly search and Phase 3 remain on hold.
+
+2026-12-22 | Phase 2 correction 5 | Paired baseline review and handoff
+Reviewed existing development aggregates using python -m scripts.review_baselines.
+All 432 paired rows reconciled. See reports/baseline_review.md for the cost
+identity and interpretation. Keep amount as the reference. No operational
+cutoff or production winner. No fits or reserved evaluation in this review.
+
+Release scope is original code, synthetic tests, public methods summaries,
+existing cleared figures and documentation. Keep detailed tables, graphics,
+small-group findings and the original protocol snapshot in ignored local
+storage. Local evidence is in data/private/phase2_evidence, policy_v1 and
+baseline_review under data/private. The release protocol omits the pilot
+cutoff and a small training count. The original and release fingerprints are checked separately.
+The clean staged checkout rebuilt both layouts, passed the design check
+and reproduced the offline demonstration. The 83-test suite and synthetic
+policy schedule passed. The untracked logo is outside this release.
+
+Resume on owner direction with correction 6. Run python -m scripts.check_policy_design
+and python -m scripts.check_policy_results before analysis. Read the frozen
+rules, label register and baseline review. Use the saved selection grids,
+score distributions and reliability bins to assess calibration and weekly
+cutoff stability. Report sparse support and ties. Do not choose new thresholds
+from January tests. No new fit, deployment, provider contact or publication
+of private artifacts is implied. Credit training, weekly search and Phase 3
+remain on hold. Fairness, independent clause review and staffing remain open.
 
 19. References and Data Sources
 

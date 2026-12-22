@@ -1,5 +1,9 @@
 # Xente development experiments
 
+The [version 1 policy protocol](xente_policy_validation.md) governed the
+[completed arrival-time study](../reports/xente_policy_v1.md). It preserves
+the earlier studies and separates rolling cutoff selection from daily ranking.
+
 The [reserved evaluation](xente_protocol.md) is complete. The [model card](../model_cards/xente.md)
 summarizes January only. Reserved results remain private. The research plan below records the earlier
 development work.
@@ -63,8 +67,8 @@ These studies motivate tests. Their results do not predict performance in Uganda
    minimum 100 observations per leaf, seed 42, one CPU thread and no
    resampling. These are proposed starting settings, not tuned results.
 3. **Measure what changes.** Use ten daily slots as an illustrative
-   comparison and show five and twenty alongside it. At twenty the current
-   model already finds all observed flags, leaving no room to improve
+   comparison and show five and twenty alongside it. At twenty the original
+   logistic model already finds all observed flags, leaving no room to improve
    January recall. At five, one extra hit represents 1/29 of all flags.
    Count gains and losses on the same payments, distinct customers reached,
    false alerts, and reviews per hit. Include days with zero flags.

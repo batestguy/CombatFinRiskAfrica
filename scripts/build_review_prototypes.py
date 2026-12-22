@@ -27,7 +27,7 @@ page = page.replace('<span id="mode">Offline preview</span>',"""<span id="mode">
 page = page.replace('<dialog id="login">',credits+'<dialog id="login">')
 page = page.replace('<h1>Payment review</h1>', '<div class="kicker">Uganda &nbsp; / &nbsp; Payment fraud study</div><h1>Payment review</h1>')
 page = page.replace("Review the evidence and record your decision.", "Fictional payments in Ugandan shillings · Offline preview")
-page = page.replace("""'<details><summary>Evidence""","""(prior.length>=5?'<p class="reason">The fifth earlier payment triggered a separate review rule. Raising the score threshold alone would still leave this case in the queue.</p>':'')+'<details><summary>Evidence""")
+page = page.replace("""'<details><summary>Evidence""","""(d.hits.includes('VELOCITY')?'<p class="reason">The fifth earlier payment triggered a separate review rule. Raising the score threshold alone would still leave this case in the queue.</p>':'')+'<details><summary>Evidence""")
 page = page.replace("""<footer>""","""<footer><button onclick="document.getElementById('about').showModal()">Photo credits</button>""")
 page = page.replace('if(location.protocol===', 'if(document.body.dataset.service==="local"&&location.protocol===')
 page = page.replace('Review due</span>', """'+(closed(r)?'Closed at':'Review due')+'</span>""").replace("utc(d.deadline)","utc(closed(r)?r.events.at(-1).at:d.deadline)")
