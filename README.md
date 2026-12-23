@@ -4,7 +4,11 @@
 
 How many flagged payments can a small review team investigate each day? This project will compare simple rules and statistical models at the same review capacity. A separate lending study examines whether repayment outcomes were available in time to test predictions fairly.
 
+This research portfolio uses historical data for evaluation and fictional payments for the local demo. The [portfolio walkthrough](docs/portfolio_evidence.md) connects each skill to a case, study or design decision.
+
 ## Current status
+
+The [credit data build](docs/credit_build.md) reconstructs application history for the July timing audit. Credit training remains on hold.
 
 **Phase 2 remains open.** The [integrity audit](reports/data_integrity.md)
 and [label register](docs/label_provenance.md) cover measurement limits

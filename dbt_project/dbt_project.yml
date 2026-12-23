@@ -1,0 +1,7 @@
+name: credit_audit
+version: '1.0'
+profile: credit_audit
+models:
+  credit_audit:
+    gold:
+      +materialized: table

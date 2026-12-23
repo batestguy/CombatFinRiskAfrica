@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: applications
+    columns:
+      - name: loan_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: history
+    columns:
+      - name: loan_id
+        data_tests: [unique, not_null]
+  - name: feature_credit_pit
+    columns:
+      - name: loan_id
+        data_tests: [unique, not_null]

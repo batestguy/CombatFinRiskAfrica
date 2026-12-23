@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from .audit_review_burden import validate_source
+
 
 PRIVATE = Path(__file__).resolve().parents[1] / "data/private"
 KEY = ["week", "dimension", "level"]
@@ -10,6 +12,7 @@ COUNTS = ["payments", "flags", "reviews", "hits", "missed_flags", "unflagged_rev
 
 
 def review(source):
+    validate_source(source / "subgroups.csv")
     groups = pd.read_csv(source / "subgroups.csv")
     weekly = pd.read_csv(source / "weekly.csv")
     pooled = pd.read_csv(source / "pooled.csv").assign(week="pooled")

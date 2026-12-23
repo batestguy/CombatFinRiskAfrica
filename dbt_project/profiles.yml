@@ -1,0 +1,7 @@
+credit_audit:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: data/private/credit/credit.duckdb
+      threads: 1

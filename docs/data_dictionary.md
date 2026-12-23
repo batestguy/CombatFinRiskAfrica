@@ -66,3 +66,17 @@ Approval plus term in days is a timing proxy only. Training remains on hold.
 See [label provenance](label_provenance.md) for both source definitions,
 positive-class conventions and open provider questions. The [integrity
 audit](../reports/data_integrity.md) measures repeated records and amount discrepancies.
+
+### July application history features
+
+The [private build](credit_build.md) projects systemloanid, customerid and
+creationdate from trainperf and trainprevloans. Times retain source clock
+values. The source lacks receipt times, so available_at assumes immediate
+observation at creation. A later receipt time would delay eligibility.
+
+In feature_credit_pit, loan_id identifies one application and application_at
+is its creation time. prior_applications counts distinct earlier history
+loans for that borrower with both creation and availability strictly before
+application_at. latest_prior_at is the latest eligible creation time.
+Zero and a missing timestamp mean no observed prior history. No repayment
+outcome, future closing date or identifier is a predictor.

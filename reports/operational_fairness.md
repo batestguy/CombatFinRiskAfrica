@@ -33,8 +33,8 @@ identify which payments were missed.
 Count each customer once within each period and group. Repeat reviews
 are admissions beyond the first within that group. Never add customer
 counts across groups or weeks. A flagged customer-day counts as covered
-if any payment for that customer entered review that day, even outside
-the group. Only direct admissions of flagged payments count as hits.
+if any payment for that customer entered review that day. That admission
+may be later or outside the group. Coverage cannot establish timely action. Only direct admissions of flagged payments count as hits.
 
 ## Evidence still needed
 
@@ -45,7 +45,7 @@ parity. Do not infer sensitive traits from payment history.
 
 Before changing policy, compare channel, product, amount band and finer
 history depth on an approved sample. Track score eligibility, repeat
-suppression, exhausted slots, actual waiting time, overrides and final
+admissions, exhausted slots, actual waiting time, overrides and final
 outcomes separately. The saved group summaries capture admissions and
 flags only, so they cannot isolate the cause of a difference. Keep all
 group tables private pending disclosure review.
@@ -57,3 +57,31 @@ each group across methods. Private outputs in `data/private/fairness`
 include counts, rates per 1,000 of the named denominator and tree minus
 amount differences. Customer-day coverage is a fraction. Undefined
 rates remain missing.
+
+
+## Independent review of the development replay
+
+The source review found that the earlier checks trusted the stored
+customer-day coverage fraction. The revised checker recomputes it and
+checks the expected group labels and customer counts. The operational
+groups use preceding history under the immediate-observation assumption.
+Repeated batch membership is retrospective and plays no part in admission.
+
+Run `python -m scripts.audit_review_burden` after the two checks above.
+The independent calculation confirmed the weekly directions, the pooled
+versus final-week reversal for unflagged payments and the matched missed
+counts. It uses the saved counts, so it cannot independently reconstruct
+customer identities or the original queues.
+
+The primary policy allows repeated admissions. A customer reviewed three
+times contributes two extra admissions and one person reviewed repeatedly.
+Both rates use all distinct customers in the group as their denominator.
+Only the separate customer-day scenario suppresses repeat admissions.
+The private comparison file records first group minus second group, with
+blank cells for undefined rates. A pooled customer can appear on both
+sides as their history changes.
+
+These checks support the descriptive findings only. They cannot establish
+why the groups differ, whether a particular person was harmed or whether
+the policy treats protected groups fairly. Keep the reference policy
+unchanged pending better evidence.

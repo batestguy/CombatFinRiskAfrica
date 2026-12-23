@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 2 fraud documentation
-Current activity    Phase 2 operator and processing inventory prepared. Licence and locations unresolved.
-Next on request     Prepare a private evidence request for the unresolved operator and data flows.
+Current activity    Phase 2 research portfolio and realistic local demo. No live operation.
+Next on request     Review the five policy questions for demo scope only.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -55,8 +55,9 @@ TASK CHECKLIST
 [x] Review paired baseline costs and reasons for missed flags.
 [x] Evaluate calibration, cutoff stability, subgroup burden and staffing limits.
 [x] Prepare the independent clause checklist, source register and processing inventory.
-[ ] Verify operator identity, licence, processing locations and transfers.
-[ ] Complete independent fairness and regulatory review before sign-off.
+[-] Live operator checks outside demo scope. Research locations unresolved.
+[x] Independently check operational review burden from saved counts.
+[ ] Resolve fairness evidence gaps and independent regulatory review before sign-off.
 [ ] Contact Xente at project close and record the response.
 
 At session start read AGENTS.md and this plan. Review sections 03–04 and
@@ -372,12 +373,12 @@ Outputs: feature_credit_pit, calibration plots, reason_codes.py and draft card.
 Validation: inject late records, replay applications and apply section 12.
 Risks: immature loans bias lateness estimates. Exclude and count censored cohorts.
 Completion checklist
-[ ] make features rebuilds gold tables from permitted raw inputs.
-[ ] Schema, duplicate and future-feature tests pass.
+[x] July credit gold build verified via Python. Make wrapper untested.
+[x] July credit schema, duplicate and future-feature tests pass.
 [ ] Held-out baseline, calibration curve, Brier score and ECE recorded.
 [ ] Sample decisions reproduce ranked reasons and tested policy mappings.
 [ ] Proxy audit and credit model card with limitations reviewed.
-Results and lessons: pending. No training runs.
+July feature build complete. Training and model checks remain blocked.
 
 10. Phase 2 — Fraud Detection and Regulatory Assessment
 
@@ -596,6 +597,9 @@ Engineering and evidence checklist alongside the portfolio files
 [ ] Synthetic walkthrough and publication review for each proposed artifact
 
 17. Decision History
+
+2026-12-23 | Owner confirmed research and realistic demonstration only.
+Evidence demonstrates skills. No operator outreach or reply channel needed.
 
 2026-12-21 | Owner confirmed report clearance and Zindi code sharing
 requirements met. Authorized public release of the existing repository
@@ -1246,6 +1250,89 @@ without owner approval. Verify outstanding official texts and current
 scope before independent review. Fairness, clause sign-off and live
 staffing remain unresolved. Keep credit, weekly search, paid calls and
 Phase 3 on hold. The unrelated logo stays outside this change.
+
+2026-12-23 | Phase 2 | Private evidence request drafted
+Prepared data/private/evidence_request.md for owner review. Checked all
+five open register IDs and confirmed the draft is ignored by Git. No
+recipients selected or contacted. Operator, licence, retention and transfer
+facts remain unverified. Next on request review the draft, recipients and
+secure reply channel. Obtain owner approval before sending. Official text
+checks, independent review, fairness and staffing remain open. Credit,
+weekly search, paid calls and Phase 3 remain on hold.
+
+2026-12-23 | Phase 2 | Private outreach review
+Reviewed the draft against the processing inventory and five open IDs.
+Added proposed role routing and reply safeguards to the private draft.
+Clarified dataset origin and requested references only. Git ignore and
+register coverage checks passed. No verified recipient or approved reply
+channel found in the project records reviewed. Nothing sent. Next ask the
+owner to confirm research-only or live scope, appropriate contacts and
+an approved channel. Obtain separate approval before outreach. Independent
+review, fairness and staffing remain open. Existing holds continue.
+
+2026-12-23 | Phase 2 | Portfolio scope confirmed
+Added docs/portfolio_evidence.md and checked its local links. Archived
+the unsent private request in place. Earlier outreach steps are superseded.
+No external contact or publication. Five review questions remain open as
+limitations. No live staffing, fairness or regulatory sign-off claimed.
+Credit training, weekly search, paid calls and Phase 3 remain on hold.
+Proposed next on request rehearse the fictional case and evidence tour.
+
+2026-12-23 | Phase 2 | Portfolio rehearsal
+Verified offline FR-1048 replay at 81 points, referral and reset in Edge.
+Corrected the guide to start with the assigned case. Separate disposable
+service demo confirmed 80 points, one waiting case, 25 minutes remaining
+at claim, closure, unchanged retry and matching replay. All 35 browser
+and service tests passed. Guide links checked. No live decisions or
+external sharing. Prior holds and independent review questions remain.
+Proposed next on request prepare a short interview presentation.
+
+2026-12-23 | Phase 2 | Interview presentation
+Prepared docs/interview.pptx and docs/interview.pdf. Checked five pages,
+speaker notes, exported text and page bounds. Used January development
+counts and fictional cases. No publication or live performance claims.
+Previous holds remain. Proposed next on request rehearse interview questions.
+
+2026-12-23 | Phase 1 | July credit data build
+Scope was a repeatable private build with no training. See docs/credit_build.md.
+Python 3.12, pinned requirements-credit.txt. The first parser rejected
+fractional seconds. Corrected parsing and a test ordering ambiguity.
+Independent review identified incomplete key reconciliation. Replaced it
+with a full join and verified the correction with synthetic cases.
+Kept one application per borrower as a July-only contract. Both Python
+tests passed. The Windows module entry point built four views and one
+table with nine passing data tests. Make itself was unavailable. Actual
+receipt times remain unknown. No reserved run, publication or contact.
+Next on request independently assess Phase 2 review burden and limitations.
+Credit training, weekly search, paid calls and Phase 3 remain on hold.
+
+2026-12-23 | Phase 2 | Independent operational burden assessment
+Source review found unchecked coverage and group keys. Corrected the
+checker and separated repeat admissions from repeat suppression in
+reports/operational_fairness.md. Independent saved-count audit verified
+64 groups and 32 matched missed-flag comparisons. Original policy checks
+passed. Six diagnostic tests and three burden tests passed across runs.
+Private gap table stays local. No raw replay, reserved run or external use.
+Operational directions verified. Protected-group fairness, downstream
+harm and independent regulatory sign-off remain unresolved. Proposed
+next on request review the five policy questions for demo scope only.
+Credit training, weekly search, paid use and Phase 3 remain on hold.
+
+2026-12-23 | Phase 2 | Portfolio and audit handoff
+Research and fictional demo only. Start with docs/portfolio_evidence.md
+and docs/credit_build.md. The interview deck uses the previously released
+January comparison and fictional cases. Five targeted tests passed again
+with python -m pytest -q tests/test_audit_review_burden.py tests/test_credit_features.py
+-p no:cacheprovider. The independent assessment in reports/operational_fairness.md
+supports descriptive findings only. Keep all generated data, private
+walkthroughs, working copies and the reserved report local. Do not rerun
+the reserve. The unrelated logo is excluded.
+
+Next on request review the five open entries in docs/clause_register.csv
+against docs/processing_facts.md and docs/clause_review.md for demo scope.
+Record outstanding source and applicability questions without claiming
+legal or fairness sign-off. No operator outreach needed. Credit training,
+weekly search, paid calls and Phase 3 remain on hold.
 
 19. References and Data Sources
 

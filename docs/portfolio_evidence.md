@@ -1,0 +1,39 @@
+# How I built and tested a payment review workflow
+
+This is a research portfolio and a local demonstration. I used historical records to compare fraud screening methods and fictional payments to demonstrate how an analyst can review a decision. The demo moves no money.
+
+[Interview slides with speaker notes](interview.pptx) or [PDF slides](interview.pdf)
+
+## Present the offline case
+
+1. Open the [offline review desk](../payment_review.html). Start with **FR-1048**, already assigned to you. Point out the 125,000 Ugandan shilling payment and five earlier payments in one hour.
+2. Ask the audience whether raising the score threshold from 80 to 81 would clear this alert. Select **Replay decision**. The score matches and review is still required.
+3. Explain why. “The amount and recent activity contribute 40 points each. Raising the threshold removes the score trigger, but five earlier payments independently trigger the frequent-payment rule. The score is a set of rule points, not a probability.”
+4. Choose **Refer to lead**. Enter “Five earlier payments in one hour. Request a second review of the pattern.” Select **Save action** and show **Referral recorded**. A referral leaves the fraud question open.
+5. Reload to restore the five fictional cases.
+
+## Demonstrate the service separately
+
+From the project root run `python -m scripts.demo_review`. This uses a temporary database and a simulated clock. Follow the [service walkthrough](payment_review.md) for the decision logic.
+
+The 60,000 Ugandan shilling example has three earlier payments. It also scores 80, but only the score rule triggers. One case waits in the queue. After five simulated minutes the reviewer claims it with 1,500 seconds (25 minutes) left. Seven minutes later the reviewer closes it after checking fictional receipts.
+
+Point out the two final checks. Retrying the same request returns the original decision. Replaying the evidence reproduces it even after closure. The 30-minute deadline is a demo setting.
+
+## Explain the choices behind the demo
+
+| Skill | Evidence to show | What I learned |
+|---|---|---|
+| Comparing models fairly | [January ranking study](../reports/xente_ranking.md) | At 10 reviews per day, LightGBM captured 28 of 29 provider flags and ranking by amount captured 23. At 20, amount captured all 29 and LightGBM captured 28. The preferred method depended on capacity in this sample. |
+| Avoiding hindsight | [Forward validation](xente_policy_validation.md) and [rolling replay](../reports/xente_policy_v1.md) | A completed-day ranking can see later payments. For an arrival-time decision I need to reconstruct what was known at that moment. |
+| Designing reliable software | [Service workflow](payment_review.md) | Trace the decision, retry, case deadline and override. Explain how retrying a request avoids opening a second case. |
+| Recognizing weak evidence | [Loan timing audit summary](../README.md) | Only 335 of 4,368 repeat loans were estimated due by the last application, all with 15-day terms. I paused credit training because that narrow group could misrepresent the full population. |
+| Assessing operational limits | [Review burden](../reports/operational_fairness.md) and [staffing](../reports/staffing_review.md) | Explain whose payments repeatedly enter review and what additional evidence would be needed to estimate staffing or assess fairness. |
+
+## What I can claim
+
+The January comparison was exploratory. Only 17 customers had flags, and confirmation dates were unavailable. I kept amount as the [reference for further comparisons](../reports/stability_review.md). I cannot infer prevented losses, live performance or a production cutoff from these results.
+
+The [processing inventory](processing_facts.md) shows how I separated research, simulated operations and questions a live operator would need to answer. The [review checklist](clause_review.md) documents outstanding checks. It provides no regulatory sign-off.
+
+For a presentation, use fictional cases and previously cleared summaries. Keep private walkthroughs, source records and restricted results off screen.
