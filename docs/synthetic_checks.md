@@ -59,3 +59,37 @@ expected values. Neither command needs the reserved week.
 The artificial labels follow a fixed amount rule. These checks establish
 software behavior on the fixture only. They provide no estimate of fraud
 detection accuracy. No model is saved or registered.
+
+## Track training locally
+
+From the repository root, run the first command to train and record a
+new fictional run. The second reads the latest successful summary without
+training. Both use a separate Python 3.12 environment.
+
+```sh
+uv run --no-project --isolated --python 3.12 --with-requirements requirements-tracking.txt python -B -m scripts.track_synthetic
+uv run --no-project --isolated --python 3.12 --with-requirements requirements-tracking.txt python -B -m scripts.track_synthetic --latest
+```
+
+MLflow stores run metadata in `data/synthetic_tracking/runs.db` and a
+`summary.json` per run under `data/synthetic_tracking/artifacts/`. Keep
+both together at the original location. The database uses absolute local
+artifact paths. Git ignores these files. No server or account is required.
+
+The summary records the seed, scoring period start, training cutoff,
+model settings, package versions, source hashes, row counts and timing
+checks. A value of 1 means a check passed. The runner compares the saved
+summary with the database and verifies its file hash. Failed runs are
+excluded from the latest successful result. If verification fails, preserve
+the affected files for inspection. A new run creates a separate record.
+
+The tracker covers fictional feature generation and training only.
+It stores no payment rows, fitted models or individual predictions.
+The separate service checks above remain independent.
+
+To test failure handling and detection of changed summaries in a temporary
+database, run the following command.
+
+```sh
+uv run --no-project --isolated --python 3.12 --with-requirements requirements-tracking.txt python -B -m unittest discover -s tests -p test_synthetic_tracking.py
+```

@@ -19,6 +19,11 @@ separate environments for the service and model training. They cover
 38 policy and service tests, six features and two fraud models. Historical
 training reproducibility remains open.
 
+[Local run tracking](docs/synthetic_checks.md#track-training-locally) saves
+and verifies fictional training summaries. The [monitoring assessment](reports/monitoring_feasibility.md)
+compares three January weeks and explains why a change in recorded flags
+cannot establish a change in model accuracy.
+
 The [integrity audit](reports/data_integrity.md)
 and [label register](docs/label_provenance.md) cover measurement limits
 and unresolved provider questions. The [workspace review](docs/workspace_review.md)

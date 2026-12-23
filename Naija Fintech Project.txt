@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 3 stage 1
-Current activity    Phase 2 research and demo closed. Clean synthetic checks passed.
-Next on request     Record fictional run parameters, checks and artifacts locally.
+Current activity    Phase 2 research and demo closed. Dated monitoring feasibility reviewed.
+Next on request     Rehearse dated monitoring on fictional batches with pending outcomes.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -477,7 +477,7 @@ Completion checklist
 [ ] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
 [ ] Quickstart and walkthrough checked against section 16.
 Stage 1 started. Two synthetic walkthroughs matched in fresh source
-folders. Clean installation passed. Fictional features and training passed. Run tracking remains pending.
+folders. Clean installation passed. Fictional features and training passed. Local fictional training tracking passed. See reports/monitoring_feasibility.md for evidence limits.
 
 12. Statistical and Model Validation Standards
 
@@ -1469,6 +1469,33 @@ Linked docs/synthetic_checks.md from README.md and documented the fixture
 in docs/data_dictionary.md. Replay passed again. The existing JJMB logo
 is separate from the checks. Its publication rights remain unverified.
 Local run tracking remains the proposed next task.
+
+2026-12-23 | Phase 3 stage 1 | Local fictional training tracking
+Payment replay passed. Added MLflow with SQLite in an isolated Python
+3.12.13 environment. See docs/synthetic_checks.md for commands and scope.
+Two training runs finished. A separate process retrieved the latest
+verified summary for 2,688 fictional payments and 672 scores per model.
+A temporary database test passed for injected failure, latest successful
+selection and rejection of a modified summary. No unexpected failures.
+The database and summaries remain ignored. No models registered, private
+records used or reserved evaluation repeated. Service tests stay separate.
+Next proposal is to assess dated monitoring feasibility and permissions.
+No performance claim. Credit and publication restrictions remain in place.
+
+2026-12-23 | Phase 3 stage 1 | Monitoring assessment and release handoff
+See reports/monitoring_feasibility.md and docs/synthetic_checks.md.
+January supports descriptive weekly comparisons only. Refit changes,
+limited flagged customers and unknown outcome times prevent attributing
+changes to model deterioration. No fresh eligible holdout identified.
+Replay matched. The isolated tracking test passed, including failure
+handling and modified summaries. No unexpected test failures.
+Release scope covers synthetic checks, local tracking code, documentation
+and the assessment based on existing public aggregates. Retain the logo
+locally. Exclude databases, model objects and private records. No reserved
+rerun, live alerts, registration or credit training. Stage 1 stays open.
+Next proposal on request is a fictional dated monitoring rehearsal with
+a known input change and pending outcomes. Real monitoring needs approved
+new periods, outcome availability and review of export permissions.
 
 19. References and Data Sources
 

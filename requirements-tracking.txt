@@ -1,0 +1,4 @@
+-r requirements-ranking.txt
+mlflow-skinny==3.10.1
+SQLAlchemy==2.0.48
+alembic==1.18.4

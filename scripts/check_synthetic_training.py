@@ -9,6 +9,7 @@ import pandas as pd
 
 from .xente_policy import score_week, separate
 
+SEED = 42
 DAY = date(2019, 1, 9)
 START = pd.Timestamp(DAY, tz="UTC")
 CUTOFF = START - pd.Timedelta(days=7)
@@ -16,7 +17,7 @@ SCORES = ["logistic", "tree"]
 
 
 def fixture():
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(SEED)
     times = pd.date_range(START - pd.Timedelta(days=21), periods=28 * 96, freq="15min")
     amounts = rng.integers(1, 10001, len(times))
     return pd.DataFrame({
@@ -80,10 +81,13 @@ def main():
     pd.testing.assert_frame_equal(scores.iloc[:-96], rerun.iloc[:-96], check_exact=True)
     if scores.iloc[-96:].equals(rerun.iloc[-96:]):
         raise ValueError("Final-day perturbation had no effect")
-    print(f"Fictional payments only | Python {platform.python_version()} | seed 42")
-    print(f"{len(x)} payments | {x.shape[1]} features | 1344 training | 672 immature")
-    print(f"{len(scores)} scores per model | first six days unchanged for both models")
+    return dict(payments=len(x), features=x.shape[1], training=int((times < CUTOFF).sum()),
+                immature=int(((times >= CUTOFF) & (times < START)).sum()),
+                scored_per_model=len(scores), unchanged_before_final_day=len(scores) - 96,
+                withheld_labels_check_passed=1, future_inputs_check_passed=1)
 
 
 if __name__ == "__main__":
-    main()
+    results = main()
+    print(f"Fictional payments only | Python {platform.python_version()} | seed {SEED}")
+    print(results)
