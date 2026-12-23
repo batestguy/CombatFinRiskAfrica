@@ -2,6 +2,7 @@
 /xente-fraud-detection-challenge*.zip
 *.zip
 *.csv
+!docs/clause_register.csv
 *.parquet
 *.xlsx
 .env*

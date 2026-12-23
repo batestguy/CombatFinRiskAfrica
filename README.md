@@ -11,9 +11,20 @@ and [label register](docs/label_provenance.md) cover measurement limits
 and unresolved provider questions. The [workspace review](docs/workspace_review.md)
 records the verified local corrections. The [methods audit](reports/methods_audit.md)
 sets out the remaining evidence checks. The [forward validation protocol](docs/xente_policy_validation.md)
-defines the next experiment following the [cutoff study](reports/xente_thresholds.md).
+documents the design used after the [cutoff study](reports/xente_thresholds.md).
 The [rolling replay](reports/xente_policy_v1.md) and [baseline review](reports/baseline_review.md)
-are complete. New outcome tables and charts remain private. The table
+are complete. The [calibration and cutoff review](reports/stability_review.md)
+retains amount as the reference. No fixed cutoff or staffing level is
+approved. See the [review burden assessment](reports/operational_fairness.md)
+and [staffing assessment](reports/staffing_review.md) for limitations.
+
+The [operator and processing inventory](docs/processing_facts.md) supports
+the [independent review checklist](docs/clause_review.md). All five
+[register entries](docs/clause_register.csv) remain open. Keep completed
+working copies private. Independent fairness and regulatory review are
+pending. Phase 3 remains on hold.
+
+New outcome tables and charts remain private. The table
 below describes the previously released completed-day comparison.
 See section 18 of the [project plan](Naija%20Fintech%20Project.txt) for the handoff.
 

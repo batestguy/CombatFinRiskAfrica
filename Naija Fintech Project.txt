@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 2 fraud documentation
-Current activity    Phase 2 correction 5 complete. Baseline comparison reviewed.
-Next on request     Assess calibration and cutoff stability using existing development outputs.
+Current activity    Phase 2 operator and processing inventory prepared. Licence and locations unresolved.
+Next on request     Prepare a private evidence request for the unresolved operator and data flows.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -53,7 +53,9 @@ TASK CHECKLIST
 [x] Freeze the rolling validation plan and comparable arrival-time baselines.
 [x] Implement and independently check the evaluator, then run the development comparison.
 [x] Review paired baseline costs and reasons for missed flags.
-[ ] Evaluate calibration, cutoff stability, subgroup burden and staffing limits.
+[x] Evaluate calibration, cutoff stability, subgroup burden and staffing limits.
+[x] Prepare the independent clause checklist, source register and processing inventory.
+[ ] Verify operator identity, licence, processing locations and transfers.
 [ ] Complete independent fairness and regulatory review before sign-off.
 [ ] Contact Xente at project close and record the response.
 
@@ -1176,6 +1178,74 @@ cutoff stability. Report sparse support and ties. Do not choose new thresholds
 from January tests. No new fit, deployment, provider contact or publication
 of private artifacts is implied. Credit training, weekly search and Phase 3
 remain on hold. Fairness, independent clause review and staffing remain open.
+
+2026-12-23 | Phase 2 correction 6 | Calibration and cutoff stability
+Both policy checks passed. python -m scripts.review_stability reconciled
+18 reliability summaries and 288 three-week paths. See reports/stability_review.md
+and local data/private/stability/findings.md. Sparse upper bins and changes
+in score distributions limit interpretation. Keep amount as reference.
+No new fit, cutoff choice or reserved run. Proposed next on owner request
+is an operational fairness review. Clause review and staffing remain open.
+Credit, weekly search and Phase 3 remain on hold.
+
+2026-12-23 | Phase 2 | Operational fairness evidence
+python -m scripts.check_policy_results passed. python -m scripts.review_fairness
+verified 64 rows and 32 matched comparisons. See reports/operational_fairness.md
+and private data/private/fairness/findings.md. Weekly unflagged review
+differences reversed direction. No protected-group or live impact claim.
+Missing subgroup decision stages, delays and outcomes remain open.
+No refit or reserved run. Proposed next on request review staffing evidence.
+Independent clause review remains open. Credit, weekly search and Phase 3
+stay on hold.
+
+2026-12-23 | Phase 2 | Staffing and queue evidence
+python -m scripts.check_policy_results and python -m scripts.review_capacity
+passed. Checked 126 daily policy rows and 12 existing demo scenarios.
+See reports/staffing_review.md and private data/private/capacity_review.
+Daily limits filled despite spare slots elsewhere. Every simulated roster
+had late cases. No measured service times, coverage or accepted late-case
+tolerance. No roster approved, policy changed or reserved evaluation run.
+Fairness and staffing remain open. Proposed next on request prepare the
+independent clause review checklist. Credit, weekly search and Phase 3 stay on hold.
+
+2026-12-23 | Phase 2 | Independent clause review preparation
+See docs/clause_review.md and docs/clause_register.csv. Five candidate
+records remain open. Checked 27 fields, unique IDs, open status and local
+links. Only the blank review template is exempt from the CSV ignore rule.
+Official source leads located. Direct retrieval of
+the Nigerian Act and Ugandan regulations was incomplete. Verify full texts,
+current versions and applicability before reliance. No independent sign-off.
+Next on request document operator, licence, decision and processing facts.
+Fairness and staffing remain open. Credit, weekly search and Phase 3 on hold.
+
+2026-12-23 | Phase 2 | Operator and processing facts
+See docs/processing_facts.md and docs/clause_review.md. Cross-checked the
+documented research flows and demo storage against the data dictionary,
+label notes and service code. All five register items remain open. No
+live entity, licence, physical storage country or transfer record verified.
+No external contact. Proposed next on request draft a private evidence
+request. Independent review, fairness and staffing remain open. Credit,
+weekly search and Phase 3 remain on hold.
+
+2026-12-23 | Phase 2 | Consolidated handoff
+Completed the development reviews of calibration, weekly cutoffs, review
+burden and queue capacity. Retain amount as reference. No fixed cutoff,
+staffing level or production use approved. For evidence see the three
+reviews linked in README.md. Keep data/private/stability, fairness and
+capacity_review local. The capacity review also needs the existing private
+review_capacity.md simulation summary. Never regenerate the reserved run.
+Handoff validation passed all 83 tests with python -m pytest -q -p
+no:cacheprovider. The five register IDs and 14 local document links
+passed checks. The earlier review entries record the aggregate checks.
+
+For the next requested task start with docs/processing_facts.md,
+docs/clause_review.md and docs/clause_register.csv. All five items remain
+open. Proposed next step is a private draft requesting operator, product,
+licensing, processing, retention and transfer evidence. Do not send it
+without owner approval. Verify outstanding official texts and current
+scope before independent review. Fairness, clause sign-off and live
+staffing remain unresolved. Keep credit, weekly search, paid calls and
+Phase 3 on hold. The unrelated logo stays outside this change.
 
 19. References and Data Sources
 
