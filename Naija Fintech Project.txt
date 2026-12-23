@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 3 stage 1
-Current activity    Phase 2 research and demo closed. Reproducibility work started.
-Next on request     Verify clean dependency setup and orchestrate synthetic evaluation.
+Current activity    Phase 2 research and demo closed. Clean synthetic checks passed.
+Next on request     Record fictional run parameters, checks and artifacts locally.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -477,7 +477,7 @@ Completion checklist
 [ ] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
 [ ] Quickstart and walkthrough checked against section 16.
 Stage 1 started. Two synthetic walkthroughs matched in fresh source
-folders. Clean installation and model pipeline checks remain pending.
+folders. Clean installation passed. Fictional features and training passed. Run tracking remains pending.
 
 12. Statistical and Model Validation Standards
 
@@ -1437,6 +1437,38 @@ fresh source folders matched all six expected observations, including
 and service dependency versions are printed. No private inputs copied.
 Next on request verify clean installation and synthetic evaluation
 orchestration. No registration, reserve rerun, paid calls or publication.
+
+2026-12-23 | Phase 3 stage 1 | Clean synthetic evaluation
+Ran python -B -m scripts.check_synthetic on Windows with Python 3.14.4.
+The temporary environment installed requirements.txt from wheels and
+pip check found no conflicts. All 38 fictional policy and service tests
+passed both locally and in the clean environment. Two clean walkthroughs
+matched the six expected observations including closure and safe retry.
+No failed checks. Package downloads may require network access. Indirect
+versions remain unlocked. This verifies behavior only. No private inputs,
+reserved evaluation, registration, publication or paid calls.
+Next on request check feature generation and training with fictional inputs.
+Eligibility for model registration and dated monitoring remains open.
+
+2026-12-23 | Phase 3 stage 1 | Fictional feature and training verification
+uv run --no-project --isolated --python 3.12 --with-requirements requirements-ranking.txt python -B -m scripts.check_synthetic_training
+Python 3.12.13 passed in isolation. The short Python launcher alias failed,
+so the runner selected 3.12 directly. Initial payment replay matched.
+Checked all six features on 2,688 generated rows. Logistic regression and
+LightGBM each trained on 1,344 mature rows, excluded 672 pending outcomes
+and returned 672 aligned weekly probabilities. Flipping withheld labels
+left every score unchanged. Changing final-day inputs preserved all earlier
+features and the first 576 scores per model. Independent source review
+found no material issues with timing or alignment. No real performance
+estimate, archive access, registration or change to the credit hold.
+Next proposed task is local run tracking for fictional checks. Registration
+eligibility and dated monitoring remain unresolved.
+
+2026-12-23 | Phase 3 stage 1 | Reproduction guide
+Linked docs/synthetic_checks.md from README.md and documented the fixture
+in docs/data_dictionary.md. Replay passed again. The existing JJMB logo
+is separate from the checks. Its publication rights remain unverified.
+Local run tracking remains the proposed next task.
 
 19. References and Data Sources
 

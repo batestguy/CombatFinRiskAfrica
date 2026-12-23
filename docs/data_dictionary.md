@@ -80,3 +80,13 @@ loans for that borrower with both creation and availability strictly before
 application_at. latest_prior_at is the latest eligible creation time.
 Zero and a missing timestamp mean no observed prior history. No repayment
 outcome, future closing date or identifier is a predictor.
+
+## Fictional training check
+
+`scripts/check_synthetic_training.py` generates one payment per unique
+TransactionId every 15 minutes from 2018-12-19 through 2019-01-15 UTC.
+The Uganda payment schema is illustrative. No external records or data
+licence are involved. Seed 42 generates amounts of 1–10,000 UGX and
+customer numbers 0–15. A label of one means amount above 7,500 UGX by
+construction. This tests software only. The seven-day delay excludes
+outcomes at or after 2019-01-02 00:00 UTC from the January 9 fit.

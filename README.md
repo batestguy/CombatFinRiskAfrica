@@ -14,7 +14,10 @@ The [credit data build](docs/credit_build.md) reconstructs application history f
 is underway.** Run `python -m scripts.check_demo_replay` with the installed
 demo dependencies to compare two fresh source folders against the expected
 walkthrough. It prints package versions, source hashes and results.
-This checks the local service only. Training reproducibility is pending.
+The [fictional payment checks](docs/synthetic_checks.md) also passed in
+separate environments for the service and model training. They cover
+38 policy and service tests, six features and two fraud models. Historical
+training reproducibility remains open.
 
 The [integrity audit](reports/data_integrity.md)
 and [label register](docs/label_provenance.md) cover measurement limits
