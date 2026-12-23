@@ -18,7 +18,7 @@ They point to questions for review. They do not establish jurisdiction.
 |---|---|---|
 | Xente research · UG01, NG03 | A private Zindi archive supplies Ugandan payment events, identifiers, timestamps, amounts and provider flags. Local scripts derive history, rankings and simulated review queues. Detailed outputs stay private. | Offline comparisons measure which flagged payments would enter review. The separate private walkthrough uses a real payment with simulated actions. Neither establishes live intervention or the customer's residence. |
 | SuperLender research · NG01, NG02, NG03 | Separate Zindi loan records link July 2017 repeat applications to earlier repayment histories within this study. The local audit checks when outcomes could have been known. Nigerian origin is inferred. | Training remains suspended. The audit makes no approval, refusal or pricing decision. No borrower identities are linked to Xente. |
-| Fictional payment demo · NG02, NG03, NG04 | The offline browser preview resets on reload. The connected local service accepts fictional payment details and earlier timestamps. Its persistent configuration stores decisions, retry keys, cases, events and action receipts in a private SQLite database. | Rules return REVIEW or NO_REVIEW. Reviewers can claim and close cases, record reasons and override a recommendation. The lead oversees cases. Neither route moves money. Shared role credentials cannot prove which person acted. |
+| Fictional payment demo · NG02, NG03, NG04 | The offline browser preview resets on reload. The connected local service accepts fictional payment details and earlier timestamps. Its persistent configuration stores decisions, retry keys, cases, events and action receipts in a private SQLite database. | Rules return REVIEW or NO_REVIEW. Reviewers can claim cases and record reasons for closure while preserving the original decision. The lead oversees cases. Neither route moves money. Shared role credentials cannot prove which person acted. |
 
 Evidence comes from the [field definitions](data_dictionary.md),
 [outcome sources](label_provenance.md), [demo workflow](payment_review.md),
@@ -42,7 +42,7 @@ do not supply an operator licence or document a live processing purpose.
   payment provider and any outsourced reviewer. Trace what happens to
   funds before, during and after review. Establish who can stop or reverse
   an action, when a person is informed and how they can challenge it.
-  The demo's deadline and override cannot answer these questions.
+  The demo's deadline and case closure cannot answer these questions.
 - **Hosted assistance · NG03 and UG01 where relevant.** The project
   plan limits proposed hosted inputs to synthetic cases and cleared public
   extracts. No real customer transfer is authorized by this inventory.

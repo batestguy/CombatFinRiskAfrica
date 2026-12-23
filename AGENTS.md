@@ -19,7 +19,8 @@ Keep the weekly search disabled. Revisit the public news workflow in
 Phase 3 stage 3 on owner request. See sections 05, 11 and 18.
 Read docs/workspace_review.md for the independent recheck and integration.
 For the Phase 2 correction order read reports/methods_audit.md and the
-latest handoff in section 18. Keep Phase 3 on hold.
+latest handoff in section 18. Phase 2 closed for research and the local
+demo. Phase 3 stage 1 is active. Start with python -m scripts.check_demo_replay.
 Run the offline service demonstration with python -m scripts.demo_review.
 Read the last entry in section 18 and docs/payment_review.md.
 Keep data/private/ local. Keep the January card in model_cards/xente.md

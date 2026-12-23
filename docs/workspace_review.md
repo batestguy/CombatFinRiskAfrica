@@ -25,8 +25,20 @@ case, preserved the retry and reproduced the original decision. See the
 [action contract](payment_review.md#saving-an-action-safely) for the
 revision requirement and limits of receipt lookup.
 
-Still open are the distinction between case age and waiting since requeue,
-staffed workload measurement, actual 200% zoom and analyst observation.
+## Phase 2 follow-up · 23 December 2026
+
+The queue now separates current waiting time from case age. In the
+controlled two-case check the longest current wait was 150 seconds,
+the oldest case was 210 seconds old and its original deadline still
+had 1,590 seconds remaining. The score log matched the 99th ordered
+handler duration for 100 successful requests after a rejected input.
+
+Edge ignored the initial profile preference. A disposable offline profile
+then used the browser's own zoom command. Edge reported 200% with device
+scale fixed at one. Both layouts had a 665 × 336 CSS pixel viewport and
+665-pixel document width. In both, the reviewer could jump to the form,
+enter a note, refer the case and verify one referral in its history.
+This scripted check leaves staffed workload and analyst observation open.
 No model, live payment, external notice or deployment was involved.
 
 ## Earlier integration review

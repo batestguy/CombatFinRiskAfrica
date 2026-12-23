@@ -21,6 +21,10 @@ are unknown. Unflagged payments may still warrant investigation.
 The [link audit](../reports/xente_links.md) examines shared use. Identifier meaning,
 permitted operational use and arrival time remain unresolved. Both link
 features stay excluded. Their incremental predictive value is unknown.
+The feasibility audit counted prior shared identifiers. It did not fit
+a graph model. No gain or zero gain can be inferred. A future comparison
+requires permitted, time-stamped links and a fresh evaluation period
+with the same velocity baseline and review budget.
 
 The baseline puts the largest absolute amounts first. LightGBM uses log
 payment magnitude in Ugandan shillings, sign, UTC hour and weekday, and
@@ -54,7 +58,10 @@ The [single-split study](../reports/xente_thresholds.md) and the
 [rolling comparison](../reports/xente_policy_v1.md) address arrival-order
 decisions. Reviewers cannot replace earlier admissions with later scores.
 The development comparison provides no basis for approving a fixed
-cutoff. The demonstration uses an independent points scale. Additional
+cutoff. In the [stability review](../reports/stability_review.md), learned
+cutoffs fell while workload rose. Even an unchanged amount cutoff admitted
+different volumes. Retain amount as the research reference. The demonstration
+uses an independent points scale. Additional
 aggregates and subgroup results remain private.
 
 ## Limits and next evidence

@@ -173,13 +173,17 @@ class Review:
 
     def queue(self, actor):
         with self.transaction() as (db, now):
-            rows = db.execute("""SELECT cases.*, result, COALESCE(revision, 0) AS revision
+            rows = db.execute("""SELECT cases.*, result, last_release, COALESCE(revision, 0) AS revision
                 FROM cases JOIN decisions ON decisions.id=cases.decision
-                LEFT JOIN (SELECT cid, count(*) AS revision FROM events
+                LEFT JOIN (SELECT cid, count(*) AS revision,
+                    MAX(CASE WHEN kind='release' THEN at END) AS last_release FROM events
                     WHERE actor <> 'system' GROUP BY cid) AS revisions ON revisions.cid=cases.id
                 WHERE closed IS NULL ORDER BY due,cases.id""").fetchall()
             waiting = [r for r in rows if not r["owner"]]
-            return dict(waiting=len(waiting), oldest_wait=now-waiting[0]["created"] if waiting else 0,
+            waits = (now - (r["last_release"] if r["last_release"] is not None
+                            else r["created"]) for r in waiting)
+            return dict(waiting=len(waiting), oldest_wait=max(waits, default=0),
+                        oldest_waiting_case_age=max((now-r["created"] for r in waiting), default=0),
                         cases=[self.summary(r, now) for r in rows
                                if actor == "lead" or r["owner"] in (None, actor)])
 

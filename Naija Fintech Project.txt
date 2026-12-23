@@ -5,9 +5,9 @@ MASTER PROJECT PLAN
 00. Project Status and Current Priorities
 
 PROJECT STATUS
-Current phases      Phase 0 credit hold and Phase 2 fraud documentation
-Current activity    Phase 2 research portfolio and realistic local demo. No live operation.
-Next on request     Review the five policy questions for demo scope only.
+Current phases      Phase 0 credit hold and Phase 3 stage 1
+Current activity    Phase 2 research and demo closed. Reproducibility work started.
+Next on request     Verify clean dependency setup and orchestrate synthetic evaluation.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -24,7 +24,7 @@ Phase 0. Check outcome timing independently for each study. Record go or hold
 Phase 1. Build shared validation and decision-time features. Evaluate credit if
    mature outcomes permit. Otherwise deliver the timing audit.
 Phase 2. Compare fraud strategies at fixed capacity. Build the API, analyst queue,
-   evidence timeline, retry protection, human override and replay.
+   evidence timeline, retry protection, human disposition and replay.
 Phase 3. Add monitoring, scenario reports and reviewed policy sources. Build the
    Copilot on those outputs. Test offline first. Run hosted evaluation only
    with approval. Package the demo and section 16 evidence.
@@ -57,8 +57,8 @@ TASK CHECKLIST
 [x] Prepare the independent clause checklist, source register and processing inventory.
 [-] Live operator checks outside demo scope. Research locations unresolved.
 [x] Independently check operational review burden from saved counts.
-[ ] Resolve fairness evidence gaps and independent regulatory review before sign-off.
-[ ] Contact Xente at project close and record the response.
+[-] Carry fairness and regulatory limits forward before any operational sign-off.
+[-] Xente outreach superseded by the research-only decision in section 17.
 
 At session start read AGENTS.md and this plan. Review sections 03–04 and
 17–19 before repeating searches. Resume at the first unverified stage in each study.
@@ -382,6 +382,9 @@ July feature build complete. Training and model checks remain blocked.
 
 10. Phase 2 — Fraud Detection and Regulatory Assessment
 
+Closed for research and the fictional walkthrough on 23 December 2026.
+Unresolved evidence below limits claims and future use. No live approval.
+
 Objective: route suspicious transactions to review with measurable deadlines.
 Questions: Do network features add value? Which errors drive review costs?
 Required data: approved transactions, adjudications, permitted identifiers,
@@ -404,8 +407,13 @@ Risks: delayed fraud reports and future graph edges inflate apparent lift.
 Completion checklist
 [x] Each supported scorer and reason code passes response and rule tests (local points demo only).
 [x] Integration test traces a breach through case creation and expiry.
-[ ] Graph lift or lack of lift and threshold sensitivity recorded in card.
-[ ] Fairness findings, evidence gaps and clause mapping independently reviewed.
+[x] Threshold sensitivity and graph feasibility recorded in the January card.
+[-] Graph lift versus velocity requires verified identifier meaning, permitted
+    use and decision-time availability. Untested. Do not reopen the reserve.
+[x] Independent technical review of descriptive burden, evidence gaps and
+    all five clause candidates for the fictional demo. See section 18.
+[-] Qualified review of applicable rules and evidence of fairness and harm
+    remain open. No live operator or customer outcomes evidenced.
 See reports/methods_audit.md for the limits of the two local checks above.
 January rankings used rolling fits. The threshold replay used one selection
 week. Rolling development comparison now complete in reports/xente_policy_v1.md.
@@ -468,7 +476,8 @@ Completion checklist
     and unchanged scoring results. Use mocks in CI. Label untested providers.
 [ ] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
 [ ] Quickstart and walkthrough checked against section 16.
-Results and lessons: pending. No stack or delivery artifacts built.
+Stage 1 started. Two synthetic walkthroughs matched in fresh source
+folders. Clean installation and model pipeline checks remain pending.
 
 12. Statistical and Model Validation Standards
 
@@ -597,6 +606,9 @@ Engineering and evidence checklist alongside the portfolio files
 [ ] Synthetic walkthrough and publication review for each proposed artifact
 
 17. Decision History
+
+2026-12-23 | Owner authorized Phase 2 research closure and Phase 3 start.
+Retain all restrictions on data, publication, paid calls and live use.
 
 2026-12-23 | Owner confirmed research and realistic demonstration only.
 Evidence demonstrates skills. No operator outreach or reply channel needed.
@@ -1333,6 +1345,98 @@ against docs/processing_facts.md and docs/clause_review.md for demo scope.
 Record outstanding source and applicability questions without claiming
 legal or fairness sign-off. No operator outreach needed. Credit training,
 weekly search, paid calls and Phase 3 remain on hold.
+
+2026-12-23 | Phase 2 | Fictional demo policy review
+Compared all five register entries with the processing inventory and
+payment example in docs/clause_review.md. All remain open. The local
+service suite passed 29 tests with python -B -m pytest -q
+tests/test_review_service.py -p no:cacheprovider. No test failures.
+Official versions, operator scope, customer effects and data locations
+remain unresolved. No legal or fairness sign-off or operator contact.
+Proposed next on request verify official texts and effective periods.
+Credit training, weekly search, paid calls and Phase 3 remain on hold.
+
+2026-12-23 | Phase 2 | Regulatory source check
+Recorded dates, clauses, links and uncertainties in docs/clause_review.md.
+Checked Nigerian source PDFs and regulator notices. FCCPC Gazette details
+were incomplete. GAID and CBN general timing needs confirmation. Ugandan
+scans did not permit full verification. Used legal archive dates as leads.
+All five entries remain open pending source reconciliation, applicability
+evidence and qualified review. No operator contact or clearance.
+Proposed next on request resolve the missing Gazette and enforcement
+evidence. Credit training, weekly search, paid calls and Phase 3 stay held.
+
+2026-12-23 | Phase 2 | Gazette and enforcement follow-up
+See docs/clause_review.md. Official notices confirm FCCPC effective date
+21 July 2025 and GAID effective date 19 September 2025. Checked Uganda
+Act sections 1, 18 and 19 and regulation 30 visually against government
+scans. Found a country-list cross-reference discrepancy. The numbered
+Nigerian Gazette, final CBN revision status, Ugandan Gazette dates and
+later changes remain unverified. All five questions remain open.
+Proposed next on request prepare a private checklist of missing evidence
+for independent review. No contact or clearance. Existing holds remain.
+
+2026-12-23 | Phase 2 | Private independent review checklist
+Prepared data/private/independent_review.md for all five open register
+questions. Includes missing sources, activity records, tests, decisions
+and retests. Local only and excluded from version control. No reviewer
+assigned or clearance given. Source discrepancies and applicability
+remain open. Proposed next on request match existing local references
+to checklist items. No outreach. Existing holds remain.
+
+2026-12-23 | Phase 2 | Local evidence reconciliation
+Matched the ten evidence items across five register IDs in the private
+checklist against existing source notes, processing facts, demo tests
+and research records. All matches partial. Missing source versions,
+operator authority, processing locations and customer remedies remain
+open. Recorded the fairness reversal and limits of the technical review.
+No new service run or independent clearance. Existing holds remain.
+Proposed next on request prepare a prioritised local review brief.
+
+2026-12-23 | Phase 2 | Independent technical review completed
+Separate AI review supports the bundled fictional local demo only.
+52 targeted tests passed. Replay and saved burden calculations matched.
+Corrected closure wording. See data/private/independent_review.md.
+Additional Uganda scan inaccessible. Source history, processing facts,
+qualified review and protected-group fairness remain unresolved.
+All five entries stay open. No release, live use or Phase 3 approval.
+Recheck on new evidence or a scope change at owner request.
+
+2026-12-23 | Phase 2 | Gazette reference follow-up
+Recorded two Uganda issue and supplement leads in docs/clause_review.md.
+Indexed Act dates conflict. Original page images could not be verified.
+No numbered Nigerian issue confirmed. All five questions remain open.
+Next evidence needed is the two original Uganda issues. Holds unchanged.
+
+2026-12-23 | Phase 2 | Research and local demo exit review
+Independent review separated completed work from unresolved requirements.
+Corrected queue wait after release and preserved the original deadline.
+Added tests for two waiting cases and handler timing across 100 scores.
+The first zoom preference failed. Both offline layouts passed actual 200%
+Edge zoom and referral checks. See docs/workspace_review.md.
+63 targeted tests passed. Saved policy aggregate checks passed. The
+fictional demo closed with unchanged retry and matching replay.
+Updated January card and five open clause references. No legal decision,
+graph lift estimate, new economic claim or protected-group conclusion.
+Remaining evidence includes fresh labelled periods, permitted links,
+staff observation, processing locations and permissions, original Gazette
+issues, remedies and qualified review. See section 10 and docs/clause_review.md.
+No contact, reserved rerun, publication or Phase 3 work. Existing holds
+remain. Reassess when new evidence is available.
+
+2026-12-23 | Phase 2 closed for research | Phase 3 stage 1 started
+Accepted the previous 63 checks and independent technical review for
+the scoped walkthrough. Publication limits reviewed. No new data rights.
+Graph lift, fresh validation, fairness and five clause questions remain
+unresolved. These limit conclusions and future use. Credit stays held.
+Ran python -B -m scripts.check_demo_replay on Python 3.14.4.
+Isolated mode hid the user-installed Starlette package. Ignoring Python
+environment variables while retaining installed packages worked. Two
+fresh source folders matched all six expected observations, including
+80 points, closure, unchanged retry and matching replay. Source hashes
+and service dependency versions are printed. No private inputs copied.
+Next on request verify clean installation and synthetic evaluation
+orchestration. No registration, reserve rerun, paid calls or publication.
 
 19. References and Data Sources
 

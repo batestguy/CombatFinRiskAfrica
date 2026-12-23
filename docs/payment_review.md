@@ -30,7 +30,7 @@ All times below are UTC on the same fictional day.
 | 10:00:02 | Commit D1 and open case C1 together. Deadline is 10:30:02, fixed at creation plus 30 minutes. Respond after commit. |
 | 10:00:03 | Queue C1. Show reason, score, creation time and deadline. Sort open cases by earliest deadline then case ID. |
 | 10:05:03 | Authorized reviewer R1 claims C1 after five minutes in queue. |
-| 10:12:02 | R1 records an override, CLOSE_NO_ESCALATION, citing verified test receipts for the burst. Close after 12 minutes. Preserve D1 and the original alert. This is no fraud label. |
+| 10:12:02 | R1 closes the case without escalation, citing verified test receipts for the burst. Close after 12 minutes. Preserve D1 and the original alert. This is no fraud label. |
 
 Store the event key, retry key and normalized request digest, cutoff,
 immutable evidence snapshot, versions, threshold, score, reasons, action
@@ -70,13 +70,13 @@ manual wait. Its timing is separate from these scenarios.
 
 | Situation | Proposed behavior |
 |---|---|
-| All reviewers busy or absent | Keep every case in deadline order. Show waiting count and oldest wait. Never pause or reset the clock. |
+| All reviewers busy or absent | Keep every case in deadline order. Report the waiting count, longest current wait and oldest waiting case age. Never pause or reset the deadline. |
 | Slot becomes free | Offer the earliest eligible case. Allow one active claim per reviewer and one reviewer per case. A competing claim must refresh. |
 | Five minutes remain | Mark the open case at risk for the assigned reviewer or the queue lead if unclaimed. |
 | Deadline passed | Flag the breach once for the shift lead, even if unclaimed. Keep the case open and the assigned reviewer responsible. |
 | Still open ten minutes after deadline | Flag once for the duty manager. If no lead or manager is available, retain a visible unacknowledged item for handover. |
 | Shift change | Require an explicit handover or return to queue with reason. Keep the original deadline and record both actors on transfer. |
-| Disposition | Only the authorized current assignee can close or refer with rationale. A lead must take ownership before overriding. Referral stays open until final disposition. |
+| Disposition | Only the authorized current assignee can close or refer with rationale. A lead must take ownership before closing a case. Referral stays open until final disposition. |
 
 All flags stay inside the demo. No messages, automatic closures or
 payment actions. Store each escalation once per case and level. On
@@ -153,6 +153,12 @@ The example's delays illustrate the stages. The service enqueues at case
 creation in the same transaction. Times are Unix seconds. Flags appear
 on the next successful queue, status, score or action request. The manager
 flag is visible to the lead, with no separate inbox or background delivery.
+For unassigned cases, `oldest_wait` measures the longest uninterrupted
+wait in seconds since creation or most recent release. Before this
+correction it included time with a reviewer. Use `oldest_waiting_case_age`
+for the original creation-based measure. Both return zero when nobody
+is waiting. The longest wait and earliest deadline can belong to different cases.
+
 The local handler logs the 99th percentile after 100 successful score
 requests over the latest 1,000 per process, excluding network transit.
 No measured production latency or staffing claim follows from this demo.

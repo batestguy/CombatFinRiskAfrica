@@ -41,6 +41,21 @@ CLAIM = dict(action="claim", rationale="Review assigned", revision=0)
 CLOSE = dict(action="close", rationale="Verified test receipts", revision=1)
 
 
+def test_score_handler_logs_nearest_rank_after_100_successes(demo, caplog):
+    call, _, _ = demo
+    caplog.set_level("INFO", logger="uvicorn.error")
+    assert call("/score", dict(PAYMENT, synthetic=False)).status_code == 422
+    elapsed = []
+    for index in range(100):
+        payment = dict(PAYMENT, payment_id=f"T{index}", amount=1, history=[])
+        response = call("/score", payment, key=f"K{index}")
+        assert response.status_code == 200
+        elapsed.append(float(response.headers["Server-Timing"].split("dur=")[1]))
+    logs = [record.getMessage() for record in caplog.records
+            if record.getMessage().startswith("Demo score handler")]
+    assert logs == [f"Demo score handler p99_ms={sorted(elapsed)[98]:.3f} n=100"]
+
+
 def test_concurrent_retry_and_conflict(demo):
     call, _, service = demo
     with ThreadPoolExecutor(6) as pool:
@@ -172,6 +187,25 @@ def test_velocity_case_through_expiry(demo):
         status = call(path, actor="lead").json()
         assert (status["remaining"], status["overdue"]) == (remaining, overdue)
     assert [event["kind"] for event in status["events"]] == ["queued", "warning", "lead"]
+
+
+def test_wait_restarts_on_release_without_extending_deadline(demo):
+    call, clock, _ = demo
+    first = call("/score", PAYMENT).json()
+    action = "/case/" + first["case_id"] + "/action"
+    assert call(action, CLAIM).is_success
+    clock[0] += timedelta(seconds=60)
+    assert call("/queue").json()["oldest_wait"] == 0
+    assert call("/score", dict(PAYMENT, payment_id="P2"), key="second").is_success
+    clock[0] += timedelta(seconds=120)
+    assert call(action, dict(CLAIM, action="release", revision=1)).is_success
+    clock[0] += timedelta(seconds=30)
+    queue = call("/queue").json()
+    assert queue["waiting"] == 2
+    assert queue["oldest_wait"] == 150
+    assert queue["oldest_waiting_case_age"] == 210
+    assert queue["cases"][0]["decision"]["deadline"] == first["deadline"]
+    assert queue["cases"][0]["remaining"] == 1590
 
 
 def test_handover_and_restricted_evidence(demo):

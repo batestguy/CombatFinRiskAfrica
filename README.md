@@ -10,7 +10,13 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 The [credit data build](docs/credit_build.md) reconstructs application history for the July timing audit. Credit training remains on hold.
 
-**Phase 2 remains open.** The [integrity audit](reports/data_integrity.md)
+**Phase 2 is closed for research and the fictional demo. Phase 3 stage 1
+is underway.** Run `python -m scripts.check_demo_replay` with the installed
+demo dependencies to compare two fresh source folders against the expected
+walkthrough. It prints package versions, source hashes and results.
+This checks the local service only. Training reproducibility is pending.
+
+The [integrity audit](reports/data_integrity.md)
 and [label register](docs/label_provenance.md) cover measurement limits
 and unresolved provider questions. The [workspace review](docs/workspace_review.md)
 records the verified local corrections. The [methods audit](reports/methods_audit.md)
@@ -25,8 +31,9 @@ and [staffing assessment](reports/staffing_review.md) for limitations.
 The [operator and processing inventory](docs/processing_facts.md) supports
 the [independent review checklist](docs/clause_review.md). All five
 [register entries](docs/clause_register.csv) remain open. Keep completed
-working copies private. Independent fairness and regulatory review are
-pending. Phase 3 remains on hold.
+working copies private. Independent technical review covered descriptive
+burden and the fictional workflow. Protected-group fairness, regulatory
+sign-off and incremental graph value remain unresolved. No live use is approved.
 
 New outcome tables and charts remain private. The table
 below describes the previously released completed-day comparison.
