@@ -7,13 +7,13 @@ MASTER PROJECT PLAN
 PROJECT STATUS
 Current phases      Phase 0 credit hold and Phase 3 between stages 2 and 3
 Current activity    Stage 2 fictional packaging and hosted automation passed.
-Next on request     Proposed Stage 3 offline Copilot scope and mocked evidence checks.
+Next on request     Stage 3 Copilot evidence checks and shared spending controls.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
 Development         Offline fraud evaluation complete. Local demo service only. Credit on hold.
 
-AI delivery         Risk Intelligence Copilot planned. Paid use disabled.
+AI delivery         DeepSeek pilot approved up to USD 2 total for development and testing.
 
 PHASES AND STAGES
 The owner decides when each task starts. Leave tasks undated and omit
@@ -26,8 +26,8 @@ Phase 1. Build shared validation and decision-time features. Evaluate credit if
 Phase 2. Compare fraud strategies at fixed capacity. Build the API, analyst queue,
    evidence timeline, retry protection, human disposition and replay.
 Phase 3. Add monitoring, scenario reports and reviewed policy sources. Build the
-   Copilot on those outputs. Test offline first. Run hosted evaluation only
-   with approval. Package the demo and section 16 evidence.
+   Copilot on those outputs. Test offline first. Keep paid evaluation
+   within the section 05 ceiling. Package the demo and section 16 evidence.
 Distinguish measured, simulated and blocked results for each study.
 
 TASK CHECKLIST
@@ -244,8 +244,9 @@ excerpts only. Never send private records, identifiers or keys. Keep secrets
 outside the repository. Disable external tracing of prompts and responses.
 Keep scoring offline. Use fixed templates for missing credentials, invalid
 responses, timeouts, provider failures or budget exhaustion.
-Default spend is USD 0. A USD 5 pilot is proposed only. Require explicit
-approval of a ceiling before paid calls. Cap input, output, retries, tool
+The owner approved USD 2 total for Stage 3 DeepSeek development and testing.
+Count all runs, retries and live evaluation against this single ceiling.
+No automatic reset or top-up. CI stays mocked. Cap input, output, retries, tool
 calls and elapsed time [36]. Reserve worst-case cost against the shared
 budget before each call. Stop if prices are unknown or funds insufficient.
 Log model version, tokens, latency, cost and fallback reason without prompts.
@@ -434,8 +435,9 @@ Stages
 2. Package API, registry and Postgres with Compose. Automate lint, tests
    and smoke checks in GitHub Actions using permitted fixtures.
 3. Implement the Risk Intelligence Copilot in section 05. Pin compatible
-   packages. Mock all external calls in CI. With spending approval, test
-   tool calling and structured responses before running the live benchmark.
+   packages. Mock all external calls in CI. Verify the shared spending
+   controls, then test tool calling and structured responses within the
+   approved pilot limit before running the live benchmark.
 
    Future design review requested by owner: consider a separate weekly
    fintech news workflow using DeepSeek for summaries of cleared public
@@ -608,6 +610,11 @@ Engineering and evidence checklist alongside the portfolio files
 [ ] Synthetic walkthrough and publication review for each proposed artifact
 
 17. Decision History
+
+2026-12-26 | Owner approved USD 2 total for Stage 3 Copilot development
+and testing through the paid DeepSeek API. The ceiling includes retries
+and live evaluation across runs. It supersedes the earlier USD 5 proposal.
+No automatic reset, top-up or spending on the weekly news workflow.
 
 2026-12-23 | Owner authorized Phase 2 research closure and Phase 3 start.
 Retain all restrictions on data, publication, paid calls and live use.
@@ -1635,6 +1642,15 @@ untested. Credit training and historical promotion remain blocked.
 No deployment, paid calls, private archives or reserve rerun. Weekly
 search stays disabled. Stage 3 has not started. Next proposal on request
 is offline Copilot scope, evidence checks and mocked tests.
+
+2026-12-26 | Stage 3 budget decision and handoff
+See section 17 and docs/copilot_handoff.md. Updated the README,
+project instructions and handoffs for the cumulative USD 2 pilot.
+Both demo replays matched. No paid model call was made for this update.
+Runtime enforcement and live evaluation are pending. Next on request
+verify evidence boundaries and implement the shared ledger with mocked
+failure tests before any paid request. Record partial live coverage
+if the cap prevents completing all 100 held-out questions.
 
 19. References and Data Sources
 

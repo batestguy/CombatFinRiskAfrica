@@ -8,6 +8,14 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 ## Current status
 
+**Stage 3 Copilot pilot · US$2 total approved.** The planned Risk
+Intelligence Copilot will use the owner's paid DeepSeek Flash API through
+LangChain. Development, retries and live evaluation share one cumulative
+limit across runs. Implementation and live testing are pending.
+The [Stage 3 handoff](docs/copilot_handoff.md) explains what must be
+verified before the first paid request. The existing demo and automated
+tests need no API key.
+
 **Phase 3 Stage 2 covers local packaging and automated checks.**
 Use the [container walkthrough](docs/compose_demo.md) for startup,
 training, recovery and shutdown. The payment service uses its own
@@ -162,7 +170,7 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
 | 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
 | 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
-| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stages 1 and 2 passed for the fictional demo. Stage 3 has not started. |
+| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stages 1 and 2 passed for the fictional demo. Stage 3 budget approved. Implementation pending. |
 
 The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
 

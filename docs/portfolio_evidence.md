@@ -40,6 +40,10 @@ The payment service continues to use its own fixed rules.
 
 ## What I can claim
 
+The [Stage 3 Copilot pilot](copilot_handoff.md) has an approved budget.
+The current walkthrough demonstrates the payment workflow and recovery.
+No live Copilot benchmark result is available.
+
 The January comparison was exploratory. Only 17 customers had flags, and confirmation dates were unavailable. I kept amount as the [reference for further comparisons](../reports/stability_review.md). I cannot infer prevented losses, live performance or a production cutoff from these results.
 
 The [processing inventory](processing_facts.md) shows how I separated research, simulated operations and questions a live operator would need to answer. The [review checklist](clause_review.md) documents outstanding checks. It provides no regulatory sign-off.

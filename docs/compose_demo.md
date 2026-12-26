@@ -90,3 +90,7 @@ skips. The container job built the images, started the services, checked
 payment review, trained and restored fictional versions, verified the
 restart and shut down the demo. This run used temporary infrastructure.
 It did not deploy the service or evaluate historical models.
+
+The [Stage 3 Copilot pilot](copilot_handoff.md) has a separate US$2
+spending limit. Keep paid credentials out of this stack and GitHub
+checks. The demo role files are for payment review only.

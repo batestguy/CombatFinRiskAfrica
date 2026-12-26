@@ -22,7 +22,8 @@ For the Phase 2 correction order read reports/methods_audit.md and the
 latest handoff in section 18. Phase 2 closed for research and the local
 demo. Phase 3 stage 1 closed for the local fictional demo only.
 Phase 3 stage 2 passed for fictional packaging and hosted automation.
-Stage 3 awaits owner direction. Read docs/compose_demo.md for packaging,
+Stage 3 budget approval is recorded. Implementation awaits owner direction.
+Read docs/copilot_handoff.md before Copilot work, docs/compose_demo.md for packaging,
 reports/stage1_closeout.md and docs/synthetic_checks.md for the
 release checks. Keep training and
 service environments separate. Keep the registry, fitted files and
@@ -96,8 +97,11 @@ facts. Keep tools read-only and scoring independent. Require human review
 before sending notices.
 
 Use synthetic hosted cases and cleared public excerpts only. Mock calls
-in CI. Default spend is zero. Require explicit budget approval, cap usage,
-log costs and fall back to templates. Evaluate 100 held-out questions.
+in CI. The owner approved USD 2 total across Stage 3 DeepSeek development
+and testing, including retries and evaluation. Enforce section 05 before
+live use. No automatic reset or top-up. Log costs and fall back to templates.
+Freeze 100 held-out questions. Stop before exceeding the cap and report
+any unrun questions as pending.
 Report live and mocked results separately.
 
 ## Contributions

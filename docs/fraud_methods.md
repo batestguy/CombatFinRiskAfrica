@@ -8,6 +8,8 @@ The [reserved evaluation](xente_protocol.md) is complete. The [model card](../mo
 summarizes January only. Reserved results remain private. The research plan below records the earlier
 development work. The later [Stage 1 closeout](../reports/stage1_closeout.md)
 documents fictional monitoring and recovery separately from these results.
+The [Stage 3 Copilot handoff](copilot_handoff.md) limits hosted testing
+to fictional cases and cleared evidence. Historical payment records stay local.
 
 21 December 2026 · Research review and experiment handoff
 

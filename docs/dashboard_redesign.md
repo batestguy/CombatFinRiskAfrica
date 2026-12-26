@@ -32,6 +32,7 @@ Phase 3, stage 3 is the decision point for a possible DeepSeek workflow.
 The existing architecture specifies one read-only assistant. Research,
 verification, summarisation and publishing are proposed responsibilities.
 Separate agents, recurring runs, spending and release remain undecided.
+The [Copilot pilot budget](copilot_handoff.md) excludes this news workflow.
 Keep source dates, distinguish allegations from findings, check rights,
 and retain the last verified edition if an update fails.
 
