@@ -6,6 +6,10 @@ the [Xente development data](data_dictionary.md) with simulated operations.
 Neither establishes a live threshold, staffing capacity or legal deadline.
 Completed-day rankings can use later payments. This decision cannot.
 
+The [Stage 1 recovery rehearsal](synthetic_checks.md#rehearse-a-local-rollback)
+uses a separate fictional model registry. Switching versions there leaves
+this service's rules, cases and decision history unchanged.
+
 ## One payment, one decision
 
 Use fixture v1, integer scorer v1 and policy v1. For illustration award

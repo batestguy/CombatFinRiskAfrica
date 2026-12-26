@@ -20,6 +20,14 @@ The 60,000 Ugandan shilling example has three earlier payments. It also scores 8
 
 Point out the two final checks. Retrying the same request returns the original decision. Replaying the evidence reproduces it even after closure. The 30-minute deadline is a demo setting.
 
+## Demonstrate recovery separately
+
+Use the [fictional rollback rehearsal](synthetic_checks.md#rehearse-a-local-rollback).
+Show the version 2 alert and the restored version 1. All 1,344 scores
+and 140 selections matched the original after recovery. Both versions
+saw the same doubled amounts. The alert describes the input change.
+The payment service continues to use its own fixed rules.
+
 ## Explain the choices behind the demo
 
 | Skill | Evidence to show | What I learned |

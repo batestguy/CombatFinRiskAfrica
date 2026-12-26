@@ -6,6 +6,23 @@ different NumPy and pandas versions. Keep them separate. Package downloads
 may require internet access. Direct requirements are pinned, but indirect
 dependencies can change.
 
+## Clean checkout verification
+
+On 26 December 2026, a fresh local clone of `b755845` passed both demo
+replays and all 45 targeted tests. From the repository root, run the
+first two commands with the service dependencies installed. The third
+uses the separate training environment. Run the [drift report](../reports/synthetic_monitoring.md#how-to-reproduce)
+to inspect the simulated change. Generated files stay local.
+
+```sh
+python -B -m scripts.check_demo_replay
+python -B -m pytest -q -p no:cacheprovider tests/test_xente_policy.py tests/test_review_service.py
+uv run --no-project --isolated --python 3.12 --with-requirements requirements-tracking.txt --with-requirements requirements-monitoring.txt python -B -m unittest discover -s tests -p "test_*synthetic*.py"
+```
+
+Expect 38 policy and service tests and seven monitoring, tracking and
+rollback tests. Check for skips if either optional dependency is missing.
+
 ## Payment review and policy
 
 Use Python 3.14.4, the version checked on Windows.

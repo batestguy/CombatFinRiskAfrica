@@ -6,7 +6,8 @@ the earlier studies and separates rolling cutoff selection from daily ranking.
 
 The [reserved evaluation](xente_protocol.md) is complete. The [model card](../model_cards/xente.md)
 summarizes January only. Reserved results remain private. The research plan below records the earlier
-development work.
+development work. The later [Stage 1 closeout](../reports/stage1_closeout.md)
+documents fictional monitoring and recovery separately from these results.
 
 21 December 2026 · Research review and experiment handoff
 

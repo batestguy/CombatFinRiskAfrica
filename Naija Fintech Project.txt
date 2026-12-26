@@ -5,9 +5,9 @@ MASTER PROJECT PLAN
 00. Project Status and Current Priorities
 
 PROJECT STATUS
-Current phases      Phase 0 credit hold and Phase 3 stage 1
-Current activity    Phase 2 research and demo closed. Dated monitoring feasibility reviewed.
-Next on request     Rehearse dated monitoring on fictional batches with pending outcomes.
+Current phases      Phase 0 credit hold and Phase 3 between stages 1 and 2
+Current activity    Stage 1 closed for the local fictional demo only. Historical promotion blocked.
+Next on request     Proposed Stage 2 container engine and build checks before packaging.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -476,8 +476,9 @@ Completion checklist
     and unchanged scoring results. Use mocks in CI. Label untested providers.
 [ ] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
 [ ] Quickstart and walkthrough checked against section 16.
-Stage 1 started. Two synthetic walkthroughs matched in fresh source
-folders. Clean installation passed. Fictional features and training passed. Local fictional training tracking passed. See reports/monitoring_feasibility.md for evidence limits.
+Stage 1 closed for the local fictional demo under section 02.
+See reports/stage1_closeout.md for the verified scope and Stage 2 gaps.
+The historical evaluation and full acceptance checklist remain open.
 
 12. Statistical and Model Validation Standards
 
@@ -1496,6 +1497,113 @@ rerun, live alerts, registration or credit training. Stage 1 stays open.
 Next proposal on request is a fictional dated monitoring rehearsal with
 a known input change and pending outcomes. Real monitoring needs approved
 new periods, outcome availability and review of export permissions.
+
+2026-12-23 | Phase 3 stage 1 | Fictional monitoring rehearsal
+See reports/synthetic_monitoring.md for reproduction, counts and limits.
+Payment replay matched. Three tests passed. Independent timing review
+found no material issues. Two report runs detected doubled amounts.
+Each week excluded 192 pending outcomes, including 20 selected payments
+per method. Both methods found 50 flags among 50 mature reviews.
+The flag rule uses amount directly. No historical performance inference.
+Local drift HTML and summary JSON stay ignored. No unexpected failures,
+archive access, registration, reserved rerun or change to the credit hold.
+Next proposal is to record fictional monitoring summaries in local MLflow.
+Fresh eligible periods and outcome times remain open for real monitoring.
+
+2026-12-26 | Phase 3 stage 1 | Local monitoring history
+The fictional monitoring experiment shares local storage with training.
+See docs/synthetic_checks.md for reproduction. Each tracked rehearsal
+generates fresh aggregate results without replacing the standalone report.
+Two distinct local runs matched on all 34 metrics. Latest lookup returned
+the second verified summary.
+Payment replay matched. Three monitoring tests and two tracking tests
+passed. Simulated failures stayed out of the latest successful result.
+Verification rejected edited summaries. No unexpected test failures.
+No private inputs, registered models or live alerts. Credit remains on hold.
+Real monitoring still needs approved new periods and outcome timestamps.
+Stage 1 stays open. Proposed next step on request is one local command
+to run and verify fictional training and monitoring together.
+
+2026-12-26 | Phase 3 stage 1 | Combined local workflow
+See docs/synthetic_checks.md for the workflow and last-pair verification.
+Two demo replays matched. A local training and monitoring pair was saved
+and reopened. MLflow rejected the initial lookup filter. The revised
+filter returned the original pair. All three tracking tests passed,
+including failure handling, standalone isolation and changed records.
+Monitoring fits its own fictional model. No model artifact was transferred
+or registered. No private inputs or live monitoring. Credit stays on hold.
+Stage 1 remains open pending review of registration eligibility and gaps,
+including the lack of a fresh dated evaluation period with known outcomes.
+
+2026-12-26 | Phase 3 stage 1 | Registration eligibility review
+Reviewed sections 11 and 15 against public evidence and local synthetic
+tracking records. Independent historical review agreed both studies
+remain blocked. See reports/stage1_registration_review.md for findings.
+Two payment replays matched. Read-only checks verified both summaries,
+links and metrics. The earlier lookup correction explains the tracker
+hash difference. Zero local registered models or versions. Sandbox
+startup failed. Approved read-only checks succeeded outside it.
+No training, registration, private data access or reserved evaluation.
+Open questions include new dated outcomes, permissions and recovery
+of a specific model version. Proposed next task on request is to save
+and reload a fictional pipeline locally and verify the same rankings.
+
+2026-12-26 | Phase 3 stage 1 | Fictional logistic model handoff
+See docs/synthetic_checks.md and reports/stage1_registration_review.md.
+The paired workflow saved fitted scaling and logistic values locally.
+A fresh process matched 1,344 scores with zero maximum absolute error
+at tolerance 1e-12. All daily ranks and 140 review selections matched.
+Monitoring loaded the same file. Two payment replays matched.
+Independent review found a monitoring lookup could skip model checks.
+Fixed and retested both lookup paths against the saved pair. Six tracking
+and monitoring tests passed, including changed and missing artifacts,
+wrong training identity, reordered features and nonfinite input.
+Older pairs lack a saved model. Standalone monitoring still fits locally.
+No registration, private study inputs or reserve rerun. Credit remains
+held. Historical eligibility, dated outcomes and recovery remain open.
+Next proposal on request is local fictional versioning and recovery.
+
+2026-12-26 | Phase 3 stage 1 | Local fictional registry and rollback
+See docs/synthetic_checks.md for rehearsal, status and recovery commands.
+The local rehearsal registered two fictional
+versions. The active version moved from 1 to 2 and back to 1. Reopening
+confirmed version 1. All 1,344 scores, daily rankings and 140 selections
+matched with zero maximum absolute error. The version 2 alert records
+injected amount drift. Both versions saw the same shift. It gives no
+evidence of model deterioration. Two payment replays matched.
+Missing or changed files and a changed reference hash blocked restoration
+before switching. Independent review identified rehearsal runs in ordinary
+latest lookups. Excluded both roles. Seven targeted tests passed.
+No live service changes, historical registration, credit fit or reserve
+rerun. Fresh eligible periods and outcome timing remain unresolved.
+Next proposal on request is a scoped stage 1 closeout review.
+
+2026-12-26 | Phase 3 stage 1 | Local demo closeout review
+See reports/stage1_closeout.md. Two replays matched and 38 service and
+policy tests passed. Seven tests passed without skips in an isolated
+source copy. Regenerated the fictional drift HTML and verified both
+saved versions, the version 2 alert and the active version 1 fixture.
+Independent review confirmed the local scope and missing checkout files.
+The saved revision predates the workflow. Docker Compose responded but
+the Linux engine pipe was unavailable. Make was absent from the path.
+No Stage 2 implementation, private study inputs, reserved rerun or release.
+Credit training and historical promotion remain blocked. Next proposal
+on request is Stage 2 source preparation and clean-checkout verification.
+
+2026-12-26 | Stage 1 release and Stage 2 handoff
+Owner requested commit and push of the project changes and documentation.
+Source revision b755845 includes the fictional monitoring, model handoff,
+version recovery, tests and dependency files missing from 4474b74.
+A fresh local clone passed both payment replays, 38 service and policy
+tests and seven monitoring, tracking and recovery tests without skips.
+The drift HTML regenerated with 480 available and 192 pending outcomes
+per week. Git stayed clean. Installed service dependencies and cached
+training packages were used. See docs/synthetic_checks.md and
+reports/stage1_closeout.md for reproduction and remaining scope.
+Keep the logo, private archives, fitted models and tracking stores local.
+Historical validation and credit training remain blocked. No deployment.
+Next on request verify Docker Desktop's Linux engine and Make availability,
+then prepare fictional packaging with separate service and training builds.
 
 19. References and Data Sources
 

@@ -8,21 +8,35 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 ## Current status
 
+The [Stage 1 registration review](reports/stage1_registration_review.md)
+explains why both historical studies remain on hold for registration.
+The [local rollback rehearsal](docs/synthetic_checks.md#rehearse-a-local-rollback)
+shows how to verify and restore a fictional model version.
+
 The [credit data build](docs/credit_build.md) reconstructs application history for the July timing audit. Credit training remains on hold.
 
-**Phase 2 is closed for research and the fictional demo. Phase 3 stage 1
-is underway.** Run `python -m scripts.check_demo_replay` with the installed
+**Phase 3 Stage 1 passed for the local fictional demo.** On 26 December
+2026 a clean checkout of `b755845` passed 45 targeted tests and regenerated
+the drift report. The [closeout review](reports/stage1_closeout.md)
+records the remaining historical limitations. Stage 2 packaging awaits
+verification of the local container engine and build tools.
+Run `python -m scripts.check_demo_replay` with the installed
 demo dependencies to compare two fresh source folders against the expected
 walkthrough. It prints package versions, source hashes and results.
 The [fictional payment checks](docs/synthetic_checks.md) also passed in
 separate environments for the service and model training. They cover
-38 policy and service tests, six features and two fraud models. Historical
+38 policy and service tests plus seven monitoring, tracking and recovery
+tests. Training checks exercise six features and two fraud models. Historical
 training reproducibility remains open.
 
+[Run training and monitoring together](docs/synthetic_checks.md#run-training-and-monitoring-together)
+to save the fictional logistic model, reload it without retraining and
+verify the daily payment rankings before monitoring.
 [Local run tracking](docs/synthetic_checks.md#track-training-locally) saves
-and verifies fictional training summaries. The [monitoring assessment](reports/monitoring_feasibility.md)
+and verifies fictional training summaries and [monitoring runs](docs/synthetic_checks.md#track-monitoring-locally)
+in separate experiments. The [monitoring assessment](reports/monitoring_feasibility.md)
 compares three January weeks and explains why a change in recorded flags
-cannot establish a change in model accuracy.
+cannot establish a change in model accuracy. A separate [fictional monitoring rehearsal](reports/synthetic_monitoring.md) demonstrates delayed outcomes and a known payment amount change.
 
 The [integrity audit](reports/data_integrity.md)
 and [label register](docs/label_provenance.md) cover measurement limits
@@ -138,7 +152,7 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
 | 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
 | 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
-| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Planned |
+| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stage 1 local demo passed. Packaging pending. |
 
 The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
 

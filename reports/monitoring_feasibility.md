@@ -43,7 +43,7 @@ private. Do not reopen it for monitoring or threshold selection. This
 assessment used existing documentation only. New row-level reports and
 exports require a separate permissions review.
 
-**Proposed next step.** Rehearse a dated monitoring report on fictional
-batches with a known input change and pending outcomes. Keep it separate
-from historical evidence. No live alerting, registration or deployment
-is approved.
+**26 December follow-up.** The [fictional rehearsal](synthetic_monitoring.md)
+tested a known input change and pending outcomes. The [closeout](stage1_closeout.md)
+records local version recovery. Historical model registration, live alerts
+and deployment remain outside the approved demonstration.
