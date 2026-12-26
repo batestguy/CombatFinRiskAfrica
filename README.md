@@ -8,6 +8,15 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 ## Current status
 
+**Phase 3 Stage 2 covers local packaging and automated checks.**
+Use the [container walkthrough](docs/compose_demo.md) for startup,
+training, recovery and shutdown. The payment service uses its own
+SQLite volume. PostgreSQL holds fictional MLflow tracking and registry
+records. Local startup, training, recovery, restart and shutdown passed
+on 26 December 2026. The [GitHub workflow](.github/workflows/fictional.yml)
+defines separate service and training checks followed by container tests.
+Hosted execution is pending.
+
 The [Stage 1 registration review](reports/stage1_registration_review.md)
 explains why both historical studies remain on hold for registration.
 The [local rollback rehearsal](docs/synthetic_checks.md#rehearse-a-local-rollback)
@@ -18,8 +27,7 @@ The [credit data build](docs/credit_build.md) reconstructs application history f
 **Phase 3 Stage 1 passed for the local fictional demo.** On 26 December
 2026 a clean checkout of `b755845` passed 45 targeted tests and regenerated
 the drift report. The [closeout review](reports/stage1_closeout.md)
-records the remaining historical limitations. Stage 2 packaging awaits
-verification of the local container engine and build tools.
+records the remaining historical limitations.
 Run `python -m scripts.check_demo_replay` with the installed
 demo dependencies to compare two fresh source folders against the expected
 walkthrough. It prints package versions, source hashes and results.
@@ -152,7 +160,7 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
 | 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
 | 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
-| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stage 1 local demo passed. Packaging pending. |
+| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stage 1 local demo passed. Stage 2 packaging and automated checks underway. |
 
 The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
 

@@ -21,8 +21,9 @@ Read docs/workspace_review.md for the independent recheck and integration.
 For the Phase 2 correction order read reports/methods_audit.md and the
 latest handoff in section 18. Phase 2 closed for research and the local
 demo. Phase 3 stage 1 closed for the local fictional demo only.
-Read reports/stage1_closeout.md and docs/synthetic_checks.md for the
-release checks and the Stage 2 packaging proposal. Keep training and
+Phase 3 stage 2 is active. Read docs/compose_demo.md for packaging,
+reports/stage1_closeout.md and docs/synthetic_checks.md for the
+release checks. Keep training and
 service environments separate. Keep the registry, fitted files and
 generated reports local. The JJMB logo stays on its local branch.
 Start with python -m scripts.check_demo_replay.

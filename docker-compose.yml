@@ -1,0 +1,59 @@
+name: combatfinrisk-demo
+services:
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8000}:8000"
+    volumes:
+      - cases:/app/data/private
+    healthcheck:
+      test: ["CMD", "python", "-m", "scripts.smoke_compose"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [demo]
+  postgres:
+    image: postgres:17-alpine
+    network_mode: none
+    entrypoint: ["/bin/sh", "-ec", "export POSTGRES_PASSWORD=$$(cat /proc/sys/kernel/random/uuid); exec docker-entrypoint.sh postgres -c listen_addresses=''"]
+    environment:
+      POSTGRES_INITDB_ARGS: "--auth-local=trust --auth-host=reject"
+    volumes:
+      - metadata:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    configs:
+      - source: registry_db
+        target: /docker-entrypoint-initdb.d/registry.sql
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(cat /proc/1/comm) = postgres && psql -X -v ON_ERROR_STOP=1 -U fictional -d fictional -c 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  registry:
+    build:
+      context: .
+      target: registry
+    network_mode: none
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - socket:/var/run/postgresql:ro
+      - artifacts:/app/data/synthetic_tracking
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/status', timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 20
+configs:
+  registry_db:
+    file: ./registry.sql
+volumes:
+  cases:
+  metadata:
+  socket:
+  artifacts:
+networks:
+  demo:

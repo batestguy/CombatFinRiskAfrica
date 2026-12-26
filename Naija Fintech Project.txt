@@ -5,9 +5,9 @@ MASTER PROJECT PLAN
 00. Project Status and Current Priorities
 
 PROJECT STATUS
-Current phases      Phase 0 credit hold and Phase 3 between stages 1 and 2
-Current activity    Stage 1 closed for the local fictional demo only. Historical promotion blocked.
-Next on request     Proposed Stage 2 container engine and build checks before packaging.
+Current phases      Phase 0 credit hold and Phase 3 stage 2
+Current activity    Local container workflow passed. Hosted verification pending.
+Next on request     Review and push the Stage 2 package and verify GitHub Actions.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -467,7 +467,7 @@ test invented reasons and reconcile scenario arithmetic independently.
 Risks: limited compute and unsupported macro links. Use SQLite locally
 and label hypothetical sensitivities explicitly.
 Completion checklist
-[ ] make up, make train and make down verified with authorized inputs.
+[x] make up, make train and make down verified with fictional inputs locally.
 [ ] Eligible model versions registered and drift report regenerates.
 [ ] CI passes including leakage and unsupported-reason tests.
 [ ] Compare drafts against template on synthetic cases. Record factual errors,
@@ -1604,6 +1604,24 @@ Keep the logo, private archives, fitted models and tracking stores local.
 Historical validation and credit training remain blocked. No deployment.
 Next on request verify Docker Desktop's Linux engine and Make availability,
 then prepare fictional packaging with separate service and training builds.
+
+2026-12-26 | Phase 3 stage 2 | Local containers and automation
+See docs/compose_demo.md and .github/workflows/fictional.yml. Docker
+Desktop started. GNU Make in Ubuntu invoked docker.exe from WSL.
+An initial image lookup failed. Retrying the official image succeeded.
+Independent review led to explicit build inputs, process-only access
+to mounted role files, a real database probe and distinct pending files.
+The first persistence test used a reviewer on an unclaimed case and
+received the expected access denial. Corrected the test to use the lead.
+No change to payment access rules. Interactive credentials remain untested.
+Local lint, 38 service and policy tests, two replays and seven synthetic
+tests passed. Startup, smoke, training, restart, verification and shutdown
+passed. The test decision persisted. PostgreSQL retained two fictional
+versions and four runs. Version 1 restored all 1,344 scores and 140
+selections. Containers stopped and volumes retained. No live service,
+historical model, private archive, reserved rerun or hosted AI was used.
+Stage 2 stays open. The workflow was checked locally only. Next on
+request review the release, push it and verify the hosted checks.
 
 19. References and Data Sources
 

@@ -1,7 +1,8 @@
 # Phase 3, Stage 1 closeout
 
 **26 December 2026 · The local fictional demo passes.** Historical model
-promotion stays blocked. Stage 2 packaging awaits owner direction.
+promotion stays blocked. The [Stage 2 walkthrough](../docs/compose_demo.md)
+records subsequent packaging work.
 
 Section 02 of the project plan allows a reviewed feasibility assessment
 and a safe demonstration when model work is blocked. This decision applies
@@ -17,12 +18,13 @@ remain open.
    credit training on hold. The [registration review](stage1_registration_review.md)
    and [monitoring assessment](monitoring_feasibility.md) describe the
    evidence required to reconsider each study.
-2. **Local container testing is unavailable.** Docker Compose 5.7.1
+2. **Container testing was unavailable at closeout.** Docker Compose 5.7.1
    responded, but the Docker Desktop Linux engine pipe was missing.
    Make was unavailable on the shell path. The [Makefile](../Makefile)
    provides only the credit feature target. No container definition,
    Compose configuration or GitHub Actions workflow was found. These
-   are Stage 2 tasks. No container or hosted test has passed yet.
+   were Stage 2 tasks. Docker Desktop was subsequently started and
+   Make was located in Ubuntu under WSL.
 3. **Source gap resolved.** The initial review of `4474b74` found that
    the current monitoring and rollback workflow was missing from Git.
    Commit `b755845` includes the tracker, handoff, registry rehearsal,
