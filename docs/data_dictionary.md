@@ -90,3 +90,8 @@ licence are involved. Seed 42 generates amounts of 1–10,000 UGX and
 customer numbers 0–15. A label of one means amount above 7,500 UGX by
 construction. This tests software only. The seven-day delay excludes
 outcomes at or after 2019-01-02 00:00 UTC from the January 9 fit.
+
+The [fictional monitoring rehearsal](../reports/synthetic_monitoring.md)
+copies January 9–15 into January 16–22 with new transaction and batch
+keys, doubles amounts and reapplies the flag rule. Simulated availability
+is transaction time plus 48 hours. Both periods use UTC.

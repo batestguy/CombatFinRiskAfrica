@@ -7,7 +7,7 @@ import platform
 import numpy as np
 import pandas as pd
 
-from .xente_policy import score_week, separate
+from .xente_policy import models, score_week, separate
 
 SEED = 42
 DAY = date(2019, 1, 9)
@@ -30,14 +30,14 @@ def fixture():
     })
 
 
-def evaluate(frame):
+def evaluate(frame, factory=models):
     data, x, labels = separate(frame)
     times = data.TransactionStartTime
     train = times < CUTOFF
     if train.sum() != 1344 or times.eq(CUTOFF).sum() != 1:
         raise ValueError("Unexpected training boundary")
     ledger = []
-    scores = score_week(data, x, labels.loc[train], DAY, 7, ledger)
+    scores = score_week(data, x, labels.loc[train], DAY, 7, ledger, factory)
     if len(ledger) != 2 or any(row["eligible"] != 1344 or row["immature"] != 672
                                or row["scored"] != 672 for row in ledger):
         raise ValueError("Unexpected training or evaluation counts")
@@ -48,14 +48,14 @@ def evaluate(frame):
     return x, scores[SCORES]
 
 
-def main():
+def main(fitted=None, factory=models):
     pins = Path(__file__).resolve().parents[1] / "requirements-ranking.txt"
     for line in pins.read_text().splitlines():
         name, expected = line.split("==")
         if version(name) != expected:
             raise RuntimeError(f"Expected {name} {expected}")
     frame = fixture()
-    x, scores = evaluate(frame)
+    x, scores = evaluate(frame, factory if fitted is None else lambda: fitted)
     times = frame.TransactionStartTime
     if x.shape != (2688, 6):
         raise ValueError("Unexpected feature dimensions")
@@ -69,13 +69,13 @@ def main():
     np.testing.assert_array_equal(x.weekday_utc, times.dt.weekday)
     first = frame.CustomerId.iloc[0]
     frame.loc[times >= CUTOFF, "FraudResult"] ^= 1
-    relabelled, rescored = evaluate(frame)
+    relabelled, rescored = evaluate(frame, factory)
     pd.testing.assert_frame_equal(x, relabelled, check_exact=True)
     pd.testing.assert_frame_equal(scores, rescored, check_exact=True)
     changed = times >= START + pd.Timedelta(days=6)
     frame.loc[changed, "Amount"] = -50000
     frame.loc[changed, "CustomerId"] = first
-    updated, rerun = evaluate(frame)
+    updated, rerun = evaluate(frame, factory)
     earlier = frame.loc[~changed, "TransactionId"]
     pd.testing.assert_frame_equal(x.loc[earlier], updated.loc[earlier], check_exact=True)
     pd.testing.assert_frame_equal(scores.iloc[:-96], rerun.iloc[:-96], check_exact=True)

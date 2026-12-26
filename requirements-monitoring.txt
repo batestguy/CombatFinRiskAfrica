@@ -1,0 +1,2 @@
+-r requirements-ranking.txt
+evidently==0.7.15
