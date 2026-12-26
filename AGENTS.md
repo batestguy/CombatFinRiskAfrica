@@ -21,7 +21,8 @@ Read docs/workspace_review.md for the independent recheck and integration.
 For the Phase 2 correction order read reports/methods_audit.md and the
 latest handoff in section 18. Phase 2 closed for research and the local
 demo. Phase 3 stage 1 closed for the local fictional demo only.
-Phase 3 stage 2 is active. Read docs/compose_demo.md for packaging,
+Phase 3 stage 2 passed for fictional packaging and hosted automation.
+Stage 3 awaits owner direction. Read docs/compose_demo.md for packaging,
 reports/stage1_closeout.md and docs/synthetic_checks.md for the
 release checks. Keep training and
 service environments separate. Keep the registry, fitted files and

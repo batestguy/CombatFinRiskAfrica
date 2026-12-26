@@ -79,5 +79,14 @@ while preserving all four volumes.
 
 The local checks also passed scoped lint, 38 policy and service tests,
 two replays and seven training, monitoring and recovery tests without
-skips. The GitHub workflow has been checked locally only. Interactive
-sign-in with externally mounted role files was not exercised.
+skips. Interactive sign-in with externally mounted role files was not exercised.
+
+## Hosted verification
+
+[GitHub Actions run 51929463003](https://github.com/batestguy/CombatFinRiskAfrica/actions/runs/51929463003)
+checked revision `0067dc2` on Ubuntu. The service job passed lint,
+38 tests and both replays. The training job passed seven tests without
+skips. The container job built the images, started the services, checked
+payment review, trained and restored fictional versions, verified the
+restart and shut down the demo. This run used temporary infrastructure.
+It did not deploy the service or evaluate historical models.

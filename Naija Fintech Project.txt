@@ -5,9 +5,9 @@ MASTER PROJECT PLAN
 00. Project Status and Current Priorities
 
 PROJECT STATUS
-Current phases      Phase 0 credit hold and Phase 3 stage 2
-Current activity    Local container workflow passed. Hosted verification pending.
-Next on request     Review and push the Stage 2 package and verify GitHub Actions.
+Current phases      Phase 0 credit hold and Phase 3 between stages 2 and 3
+Current activity    Stage 2 fictional packaging and hosted automation passed.
+Next on request     Proposed Stage 3 offline Copilot scope and mocked evidence checks.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -469,7 +469,8 @@ and label hypothetical sensitivities explicitly.
 Completion checklist
 [x] make up, make train and make down verified with fictional inputs locally.
 [ ] Eligible model versions registered and drift report regenerates.
-[ ] CI passes including leakage and unsupported-reason tests.
+[x] Stage 2 CI passes on fictional service, timing, training and recovery checks.
+[ ] Stage 3 unsupported-reason tests in CI remain pending.
 [ ] Compare drafts against template on synthetic cases. Record factual errors,
     fallback rate, latency, provider/model version and cost if measured.
 [ ] Verify offline fallback, blocked private inputs, timeouts, forbidden tools
@@ -1622,6 +1623,18 @@ selections. Containers stopped and volumes retained. No live service,
 historical model, private archive, reserved rerun or hosted AI was used.
 Stage 2 stays open. The workflow was checked locally only. Next on
 request review the release, push it and verify the hosted checks.
+
+2026-12-26 | Phase 3 stage 2 | Hosted release verification
+Pushed 0067dc2 to main. GitHub Actions run 51929463003 passed on Ubuntu.
+Lint, 38 service and policy tests, both payment replays and seven training,
+monitoring and recovery tests passed. The container job passed startup,
+payment review, fictional training, rollback, restart and shutdown.
+See docs/compose_demo.md for the run link and local evidence.
+Stage 2 closed for the fictional demo. External role sign-in remains
+untested. Credit training and historical promotion remain blocked.
+No deployment, paid calls, private archives or reserve rerun. Weekly
+search stays disabled. Stage 3 has not started. Next proposal on request
+is offline Copilot scope, evidence checks and mocked tests.
 
 19. References and Data Sources
 

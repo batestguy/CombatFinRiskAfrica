@@ -15,7 +15,9 @@ SQLite volume. PostgreSQL holds fictional MLflow tracking and registry
 records. Local startup, training, recovery, restart and shutdown passed
 on 26 December 2026. The [GitHub workflow](.github/workflows/fictional.yml)
 defines separate service and training checks followed by container tests.
-Hosted execution is pending.
+The [first hosted run](https://github.com/batestguy/CombatFinRiskAfrica/actions/runs/51929463003)
+passed all 45 tests, lint, payment replay and the container exercise
+through restart and shutdown. These checks use fictional inputs.
 
 The [Stage 1 registration review](reports/stage1_registration_review.md)
 explains why both historical studies remain on hold for registration.
@@ -160,7 +162,7 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
 | 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
 | 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
-| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stage 1 local demo passed. Stage 2 packaging and automated checks underway. |
+| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stages 1 and 2 passed for the fictional demo. Stage 3 has not started. |
 
 The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
 
