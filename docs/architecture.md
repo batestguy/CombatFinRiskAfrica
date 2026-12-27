@@ -1,5 +1,9 @@
 # What can cross each boundary?
 
+[Open the full system diagram](system_architecture.html) in a local browser.
+It separates the two private studies, fictional training, payment review,
+assistant, optional hosted pilot and release checks.
+
 ```mermaid
 flowchart LR
   P[Private archives] --> F[Timing and feature audits]

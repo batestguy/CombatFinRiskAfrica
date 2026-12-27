@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phases 0–2 research complete under section 02. Credit fitness on hold.
-Current activity    Phase 3 local demo complete. Stage 3 paid comparison blocked.
-Next                Owner to confirm billing clearance, then reconcile the pending pilot entry.
+Current activity    Portable demo delivered locally. Stage 3 paid comparison blocked.
+Next                Present the offline demo. See the latest section 18 handoff for live prerequisites.
 Overall status      Research and local demo delivered. Live gates remain open.
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -1755,6 +1755,74 @@ matched 90/90. All ten assistant and pilot tests passed in .venv, including
 simulated dispatch of 89 distinct eligible prompts. No paid calls or ledger
 changes. Next verify billing clearance and the earlier charge per
 docs/copilot_handoff.md. No live results are available.
+
+2026-12-27 | Private design preview for owner feedback
+Opened data/private/ui-preview/prototypes/editorial.html locally. The
+alternative desk.html is beside it. Run python data/private/ui-preview/build.py
+with the local logo and browser dependencies to rebuild both private copies.
+Proposed a softer currency pattern, adjustable owner watermark and an offline
+Copilot panel using fictional template briefs, draft notices and six separate
+examples. Checked both layouts at nine widths from 320 to 1360, draft retention,
+hidden briefs on unclaimed cases, regulatory abstention, referral and replay.
+No hosted inference, publication, service changes or billing changes.
+Next collect owner design feedback. Existing paid evaluation hold unchanged.
+
+2026-12-27 | Private portfolio presentation
+Opened data/private/ui-preview/portfolio.html locally. Verified 60-second
+video metadata, preview and slide targets, and six expandable reports at
+375 px. The released UI and proposed branded UI remain separate. No live
+browser integration or paid retry. Read-only check found the original hold
+still pending at 09:56:18 UTC without usage. Next obtain provider usage
+evidence, then follow docs/copilot_handoff.md before a live demonstration.
+
+2026-12-27 | DeepSeek pilot result integration
+Added scripts/copilot_preview.py and private links from both JJMB layouts.
+This is an operator-run, one-question snapshot. The browser cannot spend or
+transmit payment details. Independent review verified both pending checks.
+Clarified calculated cost wording. Sixteen offline tests passed including
+mock provider success, timeout, wrong version, wrong facts and budget hold.
+Both payment replays matched. Both browser links showed the offline hold at
+375 px. No paid attempt or ledger change. Live behavior remains unverified.
+Next obtain provider usage for 09:56:18 UTC, reconcile and follow the
+controlled development check in docs/copilot_handoff.md.
+
+2026-12-27 | Local activation and architecture
+Started the Compose project and left API, registry and PostgreSQL healthy.
+127.0.0.1:8000 displayed five fictional cases. Anonymous queue access was
+rejected. Role operations require external credentials. Both replays and
+retry passed. A fictional training run restored version 1, matching ranks
+and 140 selections across 1,344 payments. Registry verification passed.
+Repeated the interactive review with an explicit decline and the clause
+check with the required isolated temporary database after initial setup
+failures. No notice sent. One fictional citation passed. No approved law.
+Opened docs/system_architecture.html after five viewport checks. Private
+portfolio now links the diagram, single-page PDF and running dashboard.
+No public deployment, private research rerun, weekly search or paid call.
+Next reconcile provider usage before a live pilot. Keep credit training held.
+
+2026-12-27 | Portable handoff and local app refresh
+Updated the source and rebuilt both workspaces. Open Copilot now uses
+fictional evidence offline and the existing authorized brief when connected.
+Payment forms keep their drafts. No hosted generation or sending.
+All six browser tests passed after the UI changes. Earlier local service
+and policy checks passed (38), along with 21 assistant, budget and scenario
+checks. Both offline comparisons matched 90/90. Refreshed the local API,
+verified the anonymous denial, case replay and three healthy containers.
+Built CombatFinRiskAfrica.zip and extracted it to a clean temporary folder.
+Both layouts passed offline at 375 and 1360 px including all six examples,
+referral and replay. See docs/release_review.md. No publication or change
+to the original ledger. Live, credit and legal holds remain. Next use
+Start here.html for the presentation. Keep the owner branding private.
+
+2026-12-27 | Repository handoff for the portable demo
+Start with python -m scripts.check_demo_replay. Both replays matched and
+all three local services were healthy at handoff. Recheck after restart.
+Follow docs/release_review.md for the presentation, rebuild and next steps.
+The archive is generated locally. The logo, private previews, original
+ledger and restricted data stay outside the release. Check GitHub Actions
+for the pushed revision. A repository push does not deploy a public app.
+Do not retry the paid pilot or reopen the February evaluation. Wait for
+the relevant evidence and owner direction before opening new work.
 
 19. References and Data Sources
 

@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import pytest
 
 from src.copilot import ledger as l
+from scripts import copilot_preview
 
 
 @pytest.fixture
@@ -65,10 +66,29 @@ def test_stale_or_exhausted(pilot_dir):
         l.reserve(path, DAY)
 
 
+def test_preview_never_dispatches_on_hold(pilot_dir, monkeypatch):
+    path = pilot_dir / "preview"
+    monkeypatch.setattr(l, "PILOT", path)
+    monkeypatch.setattr(l, "now", lambda: DAY)
+    monkeypatch.setattr(copilot_preview.provider, "pilot", lambda _: pytest.fail("dispatch"))
+    assert "unavailable" in copilot_preview.preview(True)[0]
+    assert not path.exists()
+    l.initialize(path)
+    assert "No request made" in copilot_preview.preview()[0]
+    l.reserve(path, DAY)
+    page, verified = copilot_preview.preview(True)
+    assert not verified and "Billing review required" in page
+    with closing(l.connect(path)) as db:
+        assert db.execute("SELECT status, held FROM calls").fetchall() == [
+            ("pending", l.RESERVE)
+        ]
+
+
+@pytest.mark.parametrize("browser_result", [False, True])
 @pytest.mark.parametrize(
     "failure", ["timeout", "version", "exhausted", "success", "invented"]
 )
-def test_provider_boundary(pilot_dir, monkeypatch, failure):
+def test_provider_boundary(pilot_dir, monkeypatch, failure, browser_result):
     from langchain_openai import ChatOpenAI
     from scripts.evaluate_copilot import mock
     from src.copilot.provider import pilot
@@ -123,14 +143,29 @@ def test_provider_boundary(pilot_dir, monkeypatch, failure):
         return Fake()
 
     monkeypatch.setattr(ChatOpenAI, "bind_tools", bind)
-    draft, reason, cost = pilot(0)
-    assert draft == evidence("credit")
+    if not browser_result:
+        draft, reason, cost = pilot(0)
+        assert draft == evidence("credit")
+        assert len(seen) == int(failure != "exhausted")
+        if failure in ("timeout", "version"):
+            assert pilot(0)[1] == "budget unavailable"
+            assert cost is None
+        elif failure == "exhausted":
+            assert reason == "budget unavailable"
+        else:
+            assert cost == 25530
+            assert bool(reason) == (failure == "invented")
+        return
+    page, verified = copilot_preview.preview(True)
+    assert evidence("credit").fact in page
+    assert verified == (failure == "success")
+    assert ("Verified DeepSeek response" in page) == verified
+    assert ("Offline template" in page) != verified
     assert len(seen) == int(failure != "exhausted")
     if failure in ("timeout", "version"):
         assert pilot(0)[1] == "budget unavailable"
-        assert cost is None
+        assert "No verified cost shown" in page
     elif failure == "exhausted":
-        assert reason == "budget unavailable"
+        assert "Insufficient budget" in page
     else:
-        assert cost == 25530
-        assert bool(reason) == (failure == "invented")
+        assert "USD 0.000025530" in page

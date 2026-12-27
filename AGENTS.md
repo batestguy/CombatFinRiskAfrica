@@ -23,7 +23,10 @@ latest handoff in section 18. Phase 2 closed for research and the local
 demo. Phase 3 stage 1 closed for the local fictional demo only.
 Phase 3 stage 2 passed for fictional packaging and hosted automation.
 Stage 3 offline checks and Stages 4–5 fictional deliverables passed.
-Published through 9efb4a4. All four hosted jobs passed in run 52093004288.
+For the current handoff see section 18 and docs/release_review.md.
+Verify hosted checks against the exact revision being handed over.
+Rebuild the portable presentation with python -m scripts.package_demo
+after both prototypes. See README.md for the packaging environment.
 Read docs/release_review.md. Paid calls remain blocked by unresolved usage.
 See reports/ai_evaluation.md. Do not reset the ledger or retry.
 Read docs/copilot_handoff.md before Copilot work, docs/compose_demo.md for packaging,

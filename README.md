@@ -10,6 +10,19 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 ## Start offline
 
+For the portable presentation, extract `CombatFinRiskAfrica.zip` and open
+`Start here.html`. Open **Payment review**, select **Open Copilot** on
+FR-1048 and preview the draft notice. Close the dialog and select **Replay
+decision**. To record a fictional action, enter a reason, choose an action
+and save. Reloading the offline page resets the examples. No sign-in or
+provider account is required. The connected service still checks role access.
+
+To build the archive from source, use a separate packaging environment
+with `markdown-it-py==4.2.0`. Run `python scripts/build_review_prototypes.py`
+and `python -m scripts.package_demo`. The archive includes only the two
+fictional workspaces, architecture, slides, video and presentation with
+embedded reports. Keep the private branded preview separate.
+
 Open [the fictional workspace](prototypes/editorial.html) locally or use
 Python 3.14 in a fresh environment from this directory.
 

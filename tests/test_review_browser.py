@@ -46,6 +46,20 @@ def test_offline_review(page, path):
     assert page.locator(".entry").count() == 5
     assert not page.is_visible("#connect")
     assert "Frequent payments" in page.locator(".entry").first.inner_text()
+    from src.serving.evidence import evidence
+
+    page.click("#copilotTrigger")
+    assert "5 earlier payments" in page.inner_text("#caseBrief")
+    page.get_by_text("Preview notice", exact=True).click()
+    assert "Nothing sent" in page.inner_text("#caseBrief")
+    for topic in ("credit", "fraud", "portfolio", "stress", "monitoring", "regulation"):
+        page.select_option("#exampleTopic", topic)
+        expected = evidence(topic)
+        assert page.inner_text("#exampleText") == (
+            expected.fact + " · " + (expected.citation or "No approved source")
+        )
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#copilotTrigger:focus")
     page.click("#compact")
     if path.endswith("editorial.html"):
         assert page.locator("#decision button").evaluate("e=>e.getBoundingClientRect().bottom") <= 768
@@ -55,6 +69,7 @@ def test_offline_review(page, path):
     page.fill("#note", "x" * 300)
     page.locator(".entry").nth(1).click()
     assert not page.is_visible(".chart")
+    assert not page.is_visible("#copilotTrigger")
     page.locator(".entry").first.click()
     assert page.input_value("#choice") == "refer"
     assert page.input_value("#note") == "x" * 300
@@ -157,6 +172,12 @@ def test_connected_recovery(page):
             assert "×5" in page.text_content("#detail details")
             page.select_option("#choice", "refer")
             page.fill("#note", "Escalate receipts")
+            page.click("#copilotTrigger")
+            page.wait_for_selector("#copilot[open]")
+            assert "Authorized case replay" in page.inner_text("#caseBrief")
+            assert "5 earlier payments" in page.inner_text("#caseBrief")
+            page.click("#dismissCopilot")
+            assert page.input_value("#note") == "Escalate receipts"
             now += timedelta(minutes=41)
             page.click("#reset")
             page.get_by_text("Overdue", exact=True).first.wait_for()

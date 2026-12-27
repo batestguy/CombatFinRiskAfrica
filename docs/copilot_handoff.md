@@ -50,3 +50,18 @@ Offline comparison and safeguards passed locally and in
 The authenticated case brief runs offline on the existing Starlette
 service. LangGraph review is an in-memory demonstration. Provider packages
 belong in a separate evaluation environment. No automatic publishing.
+
+## Private DeepSeek result page
+
+Run `python -m scripts.copilot_preview` from the repository root to display
+the current gate and a fictional credit template without calling DeepSeek.
+Open `data/private/ui-preview/deepseek.html` locally. The private JJMB
+workspace links to this snapshot. It never sends browser data or triggers
+a paid request on refresh. The payment brief remains an offline template.
+
+Only after the clearance and pricing checks above, use the separate pilot
+environment for `python -m scripts.copilot_preview --live` once. This requests
+only the excluded development question. A nonzero exit means no verified
+live result. Check the timestamp and ledger before any further action.
+The displayed attempt cost is calculated from reported usage. Verify it
+against the provider account. Never use the benchmark as a connectivity test.

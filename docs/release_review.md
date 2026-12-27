@@ -1,5 +1,53 @@
 # Stage 5 evidence and release boundaries
 
+## Next session
+
+1. Run `python -m scripts.check_demo_replay` from the project root. Confirm
+   both replays match. Check `docker compose ps` before relying on the
+   [local dashboard](http://127.0.0.1:8000/). For startup or recovery use
+   the [container guide](compose_demo.md). The offline files work independently.
+2. For the presentation, follow the [archive instructions](../README.md#start-offline).
+   A fresh checkout needs a local build. Extract the ZIP, open `Start here.html`,
+   then choose **Open payment review**. On FR-1048, preview the notice in
+   **Open Copilot**, close it and replay the decision. The five earlier
+   payments still trigger review when the threshold rises to 81.
+3. For release verification, match `git rev-parse HEAD` to the commit in
+   [GitHub Actions](https://github.com/batestguy/CombatFinRiskAfrica/actions/workflows/fictional.yml).
+   The four hosted jobs cover the service, offline assistant, training and
+   container rehearsal. Repeat the browser and extracted archive checks
+   locally after interface or packaging changes.
+
+### Open work and prerequisites
+
+- **Hosted assistant.** Keep using the offline templates. The prior request
+  at 09:56:18 UTC on 27 December has an unresolved USD 0.31488 reservation.
+  Follow the [pilot handoff](copilot_handoff.md) only when provider evidence
+  is available. Do not reset the ledger or use the benchmark to test access.
+- **Research.** Credit training needs dated outcomes across loan terms.
+  Preserve the completed Xente reserve. Any further fraud evaluation needs
+  separate untouched data. See the [decision brief](../reports/decision_brief.md).
+- **Regulatory answers.** Keep abstaining until qualified review clears
+  applicable sources under the [clause checklist](clause_review.md).
+- **Public demonstration.** No public service has been deployed. If requested,
+  confirm the destination and review the fictional assets for publication.
+  Keep the JJMB preview, news workflow, role credentials and private studies
+  outside the public build. Weekly searches remain disabled.
+
+## Portable presentation · 27 December 2026
+
+The local handoff archive contains a start page, two offline layouts,
+the system diagram, a recording of the earlier interface and both slide
+formats. The start page embeds the decision brief, assistant evaluation,
+stress and monitoring reports, recovery guide and photograph credits.
+The builder uses named inputs only. The private branded preview stays local.
+
+The Copilot dialog displays a fictional record offline. In connected mode
+it reads the existing authorized case brief. No note goes to a provider.
+All six examples were checked against the evidence module. Both extracted
+layouts passed offline at 375 and 1360 pixels, including replay and a saved
+referral. The video loaded with a 60-second duration. The current checks
+are local. Previous hosted run results apply only to the revisions tested.
+
 The owner requested publication of the repository changes since 494afbf.
 This release covers the fictional demo, code and supporting documentation. Use the [decision brief](../reports/decision_brief.md) to
 distinguish historical evidence, synthetic checks and blocked claims.

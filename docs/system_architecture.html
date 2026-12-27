@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CombatFinRiskAfrica · System architecture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#2e2332;background:#faf8fa;font:15px/1.35 "Segoe UI",Arial,sans-serif}
+header{background:#402039;color:white;padding:24px 3%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:4px solid #5fc7ae}
+h1{font:normal 38px Georgia,serif;margin:4px 0}header b{color:#b0eddc;letter-spacing:1.6px;font-size:13px}
+header p{max-width:480px;margin:0;color:#fff5fc;font-size:16px}
+main{margin:0 auto;padding:16px 2.5%;max-width:2000px}
+section{display:grid;grid-template-columns:1.02fr repeat(5,minmax(0,1.2fr));align-items:stretch;gap:24px;padding:12px 0;border-bottom:1px solid #dcd6dc}
+.green{--tone:#075e54;--wash:#dcf2ec}.blue{--tone:#214f76;--wash:#e3eef9}.plum{--tone:#64385f;--wash:#f1e5ef}.amber{--tone:#8d490c;--wash:#fff0d4}
+h2{margin:0;display:flex;flex-direction:column;justify-content:center;font-size:20px;line-height:1.2;color:var(--tone)}
+small{display:block;font-size:11px;letter-spacing:.7px;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+section div{padding:13px 12px;border-radius:7px;background:white;border:1px solid #d7d4da;position:relative;color:#413c47;overflow-wrap:anywhere}
+section div:first-of-type{background:var(--wash);border-color:var(--wash)}
+section div:not(:last-child):after{content:"→";font-size:22px;position:absolute;top:50%;right:-24px;width:22px;text-align:center;transform:translateY(-54%);color:var(--tone)}
+section b{display:block;margin-bottom:5px;color:var(--tone);font-size:16px}
+#lane03 div:nth-of-type(3){border:2px dashed #b66a22;background:#fff7e9}
+#lane03 div:nth-of-type(2):after,#lane03 div:nth-of-type(3):after{content:"⇢"}
+#lane03{padding-bottom:32px;position:relative}
+#lane03:after{content:"Offline route · Templates go directly to fact and source checks. The separate pilot sends only approved fictional evidence.";position:absolute;bottom:6px;left:17%;color:#804810;font-size:13px}
+footer{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:18px 0 6px;font-size:14px}
+footer b{display:block;color:#633154;margin-bottom:4px}
+@media screen and (max-width:1200px){section{grid-template-columns:repeat(5,minmax(0,1fr))}h2{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:start;gap:14px}small{margin:0}#lane03:after{left:0}section{row-gap:10px}}
+@media screen and (max-width:850px){main{padding:16px 5%}section,footer{grid-template-columns:1fr;gap:24px}h2{display:block}small{margin-bottom:5px}section div:not(:last-child):after{content:"↓"!important;top:auto;bottom:-26px;left:48%;transform:none}#lane03:after{position:static}#lane03{padding-bottom:12px}header{padding:22px 5%}}
+@page{size:1680px 1260px;margin:0}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}}
+</style></head><body>
+<header><div><b>COMBATFINRISKAFRICA &nbsp; / &nbsp; SYSTEM ARCHITECTURE</b><h1>From payment to human review</h1></div>
+<p>Read each path from left to right. Only the local payment service records case actions. Research models and the assistant cannot change a decision.</p></header>
+<main>
+<section class="green" id="lane01">
+<h2><small>01 &nbsp; / &nbsp; Local service</small>Payment review</h2>
+<div><b>Fictional payments</b>Browser demo or authorized payment submission</div>
+<div><b>Starlette API</b>Role checks, input validation and retry protection</div>
+<div><b>Rules and policy</b>Amount, prior activity and list checks decide review</div>
+<div><b>SQLite case record</b>Decision, deadline, history and action receipts</div>
+<div><b>Human reviewer</b>Claim, refer, release or close. Replay the decision.</div>
+</section>
+<section class="green" id="lane02">
+<h2><small>02 &nbsp; / &nbsp; Read only</small>Case assistance</h2>
+<div><b>Authorized case</b>Reviewer or lead requests a brief for an accessible case</div>
+<div><b>Replay check</b>Rebuild the decision from recorded evidence</div>
+<div><b>Evidence summary</b>Score, reasons, rule hits and prior payment count</div>
+<div><b>Draft notice</b>Fixed wording. A replay mismatch stops the brief.</div>
+<div><b>Human review</b>No automatic sending or changes to the case</div>
+</section>
+<section class="amber" id="lane03">
+<h2><small>03 &nbsp; / &nbsp; Hosted call paused</small>Copilot pilot</h2>
+<div><b>Six fictional topics</b>Fixed questions and evidence. No payment notes.</div>
+<div><b>Choose one route</b>Offline templates by default. Only the pilot may call Flash.</div>
+<div><b>Hosted branch · paused</b>LangChain → DeepSeek Flash. USD 2 cap and usage checks.</div>
+<div><b>Fact and source checks</b>Pydantic validation. Reject mismatches and fall back.</div>
+<div><b>Review the draft</b>LangGraph pause in the demo. Browser snapshot is read only.</div>
+</section>
+<section class="blue" id="lane04">
+<h2><small>04 &nbsp; / &nbsp; Fictional only</small>Training and recovery</h2>
+<div><b>Generated payments</b>Labelled fixtures with delayed outcomes</div>
+<div><b>Python 3.12 training</b>Logistic model and an amount benchmark</div>
+<div><b>MLflow registry</b>PostgreSQL 17 via local socket. Separate artifact volume.</div>
+<div><b>Evidently monitoring</b>Input and score drift checks. Simulated amount change.</div>
+<div><b>Restore version 1</b>Verify scores, rankings and selections. Rules stay separate.</div>
+</section>
+<section class="plum" id="lane05">
+<h2><small>05 &nbsp; / &nbsp; Training on hold</small>Credit research</h2>
+<div><b>SuperLender</b>Repeat loans, July 2017. Nigerian origin inferred.</div>
+<div><b>Private preparation</b>Python checks and fingerprints local Parquet files</div>
+<div><b>DuckDB and dbt</b>Bronze raw views, silver typed records, gold features</div>
+<div><b>Decision-time audit</b>Only earlier, available history. One row per application.</div>
+<div><b>Timing report</b>Outcome availability remains uncertain. No credit model.</div>
+</section>
+<section class="plum" id="lane06">
+<h2><small>06 &nbsp; / &nbsp; Private study</small>Fraud research</h2>
+<div><b>Xente · Uganda</b>Historical payments and separate customer identifiers</div>
+<div><b>Python checks</b>Schema, duplicate events, timing and prior activity</div>
+<div><b>January development</b>Compare amount, activity, logistic models and LightGBM</div>
+<div><b>February reserve</b>One completed comparison with amount. No further tuning.</div>
+<div><b>Local evidence</b>Capacity, stability and burden. No model promotion.</div>
+</section>
+<section class="blue" id="lane07">
+<h2><small>07 &nbsp; / &nbsp; Fictional demo</small>Release checks</h2>
+<div><b>Repository changes</b>Source, cleared summaries and fictional examples</div>
+<div><b>GitHub Actions</b>Service tests, mocked pilot, training and recovery</div>
+<div><b>Docker Compose</b>Local API, registry and database health checks</div>
+<div><b>Walkthrough</b>Payment replay, restart verification and rollback checks</div>
+<div><b>Portfolio release</b>Workspace, slides, reports and video. No public service.</div>
+</section>
+<footer>
+<div><b>Local access</b>The browser starts with fictional cases. Connected operations require a role key. The API listens on 127.0.0.1 only. The private JJMB preview is separate.</div>
+<div><b>Research boundaries</b>Credit and fraud identities stay separate. Private records, fitted files and reserved results stay local. Stress scenarios are hypothetical.</div>
+<div><b>Evidence limits</b>PostgreSQL text search uses fictional clauses in a temporary test. No legal corpus is approved. Weekly news search is disabled.</div>
+</footer></main></body></html>
