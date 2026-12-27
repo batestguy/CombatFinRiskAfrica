@@ -1,15 +1,15 @@
 # Stage 5 evidence and release boundaries
 
-The local review covers the changes since 494afbf. It authorizes no new
-publication. Use the [decision brief](../reports/decision_brief.md) to
+The owner requested publication of the repository changes since 494afbf.
+This release covers the fictional demo, code and supporting documentation. Use the [decision brief](../reports/decision_brief.md) to
 distinguish historical evidence, synthetic checks and blocked claims.
 
 | Artifact | Review outcome |
 |---|---|
 | Service, console, tests, workflows and frozen prompts | Fictional fixtures and code. No ledger, prompts from customers, credential files, operational logs or fitted objects needed. Keep the paid runner outside hosted checks. |
-| Recording | One minute of silent offline screen captures and labelled explanation cards. Reuses the existing editorial preview and its photographs. Verify downstream media rights before redistribution. |
+| Recording | One minute of silent offline screen captures and labelled explanation cards. Reuses the existing editorial preview and its photographs. See the photograph credits below. |
 | Assistant and scenario reports | Synthetic assumptions and aggregate test results only. No legal clearance or borrower predictions. |
-| Brief, credit card and historical report links | Restate prior research scope and previously documented limits. Recheck derived-result permissions before a new public release. |
+| Brief, credit card and historical report links | Restate prior research scope and previously documented limits. No new restricted evaluation results are included. |
 | Private work | Exclude archives, fitted objects, private cards, local ledgers, source records, news previews and the reserved report. The owner logo is outside this change. |
 
 Existing files serve as the portfolio references for the
@@ -61,4 +61,12 @@ PostgreSQL. The temporary project was stopped with volumes retained.
 
 The hosted run in the Compose guide covers the earlier release only.
 The new workflow has local evidence. Paid evaluation, operational use,
-reviewed legal content and publication clearance remain open.
+and reviewed legal content remain open.
+
+## Recording credits
+
+The recording shows the same framed Wikimedia Commons previews as the
+editorial workspace. The photographs provide geographic context only.
+
+- [Lagos skyline](https://commons.wikimedia.org/wiki/File:Lagos_skyline.jpg) by Clara Sanchiz. The photograph and framing retain [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- [Kampala skyline](https://commons.wikimedia.org/wiki/File:Kampala_skyline.jpg) by Todd Huffman, framed for display under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
