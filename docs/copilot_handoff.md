@@ -19,13 +19,32 @@ Keep paid coverage separate from offline tests. Review findings and the unresolv
 
 ## Current handoff
 
+**27 December 2026 · Billing authorized, owner clearance pending.**
+The owner reconfirmed permission for paid DeepSeek development and testing
+within the existing cumulative USD 2 cap. The owner will clear the billing
+issue and confirm when it is resolved. No further spending approval is
+needed within that cap. No increase, reset or automatic top-up was requested.
+
+The first attempt reserved USD 0.31488. The actual charge is unknown.
+All 100 live benchmark items remain pending. Keep paid requests paused.
+
+### Resume after the owner confirms clearance
+
+1. Match provider billing evidence to the pending entry in the original
+   ledger. Record the verified charge, including zero if confirmed.
+   Keep the reservation if the charge cannot be established.
+2. Verify the current model, prices, rate window and remaining budget.
+   Update the dated checks and rerun the offline safeguards before spending.
+3. Use a separate fictional development question for one controlled check.
+   Verify the response and billed usage before continuing. Address the
+   previously exposed benchmark item as described in the evaluation report.
+   Stop on uncertain usage or insufficient funds. Report live results
+   separately from offline checks.
+
 Offline comparison and safeguards passed locally and in
 [GitHub Actions run 52093004288](https://github.com/batestguy/CombatFinRiskAfrica/actions/runs/52093004288) on `9efb4a4`. See the
-[evaluation](../reports/ai_evaluation.md). One development attempt left
-USD 0.31488 pending. The ledger was provisioned once in the operator's
-home directory. Stop here for paid activity. Reconcile the open entry
-against provider billing before releasing any funds. Do not reinitialize
-or retry. Preserve the unknown charge and the date restriction.
+[evaluation](../reports/ai_evaluation.md).
+
 The authenticated case brief runs offline on the existing Starlette
 service. LangGraph review is an in-memory demonstration. Provider packages
 belong in a separate evaluation environment. No automatic publishing.
