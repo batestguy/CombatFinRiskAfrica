@@ -6,9 +6,9 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phases 0–2 research complete under section 02. Credit fitness on hold.
-Current activity    Phase 3 offline pilot and scenarios checked. Stage 5 rehearsal.
+Current activity    Phase 3 local demo complete. Stage 3 paid comparison blocked.
 Next                Reconcile outstanding pilot usage before any paid work.
-Overall status      Research in progress
+Overall status      Research and local demo delivered. Live gates remain open.
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
 Development         Offline fraud evaluation complete. Local demo service only. Credit on hold.
@@ -478,7 +478,7 @@ Completion checklist
 [x] Verify offline fallback, blocked private inputs, timeouts, forbidden tools
     and unchanged scoring results. Use mocks in CI. Label untested providers.
 [x] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
-[ ] Quickstart and walkthrough checked against section 16.
+[x] Quickstart and walkthrough checked against section 16.
 Stage 1 closed for the local fictional demo under section 02.
 See reports/stage1_closeout.md for the verified scope and Stage 2 gaps.
 The historical evaluation and full acceptance checklist remain open.
@@ -555,7 +555,7 @@ Scope expansion → complete required stages before adding extensions.
 
 15. Project Acceptance Criteria
 
-[ ] make demo runs from a clean setup without private archives or API keys.
+[x] make demo runs from a clean setup without private archives or API keys.
 [x] Replay matches stored action, reasons and score within declared tolerance.
 [x] Concurrent retries yield one case. A changed payload under the same key fails.
 [x] A policy comparison leaves the original event and reviewer history intact.
@@ -1696,6 +1696,21 @@ pause declined a draft and sent nothing. Corrected README encoding and
 checked local links. Recording dependencies are optional. No publication.
 Next confirm make demo in the separate source-only Compose project.
 Billing hold, regulatory uncertainty and model holds remain in force.
+
+2026-12-27 | Stage 5b | Local demonstration closeout
+A tracked-only export of e67b266 passed the README commands, both replay
+checks, offline evaluation and 14 assistant, ledger and scenario tests
+with the paid key removed. Separate clean Compose inputs included the
+updated service and allowlist. make demo built both images, verified
+all three services, rejected anonymous queue access, closed and replayed
+a fictional payment and checked PostgreSQL. Shutdown succeeded, volumes
+retained. This was a local run. No new hosted workflow or release.
+60 distinct tests passed across the scoped suites (47 service, policy
+and pilot, 5 scenarios, 6 browser, 2 credit). Repeated checks excluded.
+Stage 5 closed locally. Stage 3 live evaluation remains blocked. Next
+reconcile the existing pending request using provider billing evidence.
+No paid retry, private release, historical promotion or weekly search.
+See docs/release_review.md and docs/copilot_handoff.md.
 
 19. References and Data Sources
 

@@ -49,3 +49,16 @@ A flag here means an invented amount above UGX 7,500. After a simulated
 48-hour wait, outcomes for the final two days are still pending. Halving
 capacity halves the number of known hits in this exercise. The tie gives
 no evidence of real-world equivalence or arrival-time performance.
+
+## Closeout on 27 December 2026
+
+The tracked-only quickstart at e67b266 ran without a paid key. Both
+replays matched. All 14 pilot and scenario checks passed again. On a
+separate source-only Compose build, `make demo` started three healthy
+services. Anonymous queue access failed as expected. The fictional
+payment closed, retry and replay matched and registry status reported
+PostgreSQL. The temporary project was stopped with volumes retained.
+
+The hosted run in the Compose guide covers the earlier release only.
+The new workflow has local evidence. Paid evaluation, operational use,
+reviewed legal content and publication clearance remain open.
