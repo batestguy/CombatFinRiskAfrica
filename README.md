@@ -2,19 +2,38 @@
 
 **An End-to-End Credit Risk and Fraud Decisioning Platform for African Fintech**
 
-How many flagged payments can a small review team investigate each day? This project will compare simple rules and statistical models at the same review capacity. A separate lending study examines whether repayment outcomes were available in time to test predictions fairly.
+How many flagged payments can a small review team investigate each day? This project compares simple rules and statistical models at the same review capacity. A separate lending study examines whether repayment outcomes were available in time to test predictions fairly.
 
 This research portfolio uses historical data for evaluation and fictional payments for the local demo. The [portfolio walkthrough](docs/portfolio_evidence.md) connects each skill to a case, study or design decision.
 
+[Watch the one-minute demo](demo.mp4) · [Decision brief](reports/decision_brief.md) · [Architecture](docs/architecture.md) · [Recovery](docs/runbook.md)
+
+## Start offline
+
+Open [the fictional workspace](prototypes/editorial.html) locally or use
+Python 3.14 in a fresh environment from this directory.
+
+```sh
+python -m pip install -r requirements.txt
+python -m scripts.check_demo_replay
+python -m scripts.demo_review
+python -m scripts.copilot_demo
+python -m scripts.stress_demo
+```
+
+```mermaid
+flowchart LR
+    A[Fictional payment] --> B[Score and policy] --> C[Case] --> D[Human review]
+    C --> E[Read-only replay] --> F[Draft brief]
+    G[Private studies] --> H[Research evidence]
+```
+
 ## Current status
 
-**Stage 3 Copilot pilot · US$2 total approved.** The planned Risk
-Intelligence Copilot will use the owner's paid DeepSeek Flash API through
-LangChain. Development, retries and live evaluation share one cumulative
-limit across runs. Implementation and live testing are pending.
-The [Stage 3 handoff](docs/copilot_handoff.md) explains what must be
-verified before the first paid request. The existing demo and automated
-tests need no API key.
+The [offline assistant](reports/ai_evaluation.md) covers six fixed topics.
+The first paid attempt left an unresolved reservation. Further calls are
+blocked. See the [handoff](docs/copilot_handoff.md) and [release review](docs/release_review.md).
+The [stress scenarios](reports/stress_test_report.md) use hypothetical assumptions.
 
 **Phase 3 Stage 2 covers local packaging and automated checks.**
 Use the [container walkthrough](docs/compose_demo.md) for startup,
@@ -79,7 +98,7 @@ New outcome tables and charts remain private. The table
 below describes the previously released completed-day comparison.
 See section 18 of the [project plan](Naija%20Fintech%20Project.txt) for the handoff.
 
-The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The [Xente model card](model_cards/xente.md) explains the development results and limits. The local analyst workspace is available. The Risk Intelligence Copilot remains planned.
+The [January comparison](reports/xente_ranking.md) covers two rules, two logistic regression variants and LightGBM. The [Xente model card](model_cards/xente.md) explains the development results and limits. The local analyst workspace is available. The offline assistant uses fictional evidence.
 
 | Study | Evidence | Decision |
 |---|---|---|
@@ -170,7 +189,7 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
 | 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
 | 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
-| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stages 1 and 2 passed for the fictional demo. Stage 3 budget approved. Implementation pending. |
+| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stages 1 and 2 passed for the fictional demo. Offline Stage 3 checks passed. Paid evaluation remains blocked. See the Stage 4 scenarios and Stage 5 recording above. |
 
 The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
 

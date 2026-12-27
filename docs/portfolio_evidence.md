@@ -40,7 +40,7 @@ The payment service continues to use its own fixed rules.
 
 ## What I can claim
 
-The [Stage 3 Copilot pilot](copilot_handoff.md) has an approved budget.
+The [offline comparison](../reports/ai_evaluation.md) covers six topics. Paid evaluation is suspended pending billing reconciliation.
 The current walkthrough demonstrates the payment workflow and recovery.
 No live Copilot benchmark result is available.
 

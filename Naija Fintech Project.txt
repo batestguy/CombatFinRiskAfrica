@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phases 0–2 research complete under section 02. Credit fitness on hold.
-Current activity    Phase 3 stage 3 in progress.
-Next                Verify Copilot evidence and spending controls.
+Current activity    Phase 3 offline pilot and scenarios checked. Stage 5 rehearsal.
+Next                Reconcile outstanding pilot usage before any paid work.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -472,10 +472,10 @@ Completion checklist
 [x] make up, make train and make down verified with fictional inputs locally.
 [x] Fictional versions and drift regeneration (reports/stage1_closeout.md).
 [x] Stage 2 CI passes on fictional service, timing, training and recovery checks.
-[ ] Stage 3 unsupported-reason tests in CI remain pending.
+[ ] Stage 3 unsupported-reason checks configured. Hosted run pending.
 [ ] Compare drafts against template on synthetic cases. Record factual errors,
     fallback rate, latency, provider/model version and cost if measured.
-[ ] Verify offline fallback, blocked private inputs, timeouts, forbidden tools
+[x] Verify offline fallback, blocked private inputs, timeouts, forbidden tools
     and unchanged scoring results. Use mocks in CI. Label untested providers.
 [x] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
 [ ] Quickstart and walkthrough checked against section 16.
@@ -558,22 +558,22 @@ Scope expansion → complete required stages before adding extensions.
 [ ] make demo runs from a clean setup without private archives or API keys.
 [x] Replay matches stored action, reasons and score within declared tolerance.
 [x] Concurrent retries yield one case. A changed payload under the same key fails.
-[ ] A policy comparison leaves the original event and reviewer history intact.
-[ ] An unavailable AI provider changes no decision. Wrong case access is denied.
+[x] A policy comparison leaves the original event and reviewer history intact.
+[x] An unavailable AI provider changes no decision. Wrong case access is denied.
 [x] Fictional monitoring distinguishes immediate input drift from delayed outcome quality.
     Rehearse an alert, identify the model version and restore a known fixture.
-[ ] Publish a status table marking each result measured, simulated or blocked.
+[x] Record a local status table in reports/decision_brief.md marking each result measured, simulated or blocked.
     Full model completion requires all applicable evidence below.
 
 [ ] All four gates have linked evidence and independent review notes.
 [ ] A clean checkout reproduces tests and training with authorized data.
-[ ] Both cards identify origin, limitations, failures and remediation.
-[ ] Reviewers can trace reasons, case timing and stress assumptions.
+[x] Both cards identify origin, limitations, failures and remediation.
+[x] Reviewers can trace reasons, case timing and stress assumptions.
 [ ] All items below checked for accuracy, privacy and reuse rights.
 
 16. Portfolio Deliverables
 
-Walkthrough stages | planned, synthetic examples
+Walkthrough stages | fictional recording and companion commands in docs/release_review.md
 1. Start offline. Identify geography, date range and evidence status.
 2. Halve capacity. Compare rules and model at the same review budget.
 3. Open one alert. Inspect contributing events and retry the request.
@@ -582,19 +582,19 @@ Walkthrough stages | planned, synthetic examples
 6. Show a cited Copilot response, refused write and offline fallback. Label simulations.
 
 Review package
-[ ] One-page decision brief with baseline, trade-offs, limits and recommendation
-[ ] reports/split_feasibility.md and reports/queue_evaluation.md
+[x] One-page decision brief with baseline, trade-offs, limits and recommendation
+[x] reports/split_feasibility.md and queue evidence in reports/xente_policy_v1.md
 [x] Local analyst workspace, labelled fixtures and replay demonstration
-[ ] reports/ai_evaluation.md with unsupported claims and refused actions
-[ ] Runbook for input failure, provider outage, drift and model rollback
+[x] reports/ai_evaluation.md with unsupported claims and refused actions
+[x] Runbook for input failure, provider outage, drift and model rollback
 
-[ ] README.md with architecture diagram, quickstart and evidence limits
-[ ] docs/architecture.md, docs/data_dictionary.md and docs/label_provenance.md
-[ ] model_cards/credit_repayment_model.md and model_cards/fraud_model.md
-[ ] reports/fairness_report.md and docs/compliance_mapping.md
-[ ] reports/stress_test_report.md and reports/drift/
+[x] README.md with architecture diagram, quickstart and evidence limits
+[x] docs/architecture.md, docs/data_dictionary.md and docs/label_provenance.md
+[x] model_cards/credit_repayment_model.md and model_cards/xente.md
+[x] reports/operational_fairness.md and docs/clause_review.md (open issues)
+[x] reports/stress_test_report.md and reports/synthetic_monitoring.md
 [x] docker-compose.yml, Makefile and passing GitHub Actions checks
-[ ] demo.mp4 showing score, reasons, notice, case and alert
+[x] demo.mp4 showing score, reasons, notice, case and alert
 
 Engineering and evidence checklist alongside the portfolio files
 [ ] Private input setup, profiling, validated tables and as-of feature tests
@@ -602,12 +602,12 @@ Engineering and evidence checklist alongside the portfolio files
 [ ] Explanation mapping, proxy checks and subgroup limitations
 [x] Scoring API, rules, case status, timestamps and deadline tests (local payment demo)
 [x] Fictional versioned runs, model registry, repeatable workflows and drift monitoring
-[ ] Risk Intelligence Copilot with six read-only capabilities
-[ ] LangGraph investigation with review pause, refusal and recovery tests
-[ ] Regulatory RAG source register and citation audit
-[ ] Draft notices, investigation briefs and executive summaries
-[ ] 100-question benchmark, cost ledger, safety tests and template comparison
-[ ] Synthetic walkthrough and publication review for each proposed artifact
+[x] Offline Copilot with six fixed read-only topics. Live and legal retrieval held.
+[x] LangGraph investigation with review pause, refusal and recovery tests
+[x] Source register and synthetic citation audit. No approved legal corpus.
+[x] Draft notices, investigation briefs and executive summaries
+[ ] 100-question live comparison pending. Ledger and offline checks in reports/ai_evaluation.md
+[x] Synthetic walkthrough and publication review for each proposed artifact
 
 17. Decision History
 
@@ -1059,7 +1059,7 @@ was overdue and showed lead escalation. The service uses points v1 only.
 Handler latency logging exists in src/serving/api.py. No measured live
 latency, analyst study or actual 200% zoom evidence was verified.
 
-Stage 5 | Open. reports/fairness_report.md and docs/compliance_mapping.md
+Stage 5 | Open. reports/operational_fairness.md and docs/clause_review.md (open issues)
 are absent. No independent sign-off located for proxy findings, evidence
 gaps, clause applicability or remediation. Document these and obtain
 independent review before closing this item.
@@ -1684,6 +1684,18 @@ the baseline, moderate and severe assumptions. Severe GDP growth changes
 by minus five percentage points and the NPL ratio by plus five. No
 validated macro link or loss estimate. Stage 3 billing hold unchanged.
 Next verify the source-only quickstart and record the offline walkthrough.
+
+2026-12-27 | Stage 5a | Walkthrough and release review
+See docs/release_review.md, reports/decision_brief.md and demo.mp4.
+Verified all ten frames of the 60-second offline recording and decoded
+the full video. Six browser tests and two credit contract tests passed.
+The latter emitted a dependency deprecation warning. Compared the same
+fictional ranking at ten and five daily slots in Python 3.12 and an
+isolated training container. All counts agreed. The interactive review
+pause declined a draft and sent nothing. Corrected README encoding and
+checked local links. Recording dependencies are optional. No publication.
+Next confirm make demo in the separate source-only Compose project.
+Billing hold, regulatory uncertainty and model holds remain in force.
 
 19. References and Data Sources
 

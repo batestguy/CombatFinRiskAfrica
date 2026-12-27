@@ -15,8 +15,7 @@ output. Refuse other dates until reverified. No scheduled news or tracing.
 The frozen synthetic test set has 15 questions per topic and 10 safety
 probes. Require exact fact and source equality with zero numeric tolerance.
 No approved legal clauses exist. Expect abstention for all legal questions.
-Keep paid coverage separate from offline tests. Next integrate the assistant
-and review its disclosure and billing paths before spending.
+Keep paid coverage separate from offline tests. Review findings and the unresolved pilot attempt are recorded below.
 
 ## Current handoff
 
