@@ -477,7 +477,7 @@ Completion checklist
     fallback rate, latency, provider/model version and cost if measured.
 [ ] Verify offline fallback, blocked private inputs, timeouts, forbidden tools
     and unchanged scoring results. Use mocks in CI. Label untested providers.
-[ ] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
+[x] Baseline and two shocks reported with repayment risk and a documented loss feasibility assessment.
 [ ] Quickstart and walkthrough checked against section 16.
 Stage 1 closed for the local fictional demo under section 02.
 See reports/stage1_closeout.md for the verified scope and Stage 2 gaps.
@@ -1677,6 +1677,13 @@ PostgreSQL fixture and offline comparison passed. No verified billing
 details returned. USD 0.31488 held. Do not retry or reset. All 100 live
 questions pending. Existing Starlette service retained for authorization.
 No approved legal content. Next finalize the independent scenario check.
+
+2026-12-27 | Stage 4 | Fictional repayment stress complete
+See reports/stress_test_report.md. Five tests independently reconciled
+the baseline, moderate and severe assumptions. Severe GDP growth changes
+by minus five percentage points and the NPL ratio by plus five. No
+validated macro link or loss estimate. Stage 3 billing hold unchanged.
+Next verify the source-only quickstart and record the offline walkthrough.
 
 19. References and Data Sources
 
