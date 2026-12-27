@@ -5,9 +5,9 @@ MASTER PROJECT PLAN
 00. Project Status and Current Priorities
 
 PROJECT STATUS
-Current phases      Phase 0 credit hold and Phase 3 between stages 2 and 3
-Current activity    Stage 2 fictional packaging and hosted automation passed.
-Next on request     Stage 3 Copilot evidence checks and shared spending controls.
+Current phases      Phases 0–2 research complete under section 02. Credit fitness on hold.
+Current activity    Phase 3 stage 3 in progress.
+Next                Verify Copilot evidence and spending controls.
 Overall status      Research in progress
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -348,7 +348,7 @@ Completion checklist
 [x] Fraud final window and overlap independently inspected.
 [ ] Licensing and access conditions verified.
 [ ] Target variables and outcome definitions understood and recorded.
-[ ] Data quality assessment completed for both sources.
+[x] Initial quality profiles for both sources (section 18). Label timing unresolved.
 [x] Geographic scope agreed for local study (section 17).
 [x] Working datasets selected with reasons (17). Final fitness requires validation.
 [x] Save split feasibility tables for each source with a reviewed go/hold decision. 
@@ -470,7 +470,7 @@ Risks: limited compute and unsupported macro links. Use SQLite locally
 and label hypothetical sensitivities explicitly.
 Completion checklist
 [x] make up, make train and make down verified with fictional inputs locally.
-[ ] Eligible model versions registered and drift report regenerates.
+[x] Fictional versions and drift regeneration (reports/stage1_closeout.md).
 [x] Stage 2 CI passes on fictional service, timing, training and recovery checks.
 [ ] Stage 3 unsupported-reason tests in CI remain pending.
 [ ] Compare drafts against template on synthetic cases. Record factual errors,
@@ -556,11 +556,11 @@ Scope expansion → complete required stages before adding extensions.
 15. Project Acceptance Criteria
 
 [ ] make demo runs from a clean setup without private archives or API keys.
-[ ] Replay matches stored action, reasons and score within declared tolerance.
-[ ] Concurrent retries yield one case. A changed payload under the same key fails.
+[x] Replay matches stored action, reasons and score within declared tolerance.
+[x] Concurrent retries yield one case. A changed payload under the same key fails.
 [ ] A policy comparison leaves the original event and reviewer history intact.
 [ ] An unavailable AI provider changes no decision. Wrong case access is denied.
-[ ] Monitoring distinguishes immediate input drift from delayed outcome quality.
+[x] Fictional monitoring distinguishes immediate input drift from delayed outcome quality.
     Rehearse an alert, identify the model version and restore a known fixture.
 [ ] Publish a status table marking each result measured, simulated or blocked.
     Full model completion requires all applicable evidence below.
@@ -593,7 +593,7 @@ Review package
 [ ] model_cards/credit_repayment_model.md and model_cards/fraud_model.md
 [ ] reports/fairness_report.md and docs/compliance_mapping.md
 [ ] reports/stress_test_report.md and reports/drift/
-[ ] docker-compose.yml, Makefile and passing GitHub Actions checks
+[x] docker-compose.yml, Makefile and passing GitHub Actions checks
 [ ] demo.mp4 showing score, reasons, notice, case and alert
 
 Engineering and evidence checklist alongside the portfolio files
@@ -601,7 +601,7 @@ Engineering and evidence checklist alongside the portfolio files
 [ ] Repayment and fraud baselines, calibrated scores, thresholds and time audits
 [ ] Explanation mapping, proxy checks and subgroup limitations
 [x] Scoring API, rules, case status, timestamps and deadline tests (local payment demo)
-[ ] Versioned runs, model registry, repeatable workflows and drift monitoring
+[x] Fictional versioned runs, model registry, repeatable workflows and drift monitoring
 [ ] Risk Intelligence Copilot with six read-only capabilities
 [ ] LangGraph investigation with review pause, refusal and recovery tests
 [ ] Regulatory RAG source register and citation audit
@@ -1651,6 +1651,15 @@ Runtime enforcement and live evaluation are pending. Next on request
 verify evidence boundaries and implement the shared ledger with mocked
 failure tests before any paid request. Record partial live coverage
 if the cap prevents completing all 100 held-out questions.
+
+2026-12-27 | Phases 0–2 | Research closeout review
+Owner directed remaining work. Independent review at 494afbf confirmed
+the timing audit and July build satisfy the section 02 alternative.
+See model_cards/credit_repayment_model.md. No new fit, private output
+or reserved access. Phase 2 remains closed for exploratory work only.
+38 policy and service tests passed with a cache warning. Both replays
+matched. Stage 1 and 2 evidence stands. Next build Stage 3 safeguards
+and the held-out evaluation. Stress arithmetic assigned separately.
 
 19. References and Data Sources
 
