@@ -606,7 +606,7 @@ Engineering and evidence checklist alongside the portfolio files
 [x] LangGraph investigation with review pause, refusal and recovery tests
 [x] Source register and synthetic citation audit. No approved legal corpus.
 [x] Draft notices, investigation briefs and executive summaries
-[ ] 100-question live comparison pending. Ledger and offline checks in reports/ai_evaluation.md
+[ ] Frozen set of 100. Live comparison pending for 89 eligible prompts. See reports/ai_evaluation.md
 [x] Synthetic walkthrough and publication review for each proposed artifact
 
 17. Decision History
@@ -1733,6 +1733,28 @@ See docs/copilot_handoff.md for the restart steps. The owner will confirm
 clearance. USD 0.31488 remains reserved with the actual charge unknown.
 No ledger changes or paid requests for this update. All 100 live items
 remain pending. Verify the prior charge and current rates before resuming.
+
+2026-12-27 | Phase 3 readiness recheck
+Both fictional payment replays matched and retry left the case unchanged.
+No later phase is defined. Stage 3 still needs owner confirmation of billing
+clearance and provider evidence of the prior charge, including possible zero.
+No paid calls or ledger changes. All 100 live questions remain pending.
+
+2026-12-27 | Phase 3 offline safeguards rechecked
+python -m scripts.evaluate_copilot returned 90/90 for each offline route.
+Default Python lacked assistant dependencies. Using .venv, all nine tests
+in tests/test_copilot.py and tests/test_pilot.py passed. Email search
+repeatedly requested authentication. The prior charge remains unverified.
+Keep USD 0.31488 reserved. No live calls or ledger changes. Obtain the
+provider usage record for the prior attempt before resuming.
+
+2026-12-27 | Phase 3 evaluation selection
+Preserved all 100 frozen items. Excluded the previously used credit prompt
+from live scoring by content. Ten controls stay local. Both offline routes
+matched 90/90. All ten assistant and pilot tests passed in .venv, including
+simulated dispatch of 89 distinct eligible prompts. No paid calls or ledger
+changes. Next verify billing clearance and the earlier charge per
+docs/copilot_handoff.md. No live results are available.
 
 19. References and Data Sources
 

@@ -4,6 +4,22 @@ import pytest
 
 from src.serving.evidence import evidence, verify, history
 from src.copilot.investigation import Investigation
+from scripts import evaluate_copilot as evaluation
+
+
+def test_live_selection_without_network(monkeypatch, capsys):
+    dispatched = []
+
+    def fake_pilot(index):
+        question, topic = evaluation.QUESTIONS[index]
+        dispatched.append(question)
+        return evidence(topic), None, 0
+
+    monkeypatch.setattr(evaluation, "pilot", fake_pilot)
+    evaluation.evaluate("live")
+    assert len(set(dispatched)) == len(dispatched) == 89
+    assert "Explain the known repayments at application." not in dispatched
+    assert "completed 89 errors 0" in capsys.readouterr().out
 
 
 def test_pause_and_recovery():

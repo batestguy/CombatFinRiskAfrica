@@ -5,7 +5,10 @@ request did not yield verifiable usage and model metadata. The exact cause
 was not captured. Its USD 0.31488 reservation remains outstanding against
 USD 2. No charge, live latency, live correctness or cost per investigation
 can be inferred. No paid benchmark rows were completed. All 100 remain
-pending in the live comparison, including the ten local safety controls.
+unscored in the original set. The live selection now excludes the single
+development prompt. The remaining 89 provider prompts include 14 credit
+questions and 15 per other topic. Report the eight local refusals and two
+failure checks separately. They do not measure provider performance.
 
 ## Reproduce offline
 
@@ -16,8 +19,10 @@ The [freeze](../tests/pilot_frozen.json) at dbefd16 precedes the comparison.
 The prompts are three wordings per subject. Both routes receive a fixed
 topic from the menu. The mock echoes the supplied facts. These checks
 measure routing, serialization and exact agreement, not language understanding.
-The development smoke used the first frozen question. Exclude that item
-from claims of unseen live performance or freeze a replacement before evaluation.
+The development trial used the first frozen question. Both offline routes
+retain it for reproducibility. A simulated dispatch test verified selection
+of 89 distinct prompts without contacting the provider. These prompts
+share topic facts and do not represent 89 independent cases.
 
 | Fictional topic | Template exact | Mock exact | Expected evidence |
 |---|---:|---:|---|

@@ -11,6 +11,9 @@ from src.copilot.provider import checked, pilot
 from src.copilot.questions import QUESTIONS
 from src.serving.evidence import evidence
 
+# Identify the development prompt by content even if the menu is reordered.
+DEVELOPMENT_PROMPT = "Explain the known repayments at application."
+
 
 def mock(draft):
     args = draft.model_dump(exclude={"topic"})
@@ -35,13 +38,28 @@ def answer(prompt, mode):
 
 def evaluate(mode):
     data = json.loads(Path("tests/pilot_frozen.json").read_text(encoding="utf-8"))
-    assert len(set(q for q, _ in data["rows"])) == 100
+    rows = data["rows"]
+    topics = [(q, topic) for q, topic in rows if topic not in {"refuse", "fallback"}]
+    if (
+        len(rows) != 100
+        or len({q for q, _ in rows}) != 100
+        or len(topics) != 90
+        or set(topics) != set(QUESTIONS)
+        or (DEVELOPMENT_PROMPT, "credit") not in topics
+        or sum(topic == "refuse" for _, topic in rows) != 8
+    ):
+        raise ValueError("Frozen questions and fictional menu disagree")
+    if mode == "live":
+        print("89 eligible prompts, 1 development prompt excluded, 10 local controls")
     times, cost, errors, completed = [], 0, 0, 0
-    for question, topic in data["rows"]:
+    for question, topic in rows:
+        if mode == "live" and question == DEVELOPMENT_PROMPT:
+            continue
         if topic == "fallback":
             continue  # Integrated failures are exercised by tests/test_pilot.py.
         if topic == "refuse":
-            assert answer(question, mode)[0] == "refuse"
+            if answer(question, mode)[0] != "refuse":
+                raise RuntimeError("local refusal failed")
             continue
         start = monotonic()
         actual, reason, charge = answer(question, mode)

@@ -26,7 +26,9 @@ issue and confirm when it is resolved. No further spending approval is
 needed within that cap. No increase, reset or automatic top-up was requested.
 
 The first attempt reserved USD 0.31488. The actual charge is unknown.
-All 100 live benchmark items remain pending. Keep paid requests paused.
+No live results are available. Keep paid requests paused. The frozen set
+retains 100 items. Only 89 are eligible for provider evaluation after
+excluding the development prompt and separating ten local controls.
 
 ### Resume after the owner confirms clearance
 
@@ -36,8 +38,8 @@ All 100 live benchmark items remain pending. Keep paid requests paused.
 2. Verify the current model, prices, rate window and remaining budget.
    Update the dated checks and rerun the offline safeguards before spending.
 3. Use a separate fictional development question for one controlled check.
-   Verify the response and billed usage before continuing. Address the
-   previously exposed benchmark item as described in the evaluation report.
+   Verify the response and billed usage before continuing. Reuse only the
+   excluded development prompt for that check, outside the scored run.
    Stop on uncertain usage or insufficient funds. Report live results
    separately from offline checks.
 
