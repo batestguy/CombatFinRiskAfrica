@@ -1668,6 +1668,16 @@ The initial pytest temporary directory failed locally. Explicit temporary
 directories resolved it. No paid calls. Next verify bounded tools and
 the human review pause, then review spending and disclosure controls.
 
+2026-12-27 | Stage 3b | Offline checks passed, paid evaluation held
+See reports/ai_evaluation.md. Independent review found an unguarded
+transport and date and timeout gaps. Moved dispatch behind reservation,
+bounded calls and verified the rate window and exact version. Recheck
+permitted one smoke attempt. 47 tests, lint, both replays, one isolated
+PostgreSQL fixture and offline comparison passed. No verified billing
+details returned. USD 0.31488 held. Do not retry or reset. All 100 live
+questions pending. Existing Starlette service retained for authorization.
+No approved legal content. Next finalize the independent scenario check.
+
 19. References and Data Sources
 
 Catalogue leads reviewed 2026-12-20. Links identify sources, not permission.

@@ -78,7 +78,11 @@ def test_permissions_replay_and_closure(demo):
     base = "/case/" + original["case_id"]
     assert call(base+"/action", dict(CLOSE, revision=0)).status_code == 403
     assert call(base+"/action", CLAIM).is_success
-    for route in ("/status", "/replay"):
+    before_brief = call(base+"/status").json()
+    brief = call(base+"/brief").json()
+    assert brief["brief"]["reasons"] == original["reasons"]
+    assert call(base+"/status").json() == before_brief
+    for route in ("/status", "/replay", "/brief"):
         assert call(base+route, actor="r2").status_code == 404
     assert call(base+"/action", CLOSE, "r2").status_code == 404
     assert call(base+"/action", dict(CLOSE, rationale=" ")).status_code == 422

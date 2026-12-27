@@ -7,17 +7,23 @@ from tempfile import TemporaryDirectory
 
 import pytest
 
+from src.copilot import ledger as l
+
 
 @pytest.fixture
 def pilot_dir():
     with TemporaryDirectory() as folder:
         yield Path(folder)
 
-from src.copilot import ledger as l
 
 DAY = datetime(2026, 12, 27, tzinfo=UTC)
-USAGE = dict(prompt_cache_hit_tokens=10, prompt_cache_miss_tokens=90,
-             completion_tokens=20, prompt_tokens=100, total_tokens=120)
+USAGE = dict(
+    prompt_cache_hit_tokens=10,
+    prompt_cache_miss_tokens=90,
+    completion_tokens=20,
+    prompt_tokens=100,
+    total_tokens=120,
+)
 
 
 def test_serializes_and_survives_timeout(pilot_dir):
@@ -51,8 +57,80 @@ def test_stale_or_exhausted(pilot_dir):
     with pytest.raises(ValueError):
         l.reserve(path, DAY.replace(day=28))
     with closing(l.connect(path)) as db, db:
-        db.execute("INSERT INTO calls(started,model,held,status) VALUES('x','x',?,'settled')",
-                   (l.LIMIT - l.RESERVE + 1,))
+        db.execute(
+            "INSERT INTO calls(started,model,held,status) VALUES('x','x',?,'settled')",
+            (l.LIMIT - l.RESERVE + 1,),
+        )
     with pytest.raises(ValueError):
         l.reserve(path, DAY)
 
+
+@pytest.mark.parametrize(
+    "failure", ["timeout", "version", "exhausted", "success", "invented"]
+)
+def test_provider_boundary(pilot_dir, monkeypatch, failure):
+    from langchain_openai import ChatOpenAI
+    from scripts.evaluate_copilot import mock
+    from src.copilot.provider import pilot
+    from src.serving.evidence import evidence
+
+    path = pilot_dir / "ledger"
+    monkeypatch.setattr(l, "PILOT", path)
+    monkeypatch.setattr(l, "now", lambda: DAY)
+    for name in (
+        "CI",
+        "OPENAI_PROXY",
+        "OPENAI_API_BASE",
+        "LANGCHAIN_TRACING_V2",
+        "LANGSMITH_TRACING",
+        "OPENAI_BASE_URL",
+        "DEEPSEEK_API_KEY",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    assert pilot(0)[1] == "offline"
+    with pytest.raises(ValueError):
+        pilot(-1)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "fictional")
+    assert pilot(0)[1] == "budget unavailable"
+    l.initialize(path)
+    if failure == "exhausted":
+        with closing(l.connect(path)) as db, db:
+            db.execute(
+                "INSERT INTO calls(started,model,held,status) VALUES('x','x',?,'settled')",
+                (l.LIMIT,),
+            )
+    seen = []
+
+    class Fake:
+        async def ainvoke(self, messages):
+            from src.copilot.questions import QUESTIONS
+
+            assert messages[1][1].splitlines()[0] == QUESTIONS[0][0]
+            assert "demo/credit/v1" in messages[1][1]
+            seen.append(messages)
+            if failure == "timeout":
+                raise TimeoutError
+            result = mock(evidence("fraud" if failure == "invented" else "credit"))
+            result.response_metadata = {
+                "model_name": "other" if failure == "version" else l.VERSION,
+                "token_usage": USAGE,
+            }
+            return result
+
+    def bind(self, tools):
+        assert self.max_retries == 0 and len(tools) == 6
+        assert self.openai_api_base == "https://api.deepseek.com"
+        return Fake()
+
+    monkeypatch.setattr(ChatOpenAI, "bind_tools", bind)
+    draft, reason, cost = pilot(0)
+    assert draft == evidence("credit")
+    assert len(seen) == int(failure != "exhausted")
+    if failure in ("timeout", "version"):
+        assert pilot(0)[1] == "budget unavailable"
+        assert cost is None
+    elif failure == "exhausted":
+        assert reason == "budget unavailable"
+    else:
+        assert cost == 25530
+        assert bool(reason) == (failure == "invented")

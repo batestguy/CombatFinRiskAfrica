@@ -59,7 +59,10 @@ def create_app(service=None, credentials=None):
                     result = await run_in_threadpool(service.score, key, Payment.model_validate_json(data))
             elif cid:
                 result = await run_in_threadpool(service.case, cid, actor,
-                                                 replay=request.url.path.endswith("/replay"))
+                                                 replay=request.url.path.endswith(("/replay", "/brief")))
+                if request.url.path.endswith("/brief"):
+                    from .evidence import case_brief
+                    result = case_brief(result)
             elif action_id is not None:
                 result = await run_in_threadpool(service.action_receipt, action_id, actor)
             else:
@@ -96,6 +99,7 @@ def create_app(service=None, credentials=None):
 
     return Starlette(routes=[
         Route("/", dashboard),
+        Route("/case/{cid}/brief", endpoint),
         Route("/score", endpoint, methods=["POST"]),
         Route("/queue", endpoint),
         Route("/case/{cid}/status", endpoint),

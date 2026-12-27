@@ -1,4 +1,4 @@
-﻿# CombatFinRiskAfrica
+# CombatFinRiskAfrica
 
 An End-to-End Credit Risk and Fraud Decisioning Platform for African Fintech
 
@@ -22,7 +22,7 @@ For the Phase 2 correction order read reports/methods_audit.md and the
 latest handoff in section 18. Phase 2 closed for research and the local
 demo. Phase 3 stage 1 closed for the local fictional demo only.
 Phase 3 stage 2 passed for fictional packaging and hosted automation.
-Stage 3 budget approval is recorded. Implementation awaits owner direction.
+Stage 3 budget approval is recorded. Offline pilot checked. Paid calls blocked by unresolved usage. See reports/ai_evaluation.md.
 Read docs/copilot_handoff.md before Copilot work, docs/compose_demo.md for packaging,
 reports/stage1_closeout.md and docs/synthetic_checks.md for the
 release checks. Keep training and

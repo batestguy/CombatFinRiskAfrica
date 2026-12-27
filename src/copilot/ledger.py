@@ -1,4 +1,5 @@
 """Single pilot ledger. All monetary values are integer billionths of a dollar."""
+
 import sqlite3
 from contextlib import closing
 from datetime import UTC, datetime
@@ -29,8 +30,13 @@ def connect(path):
     return sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True, timeout=3)
 
 
+def in_window(now):
+    utc = now.astimezone(UTC)
+    return utc.date().isoformat() == "2026-12-27" and (utc.hour, utc.minute) < (23, 58)
+
+
 def reserve(path, now):
-    if now.astimezone(UTC).date().isoformat() != "2026-12-27":
+    if not in_window(now):
         raise ValueError("unverified rates")
     with closing(connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -41,23 +47,36 @@ def reserve(path, now):
             raise ValueError("unreconciled or insufficient balance")
         return db.execute(
             "INSERT INTO calls(started,model,held,status) VALUES(?,?,?,'pending')",
-            (now.isoformat(), VERSION, RESERVE)).lastrowid
+            (now.isoformat(), VERSION, RESERVE),
+        ).lastrowid
 
 
 def reconcile(path, key, usage, elapsed, reason=None):
-    hits, misses, output = (usage[k] for k in (
-        "prompt_cache_hit_tokens", "prompt_cache_miss_tokens", "completion_tokens"))
-    if (any(type(x) is not int or x < 0 for x in (hits, misses, output))
-            or hits + misses != usage["prompt_tokens"]
-            or hits + misses + output != usage["total_tokens"]
-            or hits + misses > MAX_INPUT or output > MAX_OUTPUT or not hits + misses):
+    hits, misses, output = (
+        usage[k]
+        for k in (
+            "prompt_cache_hit_tokens",
+            "prompt_cache_miss_tokens",
+            "completion_tokens",
+        )
+    )
+    if (
+        any(type(x) is not int or x < 0 for x in (hits, misses, output))
+        or hits + misses != usage["prompt_tokens"]
+        or hits + misses + output != usage["total_tokens"]
+        or hits + misses > MAX_INPUT
+        or output > MAX_OUTPUT
+        or not hits + misses
+    ):
         raise ValueError("unknown cost")
     # Verified Sunday tariff only. Reject calls crossing the rate window.
     cost = hits * 3 + misses * 150 + output * 600
     with closing(connect(path)) as db, db:
-        row = db.execute("""UPDATE calls SET held=?,status='settled',hits=?,misses=?,
+        row = db.execute(
+            """UPDATE calls SET held=?,status='settled',hits=?,misses=?,
             output=?,elapsed_ms=?,reason=? WHERE id=? AND status='pending'""",
-                         (cost, hits, misses, output, elapsed, reason, key))
+            (cost, hits, misses, output, elapsed, reason, key),
+        )
         if row.rowcount != 1:
             raise ValueError("unknown reservation")
     return cost
@@ -65,8 +84,11 @@ def reconcile(path, key, usage, elapsed, reason=None):
 
 def uncertain(path, key, elapsed):
     with closing(connect(path)) as db, db:
-        db.execute("""UPDATE calls SET elapsed_ms=?,reason='unverified usage'
-                      WHERE id=? AND status='pending'""", (elapsed, key))
+        db.execute(
+            """UPDATE calls SET elapsed_ms=?,reason='unverified usage'
+                      WHERE id=? AND status='pending'""",
+            (elapsed, key),
+        )
 
 
 def now():
