@@ -22,7 +22,10 @@ For the Phase 2 correction order read reports/methods_audit.md and the
 latest handoff in section 18. Phase 2 closed for research and the local
 demo. Phase 3 stage 1 closed for the local fictional demo only.
 Phase 3 stage 2 passed for fictional packaging and hosted automation.
-Stage 3 budget approval is recorded. Offline pilot checked. Paid calls blocked by unresolved usage. See reports/ai_evaluation.md.
+Stage 3 offline checks and Stages 4–5 fictional deliverables passed.
+Published through 9efb4a4. All four hosted jobs passed in run 52093004288.
+Read docs/release_review.md. Paid calls remain blocked by unresolved usage.
+See reports/ai_evaluation.md. Do not reset the ledger or retry.
 Read docs/copilot_handoff.md before Copilot work, docs/compose_demo.md for packaging,
 reports/stage1_closeout.md and docs/synthetic_checks.md for the
 release checks. Keep training and

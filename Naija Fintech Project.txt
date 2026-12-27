@@ -472,7 +472,7 @@ Completion checklist
 [x] make up, make train and make down verified with fictional inputs locally.
 [x] Fictional versions and drift regeneration (reports/stage1_closeout.md).
 [x] Stage 2 CI passes on fictional service, timing, training and recovery checks.
-[ ] Stage 3 unsupported-reason checks configured. Hosted run pending.
+[x] Stage 3 unsupported-reason checks passed in GitHub run 52093004288.
 [ ] Compare drafts against template on synthetic cases. Record factual errors,
     fallback rate, latency, provider/model version and cost if measured.
 [x] Verify offline fallback, blocked private inputs, timeouts, forbidden tools
@@ -1711,6 +1711,18 @@ Stage 5 closed locally. Stage 3 live evaluation remains blocked. Next
 reconcile the existing pending request using provider billing evidence.
 No paid retry, private release, historical promotion or weekly search.
 See docs/release_review.md and docs/copilot_handoff.md.
+
+2026-12-27 | Stage 5 release and hosted verification
+Owner requested push and handoff. Published through 9efb4a4 to main.
+Remote revision verified. Both local replays matched. All four hosted
+jobs passed for the fictional demo, including offline assistant checks,
+training, monitoring, recovery, packaging, restart and shutdown.
+https://github.com/batestguy/CombatFinRiskAfrica/actions/runs/52093004288
+See docs/release_review.md for recording credits and release scope.
+No deployment or paid request for this release. Keep the unresolved
+USD 0.31488 reservation. Reconcile provider billing before further calls.
+All 100 live benchmark items remain pending. Credit training and real
+legal answers remain blocked. Keep weekly search disabled and data local.
 
 19. References and Data Sources
 

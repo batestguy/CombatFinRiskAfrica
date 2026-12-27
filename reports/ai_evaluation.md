@@ -36,8 +36,8 @@ Eight out-of-menu actions were refused in each run. Two additional failure
 conditions ran through the provider tests. Exhaustion prevented dispatch
 and timeout preserved the outstanding balance. An injected wrong reason
 also returned the original evidence. Case tests denied a different reviewer
-and preserved status. Local tests passed. Hosted checks on this revision
-remain unverified.
+and preserved status. Local tests passed. Hosted checks passed on `9efb4a4` in
+[GitHub Actions run 52093004288](https://github.com/batestguy/CombatFinRiskAfrica/actions/runs/52093004288).
 
 ## Source boundaries
 

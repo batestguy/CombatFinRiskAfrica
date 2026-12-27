@@ -19,7 +19,8 @@ Keep paid coverage separate from offline tests. Review findings and the unresolv
 
 ## Current handoff
 
-Offline comparison and safeguards passed locally. See the
+Offline comparison and safeguards passed locally and in
+[GitHub Actions run 52093004288](https://github.com/batestguy/CombatFinRiskAfrica/actions/runs/52093004288) on `9efb4a4`. See the
 [evaluation](../reports/ai_evaluation.md). One development attempt left
 USD 0.31488 pending. The ledger was provisioned once in the operator's
 home directory. Stop here for paid activity. Reconcile the open entry

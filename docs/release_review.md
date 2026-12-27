@@ -59,9 +59,14 @@ services. Anonymous queue access failed as expected. The fictional
 payment closed, retry and replay matched and registry status reported
 PostgreSQL. The temporary project was stopped with volumes retained.
 
-The hosted run in the Compose guide covers the earlier release only.
-The new workflow has local evidence. Paid evaluation, operational use,
-and reviewed legal content remain open.
+## Hosted verification on 27 December 2026
+
+[GitHub Actions run 52093004288](https://github.com/batestguy/CombatFinRiskAfrica/actions/runs/52093004288) passed all four jobs on
+`9efb4a4` after the push to main. The service and replay checks, offline
+assistant and budget tests, training and recovery suite, and container
+walkthrough through restart and shutdown passed. This was a repository
+release. No service was deployed. Paid evaluation, operational use and
+reviewed legal content remain open.
 
 ## Recording credits
 
