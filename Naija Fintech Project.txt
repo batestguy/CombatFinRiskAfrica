@@ -1661,6 +1661,13 @@ or reserved access. Phase 2 remains closed for exploratory work only.
 matched. Stage 1 and 2 evidence stands. Next build Stage 3 safeguards
 and the held-out evaluation. Stress arithmetic assigned separately.
 
+2026-12-27 | Stage 3a | Pilot controls and test freeze
+See docs/copilot_handoff.md. Froze 100 synthetic questions and exact
+answers before comparison. Two ledger and five scenario tests passed.
+The initial pytest temporary directory failed locally. Explicit temporary
+directories resolved it. No paid calls. Next verify bounded tools and
+the human review pause, then review spending and disclosure controls.
+
 19. References and Data Sources
 
 Catalogue leads reviewed 2026-12-20. Links identify sources, not permission.
