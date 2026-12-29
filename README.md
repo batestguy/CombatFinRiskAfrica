@@ -8,6 +8,10 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 [Watch the one-minute demo](demo.mp4) · [Photo credits](docs/release_review.md#recording-credits) · [Decision brief](reports/decision_brief.md) · [Architecture](docs/architecture.md) · [Recovery](docs/runbook.md)
 
+[Open the public fictional demo](https://batestguy.github.io/CombatFinRiskAfrica/) · [Phase 4 assessment and proposed roadmap](docs/phase_4.md)
+
+The next proposed phase starts with an executive overview that connects payment decisions to research findings and review capacity. The public demo runs in the browser. Credit scoring and live AI evaluation remain on hold.
+
 ## Start offline
 
 For the portable presentation, extract `CombatFinRiskAfrica.zip` and open

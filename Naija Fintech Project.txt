@@ -6,9 +6,9 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phases 0–2 research complete under section 02. Credit fitness on hold.
-Current activity    Portable demo delivered locally. Stage 3 paid comparison blocked.
-Next                Present the offline demo. See the latest section 18 handoff for live prerequisites.
-Overall status      Research and local demo delivered. Live gates remain open.
+Current activity    Phase 4 roadmap documented in docs/phase_4.md. No stage started.
+Next                Await owner direction on the Stage 1 metric inventory.
+Overall status      Public fictional demo available. Paid and operational use on hold.
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
 Development         Offline fraud evaluation complete. Local demo service only. Credit on hold.
@@ -28,6 +28,16 @@ Phase 2. Compare fraud strategies at fixed capacity. Build the API, analyst queu
 Phase 3. Add monitoring, scenario reports and reviewed policy sources. Build the
    Copilot on those outputs. Test offline first. Keep paid evaluation
    within the section 05 ceiling. Package the demo and section 16 evidence.
+Phase 4. Advanced risk intelligence and portfolio enhancement (proposed).
+   See docs/phase_4.md for the assessment, checks and prerequisites.
+   1. Executive overview and navigation
+   2. Decision explanations and what-if analysis
+   3. Financial impact and capacity simulation
+   4. Evidence-based Copilot investigations
+   5. Credit data readiness and conditional modelling
+   6. Fraud network analysis
+   7. Isolated hosted demonstration
+   8. Recruiter walkthrough and independent evaluation
 Distinguish measured, simulated and blocked results for each study.
 
 TASK CHECKLIST
@@ -610,6 +620,10 @@ Engineering and evidence checklist alongside the portfolio files
 [x] Synthetic walkthrough and publication review for each proposed artifact
 
 17. Decision History
+
+2026-12-29 | Owner requested documentation and publication of the Phase 4
+proposal. Stage order is recommended. Implementation, spending and hosting
+require separate direction under the existing project controls.
 
 2026-12-27 | Owner reconfirmed billing permission for the DeepSeek pilot
 and will clear the billing issue. The cumulative USD 2 ceiling stands.
@@ -1823,6 +1837,15 @@ ledger and restricted data stay outside the release. Check GitHub Actions
 for the pushed revision. A repository push does not deploy a public app.
 Do not retry the paid pilot or reopen the February evaluation. Wait for
 the relevant evidence and owner direction before opening new work.
+
+2026-12-29 | Phase 4 assessment and roadmap
+Recorded the portfolio assessment and eight proposed stages in docs/phase_4.md.
+The public fictional review screen makes the case workflow visible. The
+next priority is to connect it to the research and operating constraints.
+Local replay and retry passed. No paid evaluation, model fit or deployment.
+Open prerequisites include provider usage reconciliation, dated credit
+outcomes, untouched fraud data and qualified review of regulatory sources.
+Next await direction on Stage 1. Preserve the completed reserve.
 
 19. References and Data Sources
 
