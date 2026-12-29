@@ -4,6 +4,15 @@ This is a research portfolio and a local demonstration. I used historical record
 
 [Interview slides with speaker notes](interview.pptx) or [PDF slides](interview.pdf)
 
+## Present the Phase 4 workspace (29 December 2026)
+
+1. Open [the executive overview](../prototypes/editorial.html#overview) (or choose **Executive overview** in `Start here.html`). Point out the three separated status badges: **fictional demo**, **measured historical**, and **on hold / paused**. Filter by **On hold / paused** to show the SuperLender credit hold and paused DeepSeek pilot together.
+2. Select **Inspect FR-1048 what-if** to jump directly into case review. Open **What-if sandbox · Test changes on a copy**, click **Try threshold 81** (stays `REVIEW` via `VELOCITY`), then **Load counterexample (FR-1050)** (`NO_REVIEW` at 81). Click **Replay decision** to prove the original case never changed.
+3. Open **Capacity & impact** to show the reproduced `70 → 35` weekly slot exercise (`50 → 25` mature hits) and toggle **Zero capacity** / **Zero recovery**.
+4. Open **Fraud network** and switch the UTC cutoff between `09:30` and `10:24` to show future/simultaneous exclusions and the benign shared mobile-money agent terminal (`AGT-KLA-04`).
+5. Open **Model & credit evidence** for the Xente capacity flip chart and the 7-gate SuperLender readiness hold (`335` of `4,368` due, 100% 15-day terms).
+6. Open **Copilot workflow** and trigger **Inject invented fact** (fallback), **Regulatory guidance** (abstention), and **Request outbound notice** (refused). Emphasize that offline checks (`90/90`) stay strictly separate from the paused live DeepSeek pilot.
+
 ## Present the offline case
 
 1. Open the [offline review desk](../payment_review.html). Start with **FR-1048**, already assigned to you. Point out the 125,000 Ugandan shilling payment and five earlier payments in one hour.

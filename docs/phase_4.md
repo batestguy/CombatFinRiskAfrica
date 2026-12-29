@@ -1,6 +1,6 @@
 # Phase 4 — Advanced risk intelligence and portfolio enhancement
 
-**Status — proposed.** The owner requested this assessment and roadmap. No implementation stage has started. The owner decides when each stage begins. This plan authorizes no spending, data acquisition or deployment.
+**Status — Stages 1–8 built and verified locally (29 December 2026).** Human-intervention gates remain open for live DeepSeek billing reconciliation, dated credit records, qualified legal review, external hosting/security approval, and publication. This file authorizes no spending, data acquisition, or deployment.
 
 [Try the fictional demo](https://batestguy.github.io/CombatFinRiskAfrica/) · [Review the evidence](portfolio_evidence.md) · [Read the research decision](../reports/decision_brief.md)
 
@@ -78,6 +78,19 @@ For an analyst or risk role, lead with the capacity decision and its consequence
 
 **Check** — Ask an independent reviewer to find the 81-point example, explain the credit hold and distinguish public, local and paused features. Record failures, correct them and repeat the affected checks. Verify links, captions, mobile layout, accessibility and hosted checks on the released revision.
 
+## Local completion status (29 December 2026)
+
+| Stage | Local artifact | Status | Open human gate |
+|---|---|---|---|
+| 1. Executive overview & navigation | `docs/phase4_metric_inventory.md`, `#view-overview` in `prototypes/editorial.html` & `desk.html` | Built & verified locally | Publication to GitHub Pages (awaiting authorization) |
+| 2. Decision explanations & what-if | `src/serving/whatif.py`, `tests/test_whatif.py`, `#p4-stage2` in payment review | Built & verified locally | None (fictional demo) |
+| 3. Financial impact & capacity sim | `src/models/fraud/capacity_sim.py`, `scripts/capacity_scenario.py`, `#view-capacity` | Built & verified locally | Real cost/recovery data before operational use |
+| 4. Evidence-based Copilot trace | `src/copilot/investigation.py` (`trace_investigation`), `#view-copilot-lab`, `reports/ai_evaluation.md` | **Verified offline (90/90) & live (6-topic probe: 3/6 exact, 3/6 safe fallback, 0/6 leaked)** | `82/89` remaining eval prompts pending (under `$2` cap) |
+| 5. Credit readiness & benchmark | `src/models/credit/readiness.py`, `reports/credit_readiness_decision.md` (SuperLender **ON HOLD**), `scripts/credit_benchmark.py` + `reports/credit_benchmark.md` (Lending Club CC BY 4.0) | **Completed** (intl benchmark validated: LightGBM AUC `0.6685` on `518,334` 2016–2018 test loans) | Authorized Nigerian multi-term dated cohort to lift SuperLender HOLD |
+| 6. Fraud network analysis (fictional) | `src/models/fraud/network_demo.py`, `reports/fraud_network_assessment.md`, `#view-network` | Built & verified locally (fictional) | Permitted timestamped links & untouched data for any real claim |
+| 7. Isolated hosted demo (free tier) | `src/serving/sandbox.py`, `Dockerfile.sandbox`, `render.yaml`, `docs/stage7_hosted_demo_proposal.md` | **Container built & verified locally** (HF Docker returned 402 PRO-only) | Owner runs `render login` / imports `render.yaml` on Render Free Tier |
+| 8. Recruiter walkthrough & package | Updated `docs/presentation.html`, `CombatFinRiskAfrica.zip`, `docs/portfolio_evidence.md` | Built, verified & preparing GitHub + Pages release | Optional upload of local 5-min video |
+
 ## Next decision
 
-The recommended first task is a Stage 1 inventory of existing measures and sources. For each proposed chart, record the business question, source, calculation, period, permitted audience and verification example. Start only on owner direction. Record decisions and evidence in sections 17 and 18 of the [master plan](../Naija%20Fintech%20Project.txt).
+All locally achievable Phase 4 work is built and verified. Proceed only after owner direction on the open human-intervention gates listed above (saving/publishing, live billing reconciliation, credit data acquisition, legal clause review, or external hosting). Record decisions and evidence in sections 17 and 18 of the [master plan](../Naija%20Fintech%20Project.txt).

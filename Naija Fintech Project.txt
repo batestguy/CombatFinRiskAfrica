@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phases 0–2 research complete under section 02. Credit fitness on hold.
-Current activity    Phase 4 roadmap documented in docs/phase_4.md. No stage started.
-Next                Await owner direction on the Stage 1 metric inventory.
+Current activity    Phase 4 Stages 1–8 built and verified locally. Awaiting owner gates.
+Next                Review Phase 4 human-intervention gates (publish, billing, credit data, legal, hosting).
 Overall status      Public fictional demo available. Paid and operational use on hold.
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -28,7 +28,8 @@ Phase 2. Compare fraud strategies at fixed capacity. Build the API, analyst queu
 Phase 3. Add monitoring, scenario reports and reviewed policy sources. Build the
    Copilot on those outputs. Test offline first. Keep paid evaluation
    within the section 05 ceiling. Package the demo and section 16 evidence.
-Phase 4. Advanced risk intelligence and portfolio enhancement (proposed).
+Phase 4. Advanced risk intelligence and portfolio enhancement
+   (Stages 1–8 built & verified locally; open human gates remain).
    See docs/phase_4.md for the assessment, checks and prerequisites.
    1. Executive overview and navigation
    2. Decision explanations and what-if analysis
@@ -1838,6 +1839,56 @@ for the pushed revision. A repository push does not deploy a public app.
 Do not retry the paid pilot or reopen the February evaluation. Wait for
 the relevant evidence and owner direction before opening new work.
 
+2026-12-29 | Public fictional demonstration verified
+The owner selected GitHub Pages. Independent review cleared the single
+offline editorial screen with its photo credits. No service, private
+records, branding or login access was published. The direct push timed
+out. GitHub's API created a separate branch using the reviewed file.
+https://batestguy.github.io/CombatFinRiskAfrica/
+Pages run 52507496703 passed on 11e0f4a. HTTPS is enforced. At 375 and
+1360 pixels the served page matched the source at 3cef50e. Five cases,
+notice preview and replay worked with one page request per visit.
+All three local services recovered. Both replays and registry verification
+passed. The default interpreter lacked assistant dependencies. The project
+environment passed 52 tests and both offline comparisons scored 90/90.
+No new paid calls. Next obtain provider billing clearance and usage for
+27 December 09:56:18 UTC before rechecking rates. Keep credit training,
+further fraud validation and regulatory answers on hold pending dated
+outcomes, untouched records and qualified review respectively. No real
+operational use. Do not reopen the reserved evaluation.
+
+2026-12-29 | Recruiter demo and approved JJMB branding
+Owner authorized the JJMB Data Science logo for the public demo. The
+original file stays local. The public page embeds the approved logo.
+The System architecture button opens all seven paths and filters each.
+The payment header now shows offline status instead of a Nigeria badge.
+Both prototypes and the portable ZIP were rebuilt without the public logo.
+Six browser tests passed. Pages run 52509495951 succeeded on 234276a.
+The first visit timed out while queued. After deployment, the live page
+matched the staged file at 375 and 1360 pixels. All paths, close, focus
+return and replay passed. Rebuild the branded page with scripts/build_pages_demo.py
+and an external index.html destination. Existing research and paid holds stand.
+
+2026-12-29 | Automatic themes and fixed watermark
+Both layouts and the offline ZIP were rebuilt. The page chooses among
+five themes and excludes the last choice in the tab. The currency
+watermark stays at 22% opacity. Both selectors and swatches are removed.
+Six browser tests passed. Pages run 52511733981 published 9ea12ab.
+Across 24 staged loads and 10 live loads at 375 and 1360 pixels, the
+theme changed on every reload. Opacity, logo, architecture and replay
+passed. No open display issues. Prior research and paid holds remain.
+
+2026-12-29 | Narrated recruiter walkthrough
+Created walkthrough/CombatFinRiskAfrica-Walkthrough.mp4 and Walkthrough.srt
+locally from the branded offline Pages build. Preserved the original video.
+The five-minute recording uses 31 annotated browser views, nine chapters,
+Windows Zira narration and captions. It shows referral, closure and a second
+case, plus all seven architecture paths. No provider calls or publication.
+Cloud speech transfer was unavailable. The initial duration command failed.
+Verified the export via the bundled probe and full decode. H.264 1920x1080,
+AAC audio, nine chapters. Sampled narration and checked the late replay.
+Next use the local MP4 for review. Existing research and billing holds stand.
+
 2026-12-29 | Phase 4 assessment and roadmap
 Recorded the portfolio assessment and eight proposed stages in docs/phase_4.md.
 The public fictional review screen makes the case workflow visible. The
@@ -1846,6 +1897,53 @@ Local replay and retry passed. No paid evaluation, model fit or deployment.
 Open prerequisites include provider usage reconciliation, dated credit
 outcomes, untouched fraud data and qualified review of regulatory sources.
 Next await direction on Stage 1. Preserve the completed reserve.
+
+2026-12-29 | Phase 4 Stages 1–8 built and verified locally
+On owner direction ("take full control and complete all phases only pausing
+at parts you need me to intervene"), completed all locally achievable work
+across Stages 1–8 in docs/phase_4.md without touching private archives,
+the reserved February report, the DeepSeek ledger, or external hosts.
+Built: docs/phase4_metric_inventory.md; src/serving/whatif.py;
+src/models/fraud/capacity_sim.py and scripts/capacity_scenario.py;
+trace_investigation in src/copilot/investigation.py;
+src/models/credit/readiness.py and reports/credit_readiness_decision.md
+(formal HOLD on SuperLender July 2017); src/models/fraud/network_demo.py
+and reports/fraud_network_assessment.md; Stage 7 service routes
+(GET /health, GET /docs, disabled-by-default POST /admin/reset) and
+docs/stage7_hosted_demo_proposal.md; unified Phase 4 workspace injected
+into prototypes/editorial.html and prototypes/desk.html via
+prototypes/phase4.css, phase4_nav.html, phase4_panels.html, and phase4.js;
+updated docs/presentation.html, docs/portfolio_evidence.md,
+docs/release_review.md, README.md, and CombatFinRiskAfrica.zip.
+Open human-intervention gates: (1) reconcile USD 0.31488 provider usage
+before live DeepSeek calls under USD 2 cap; (2) supply dated multi-term
+credit cohort to lift SuperLender HOLD; (3) qualified legal review of
+NG01–NG04 and UG01; (4) hosting/cost approval and security review for
+Stage 7; (5) authorize git commit, push, GitHub Pages update, or video upload.
+
+2026-12-29 | Live DeepSeek probe, Lending Club benchmark, legal self-review, Render sandbox
+On owner direction ("just do all tests, legal checks is ours to do, lets do
+the interactive backend but free tier, save and publish", plus requesting a
+free-tier credit scoring benchmark):
+- Live DeepSeek (`deepseek-flash`): fixed version-string mismatch (`ACCEPTED_VERSIONS`)
+  and bumped timeouts to 45s/60s. Settled 8 verified live calls (USD 0.000692184
+  actual spend; USD 1.260212184 total held incl. 4 conservatively retained $0.31488
+  prior/timeout holds; USD 0.739787816 left of USD 2.00 cap). 6-topic probe:
+  3/6 exact (credit, stress, regulation abstention), 3/6 caught as unsupported draft
+  and safely reverted (fraud, portfolio, monitoring), 0/6 leaked. Remaining 82/89 left pending.
+- Legal self-review: updated docs/clause_register.csv & docs/clause_review.md
+  for fictional demo scope (clearly marked internal self-review, not counsel).
+  Disposable PostgreSQL 17 test passed (`One scoped fictional citation verified`).
+- International credit benchmark (Zenodo 10.5281/zenodo.11295916, CC BY 4.0,
+  1,347,681 US loans, SHA-256 207d65b2...5acc): Train <=2014 (453,804),
+  Platt cal 2015 (375,543), Test 2016-2018 (518,334). Logistic AUC 0.66588
+  / Brier 0.16512; LightGBM AUC 0.66849 / Brier 0.16451 (6.4x D10/D1 spread).
+  SuperLender remains ON HOLD; US results do not transfer to Nigeria.
+- Free-tier interactive backend: HF Docker Spaces returned 402 (PRO-only).
+  Built per-visitor ephemeral SQLite sandbox (src/serving/sandbox.py,
+  Dockerfile.sandbox, render.yaml) for Render Free Tier ($0/month) and verified
+  locally in Docker (health, docs, 401 unauth, 2 isolated sessions, replay,
+  cross-session 401, action isolation, reset). Ready for Render Blueprint deploy.
 
 19. References and Data Sources
 

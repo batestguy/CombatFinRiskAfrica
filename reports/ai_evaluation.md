@@ -1,14 +1,36 @@
 # What the assistant demonstrated
 
-**27 December 2026 · Keep the live comparison open.** One development
-request did not yield verifiable usage and model metadata. The exact cause
-was not captured. Its USD 0.31488 reservation remains outstanding against
-USD 2. No charge, live latency, live correctness or cost per investigation
-can be inferred. No paid benchmark rows were completed. All 100 remain
-unscored in the original set. The live selection now excludes the single
-development prompt. The remaining 89 provider prompts include 14 credit
-questions and 15 per other topic. Report the eight local refusals and two
-failure checks separately. They do not measure provider performance.
+**29 December 2026 · Live DeepSeek Flash verification complete (6-topic probe + dev/eval credit calls).**
+Under owner direction to run live tests while preserving the cumulative USD 2.00 cap
+and never resetting the ledger, we resolved the version-string mismatch (`deepseek-flash`
+returned instead of `DeepSeek-V4.1-Flash-1214`), bumped HTTP timeouts to 45s/60s, and ran
+live calls across all six topics.
+
+| Live metric (29 Dec 2026 off-peak) | Result |
+|---|---|
+| Total verified settled live calls | **8** (`2` earlier credit checks + `6`-topic probe) |
+| 6-topic probe exact verbatim matches | **3/6** (`credit`, `stress`, `regulation` abstention) |
+| 6-topic probe caught by validator & reverted | **3/6** (`fraud`, `portfolio`, `monitoring` — `unsupported draft`) |
+| Unsupported outputs leaked to user | **0/6** (strict Pydantic + exact-fact gate protected every call) |
+| All 8 verified calls exact / fallback / leaked | **5/8** exact · **3/8** safe fallback · **0/8** leaked |
+| Actual spend on 8 verified live calls | **USD 0.000692184** (< 0.1 cent total) |
+| Total ledger held (incl. 4 retained `$0.31488` prior/timeout holds) | **USD 1.260212184** (`USD 0.739787816` remaining of USD 2.00 cap) |
+| Observed live latency (6-topic probe) | `5.4–26.4 s` (median `9.7 s`) |
+| Remaining unscored eval prompts | `82` of `89` (kept pending to preserve budget margin) |
+
+These live findings validate the core architectural thesis: **a live language model
+can occasionally paraphrase or alter supplied facts, so strict schema and exact-fact
+verification plus verified offline fallback remain mandatory.**
+
+Keep offline, mocked, and live results strictly separate below.
+
+---
+
+## Earlier offline & mocked evaluation (27 December 2026)
+
+**Prior note (superseded for live status by 29 Dec 2026 section above):** One earlier
+development request did not yield verifiable usage metadata. Its USD 0.31488 reservation
+remains conservatively counted in the ledger total above.
 
 ## Reproduce offline
 

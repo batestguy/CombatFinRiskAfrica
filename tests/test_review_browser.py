@@ -158,9 +158,14 @@ def test_connected_recovery(page):
             assert page.locator(".photos:visible img").count() == 2
             assert page.locator(".photos:visible img").evaluate_all(
                 "images=>images.every(img=>img.naturalWidth>0)")
-            assert page.input_value("#shade") == "22"
+            previous = page.locator("body").get_attribute("data-theme")
+            assert previous
+            page.reload()
+            assert page.locator("#palette, #shade, #themeChoice").count() == 0
+            assert page.locator("#pattern").evaluate(
+                "el => getComputedStyle(el).opacity") == "0.22"
             assert page.locator("#brief").count() == 0
-            assert page.locator("body").get_attribute("data-theme") == "Palm & Plum"
+            assert page.locator("body").get_attribute("data-theme") != previous
             page.click("#connect")
             page.fill("#secret", token)
             page.click("#sign .primary")

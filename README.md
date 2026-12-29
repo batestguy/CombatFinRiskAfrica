@@ -10,7 +10,18 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 [Open the public fictional demo](https://batestguy.github.io/CombatFinRiskAfrica/) · [Phase 4 assessment and proposed roadmap](docs/phase_4.md)
 
-The next proposed phase starts with an executive overview that connects payment decisions to research findings and review capacity. The public demo runs in the browser. Credit scoring and live AI evaluation remain on hold.
+The Phase 4 Stages 1–8 workspace is built, verified, and published:
+Executive overview, What-if 81-point sandbox, Capacity & impact simulator,
+Decision-time fictional fraud network, SuperLender timing hold alongside the
+[Lending Club CC BY 4.0 credit benchmark](reports/credit_benchmark.md)
+(LightGBM out-of-time AUC `0.6685` on `518,334` 2016–2018 US loans),
+live & offline [Copilot evaluation](reports/ai_evaluation.md)
+(`90/90` offline; `3/6` live exact / `3/6` safely caught & reverted / `0/6` leaked),
+owner internal legal self-review ([clause_review.md](docs/clause_review.md)),
+and the `$0/month` Render free-tier container ([render.yaml](render.yaml),
+[Dockerfile.sandbox](Dockerfile.sandbox)). Open
+[prototypes/editorial.html#overview](prototypes/editorial.html#overview) or
+extract `CombatFinRiskAfrica.zip` and choose **Executive overview**.
 
 ## Start offline
 

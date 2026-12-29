@@ -122,10 +122,11 @@ class Review:
             """)
 
     @contextmanager
-    def transaction(self, refresh=True):
+    def transaction(self, refresh=True, immediate=None):
+        use_immediate = refresh if immediate is None else immediate
         with closing(sqlite3.connect(self.path, timeout=10)) as db, db:
             db.row_factory = sqlite3.Row
-            db.execute("BEGIN IMMEDIATE" if refresh else "BEGIN")
+            db.execute("BEGIN IMMEDIATE" if use_immediate else "BEGIN")
             now = self.clock().timestamp() if refresh else None
             if refresh:
                 self.refresh(db, now)
@@ -282,6 +283,14 @@ class Review:
             result["events"] = [dict(e) for e in db.execute(
                 "SELECT * FROM events WHERE cid=? ORDER BY rowid", (cid,))]
             return result
+
+
+    def reset_demo(self):
+        """Clear all fictional review records inside one atomic immediate transaction."""
+        with self.transaction(refresh=False, immediate=True) as (db, _):
+            for table in ("action_receipts", "events", "cases", "retries", "decisions"):
+                db.execute(f"DELETE FROM {table}")
+        return dict(reset=True, demo=True)
 
 
 def unavailable(payment):

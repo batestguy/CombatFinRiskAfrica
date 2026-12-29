@@ -1,9 +1,26 @@
 # Phase 2 independent clause review
 
-**Open.** The [register](clause_register.csv) lists questions for review.
-No entry authorizes deployment, external notices or use as an approved
-source for automated answers. Keep supporting records and completed
-working copies private. Use redacted evidence references only.
+> **Internal project self-review only (29 December 2026).** This register
+> records the owner's internal check for the **fictional demo scope** and
+> lists explicit gaps for any future live service. It is **not** formal legal
+> advice, an independent counsel opinion, or regulatory compliance
+> certification. The assistant continues to abstain on regulatory questions
+> until qualified counsel clears approved clause text.
+
+Keep supporting records and completed working copies private. Use redacted
+evidence references only.
+
+## Owner internal self-review pass · 29 December 2026
+
+| Register ID | Fictional demo status | Live / operational gap recorded |
+|---|---|---|
+| NG01 · FCCPC digital lending | **Out of scope (demo)** — no loan or credit terms offered; credit model remains ON HOLD. | **Gap** — verify numbered Gazette, court orders, BOFIA exclusions, licence, and contracts before live lending. |
+| NG02 · NDPA 2023 s. 37 | **Evidenced (internal demo)** — human reviewer gate, decision replay, and read-only Copilot verified; no money moves. | **Gap** — build customer-facing explanation, human intervention, and contestation workflow before live customer effects. |
+| NG03 · NDPC GAID 2025 | **Evidenced (ephemeral no-PII demo)** — public site is browser-only; HF Space sandbox uses ephemeral per-visitor SQLite (30-min TTL) with synthetic-only marker. | **Gap** — establish formal retention, deletion, access, and transfer register before processing real personal data. |
+| NG04 · CBN Consumer Protection | **Out of scope (demo)** — non-licensed portfolio demo; 30-min clock is internal only, not statutory. | **Gap** — confirm final CBN instrument (vs 2024 exposure draft), licence class, and complaint workflow before live service. |
+| UG01 · Uganda DPPA / Reg. 30 | **Evidenced (local isolation)** — private Xente files stay local/gitignored, excluded from git, Pages, and HF Spaces; cross-study joins blocked. | **Gap** — verify printed Gazette dates (Mar vs May 2019), Reg. 30 cross-reference, and transfer consent before any external sharing. |
+
+---
 
 ## Fictional demo scope review · 23 December 2026
 

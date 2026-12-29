@@ -1,0 +1,34 @@
+<dialog id="architecture" aria-label="System architecture">
+  <div class="mapBar">
+    <label for="mapPath">Explore</label>
+    <select id="mapPath"><option value="">All paths</option></select>
+    <button type="button" autofocus onclick="this.closest('dialog').close()">Close</button>
+  </div>
+  <div id="mapView" tabindex="0" role="region" aria-label="Architecture diagram"></div>
+  <template id="mapContent"><style>MAP_STYLE
+    :host{display:block}header{background:#073e32}h1{font-size:clamp(25px,3vw,36px)}
+    section[hidden]{display:none}
+  </style>MAP_BODY</template>
+</dialog>
+<script>
+{
+  const modal = document.getElementById("architecture");
+  const view = document.getElementById("mapView");
+  const picker = document.getElementById("mapPath");
+  const diagram = view.attachShadow({mode:"open"});
+  diagram.append(document.getElementById("mapContent").content.cloneNode(true));
+  const paths = diagram.querySelectorAll("section");
+  for (const path of paths) {
+    picker.add(new Option(path.querySelector("h2").lastChild.textContent, path.id));
+  }
+  picker.onchange = () => {
+    for (const path of paths) path.hidden = !!picker.value && picker.value !== path.id;
+    view.scrollTop = 0;
+  };
+  document.getElementById("architectureOpen").onclick = () => {
+    modal.showModal();
+    picker.value = "";
+    picker.onchange();
+  };
+}
+</script>

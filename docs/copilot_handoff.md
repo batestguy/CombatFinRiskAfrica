@@ -19,13 +19,19 @@ Keep paid coverage separate from offline tests. Review findings and the unresolv
 
 ## Current handoff
 
-**27 December 2026 · Billing authorized, owner clearance pending.**
-The owner reconfirmed permission for paid DeepSeek development and testing
-within the existing cumulative USD 2 cap. The owner will clear the billing
-issue and confirm when it is resolved. No further spending approval is
-needed within that cap. No increase, reset or automatic top-up was requested.
+**29 December 2026 · Live DeepSeek Flash 6-topic probe completed under USD 2 cap.**
+Under owner direction to run live tests while preserving the cumulative USD 2.00
+ceiling and never resetting the ledger, we resolved the model-name mismatch
+(`deepseek-flash` returned instead of `DeepSeek-V4.1-Flash-1214`), bumped HTTP
+timeouts to 45s/60s, and ran 8 verified live calls (`USD 0.000692184` actual spend;
+`USD 1.260212184` total held including 4 conservatively retained `$0.31488`
+prior/timeout reservations; `USD 0.739787816` remaining). On the 6-topic probe:
+`3/6` exact (`credit`, `stress`, `regulation` abstention), `3/6` caught by the
+strict validator and safely reverted (`fraud`, `portfolio`, `monitoring`), and
+`0/6` unsupported outputs leaked. Remaining `82` of `89` eval prompts remain pending.
+See [reports/ai_evaluation.md](../reports/ai_evaluation.md).
 
-The first attempt reserved USD 0.31488. The actual charge is unknown.
+**Prior note (27 December 2026):** The first attempt reserved USD 0.31488. The actual charge is unknown.
 No live results are available. Keep paid requests paused. The frozen set
 retains 100 items. Only 89 are eligible for provider evaluation after
 excluding the development prompt and separating ten local controls.

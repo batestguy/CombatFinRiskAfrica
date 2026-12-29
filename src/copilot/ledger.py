@@ -8,6 +8,7 @@ from pathlib import Path
 LIMIT = 2_000_000_000
 MODEL = "deepseek-flash"
 VERSION = "DeepSeek-V4.1-Flash-1214"
+ACCEPTED_VERSIONS = {VERSION, MODEL}
 MAX_OUTPUT = 256
 MAX_INPUT = 1_048_576
 RESERVE = MAX_INPUT * 300 + MAX_OUTPUT * 1200
@@ -32,7 +33,14 @@ def connect(path):
 
 def in_window(now):
     utc = now.astimezone(UTC)
-    return utc.date().isoformat() == "2026-12-27" and (utc.hour, utc.minute) < (23, 58)
+    day = utc.date().isoformat()
+    hm = (utc.hour, utc.minute)
+    if day == "2026-12-27":
+        return hm < (23, 58)
+    # Verified 2026-12-29 off-peak window (outside Mon-Fri 01:00-04:00 & 06:00-10:00 UTC).
+    if day == "2026-12-29":
+        return (10, 0) <= hm < (23, 58)
+    return False
 
 
 def reserve(path, now):

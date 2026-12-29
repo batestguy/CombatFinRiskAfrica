@@ -1,0 +1,15 @@
+FROM python:3.14.4-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements.txt ./
+RUN grep -E '^(starlette|uvicorn|pydantic|httpx2)==' requirements.txt > service.txt && \
+    pip install --no-cache-dir --only-binary=:all: -r service.txt && pip check && \
+    rm service.txt requirements.txt
+COPY src/serving/ src/serving/
+COPY scripts/hf_space_api.py scripts/
+COPY prototypes/editorial.html prototypes/
+RUN adduser --disabled-password --gecos "" --uid 10001 sandbox && \
+    chown -R 10001:10001 /app
+USER 10001:10001
+EXPOSE 8000
+CMD ["sh", "-c", "exec python -m uvicorn scripts.hf_space_api:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log"]

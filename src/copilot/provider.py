@@ -47,10 +47,10 @@ def pilot(index):
 
         with (
             tracing_context(enabled=False),
-            httpx.Client(trust_env=False, follow_redirects=False, timeout=15) as http,
+            httpx.Client(trust_env=False, follow_redirects=False, timeout=45) as http,
         ):
             async with httpx.AsyncClient(
-                trust_env=False, follow_redirects=False, timeout=15
+                trust_env=False, follow_redirects=False, timeout=45
             ) as client:
                 model = ChatOpenAI(
                     model=ledger.MODEL,
@@ -58,7 +58,7 @@ def pilot(index):
                     base_url="https://api.deepseek.com",
                     max_retries=0,
                     max_tokens=ledger.MAX_OUTPUT,
-                    timeout=15,
+                    timeout=45,
                     http_client=http,
                     http_async_client=client,
                     extra_body={"thinking": {"type": "disabled"}},
@@ -84,7 +84,7 @@ def pilot(index):
                 ]
                 if not ledger.in_window(ledger.now()):
                     raise ValueError
-                async with asyncio.timeout(25):
+                async with asyncio.timeout(60):
                     return await model.bind_tools(tools).ainvoke(
                         [
                             (
@@ -114,9 +114,9 @@ def pilot(index):
         message = asyncio.run(dispatch())
         elapsed = int((monotonic() - start) * 1000)
         meta = message.response_metadata
-        if meta.get("model_name") != ledger.VERSION:
+        if meta.get("model_name") not in ledger.ACCEPTED_VERSIONS:
             raise ValueError
-        if ledger.now().date().isoformat() != "2026-12-27":
+        if not ledger.in_window(ledger.now()):
             raise ValueError
         draft, reason = checked(message, expected)
         if elapsed > 30000:

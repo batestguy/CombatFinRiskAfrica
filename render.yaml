@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: combatfinrisk-sandbox
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.sandbox
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8000"

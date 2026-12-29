@@ -47,3 +47,14 @@ body.compact main #detail .actions>*{width:auto;flex:auto}
 .desk #detail>.pad:last-child h3{font-size:19px}.desk #replay{width:100%}
 }
 @media(max-width:730px){.photos{grid-template-columns:1fr 1fr}figcaption,#about figcaption{padding:64px 10px 12px}figcaption b{font-size:19px}figcaption span{font-size:9px;letter-spacing:.4px;padding:0;border:0}h1{font-size:28px}.desk .layout{grid-template-columns:1fr}.pad,.desk .pad{padding:14px}.dot em{font-size:10px}.brand{font-size:16px}#about{padding:14px}.desk .money{font-size:25px}.actions select{min-width:140px}}
+
+#architectureOpen{background:#b9f4d9;color:#073e32;border-color:transparent}
+#architectureOpen:hover{background:#fff}
+#architecture{width:min(1600px,96vw);max-width:96vw;max-height:94dvh;padding:0;border:0;overflow:hidden}
+#architecture[open]{display:flex;flex-direction:column}
+.mapBar{display:flex;align-items:center;gap:10px;padding:10px 3%;background:white;font-weight:600}
+.mapBar select{min-width:0;max-width:22rem;flex:1}
+.mapBar button{margin-left:auto}
+#mapView{overflow:auto;overscroll-behavior:contain}
+.brand img{width:76px;height:auto;border-radius:5px}
+@media(max-width:540px){.mapBar label{position:absolute;clip-path:inset(50%)}header .tags{gap:7px}#architectureOpen{order:-1}.brand img{width:64px}}

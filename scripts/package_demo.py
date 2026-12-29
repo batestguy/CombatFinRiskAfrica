@@ -18,6 +18,11 @@ ASSETS = {
 }
 REPORTS = {
     "Decision brief": "reports/decision_brief.md",
+    "Metric inventory (Phase 4)": "docs/phase4_metric_inventory.md",
+    "Credit benchmark (Lending Club)": "reports/credit_benchmark.md",
+    "Credit readiness decision": "reports/credit_readiness_decision.md",
+    "Fraud network assessment": "reports/fraud_network_assessment.md",
+    "Hosted demo (Render free tier)": "docs/stage7_hosted_demo_proposal.md",
     "Assistant evaluation": "reports/ai_evaluation.md",
     "Stress scenarios": "reports/stress_test_report.md",
     "Monitoring rehearsal": "reports/synthetic_monitoring.md",

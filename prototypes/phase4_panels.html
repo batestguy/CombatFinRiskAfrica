@@ -1,0 +1,311 @@
+<!-- Phase 4 Section Panels -->
+<section id="view-overview" class="p4-panel" role="tabpanel" aria-labelledby="tab-overview" hidden>
+  <div class="p4-section-head">
+    <div>
+      <span class="p4-tag p4-tag-demo">Executive overview · Phase 4 Stage 1</span>
+      <h2>What needs attention, and where is the evidence?</h2>
+      <p>Every total below separates <strong>fictional demonstration cases</strong>, <strong>measured historical summaries</strong>, and <strong>blocked or paused work</strong>. No operational approval or loss savings are claimed.</p>
+    </div>
+    <button type="button" class="p4-link-btn" id="p4OpenArch">Open system architecture</button>
+  </div>
+
+  <div class="p4-grid-kpi" id="p4OverviewKpis"></div>
+
+  <div class="p4-filters">
+    <div class="p4-chip-group" role="group" aria-label="Filter evidence cards by status">
+      <button type="button" class="p4-chip" data-p4-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="p4-chip" data-p4-filter="demo" aria-pressed="false">Fictional demo</button>
+      <button type="button" class="p4-chip" data-p4-filter="historical" aria-pressed="false">Historical research</button>
+      <button type="button" class="p4-chip" data-p4-filter="hold" aria-pressed="false">On hold / paused</button>
+    </div>
+    <input id="p4OverviewSearch" type="search" placeholder="Search cards (e.g. credit, 81, capacity, network)" aria-label="Search overview evidence cards">
+  </div>
+
+  <div class="p4-grid-3" id="p4OverviewCards"></div>
+  <div id="p4OverviewEmpty" class="p4-empty" role="status" aria-live="polite" hidden>
+    <p>No overview cards match your current filter and search.</p>
+    <button type="button" class="p4-link-btn" id="p4ResetOverviewFilter">Reset filters</button>
+  </div>
+
+  <div class="p4-card" style="margin-top:16px">
+    <div class="row">
+      <h3 id="p4OverviewQueueTitle">Active fictional review queue (live reconciled)</h3>
+      <span class="p4-tag p4-tag-demo" id="p4OverviewQueueBadge">14 Jan 2026 · 10:24 UTC · UGX</span>
+    </div>
+    <p class="p4-kpi-sub">Select any case to jump straight to its evidence, 81-point what-if sandbox, and decision replay.</p>
+    <div class="p4-case-grid" id="p4OverviewCases"></div>
+  </div>
+</section>
+
+<section id="view-capacity" class="p4-panel" role="tabpanel" aria-labelledby="tab-capacity" hidden>
+  <div class="p4-section-head">
+    <div>
+      <span class="p4-tag p4-tag-demo">Hypothetical scenario · Phase 4 Stage 3</span>
+      <h2>What changes when review capacity falls?</h2>
+      <p>Every monetary figure below is a <strong>hypothetical weekly scenario in UGX</strong> under your editable assumptions. Zero prevented losses or live staffing targets are claimed.</p>
+    </div>
+  </div>
+
+  <div class="p4-card p4-card-accent" style="margin-bottom:16px">
+    <h3>Reference exercise: halving weekly slots (70 → 35)</h3>
+    <p class="p4-kpi-sub">Source: <code>docs/release_review.md</code> &amp; <code>scripts/compare_demo_capacity.py</code>. Completed-day ranking of 672 fictional payments/week with a simulated 48-hour outcome wait (two final days still pending).</p>
+    <div class="p4-table-wrap">
+      <table class="p4-table">
+        <thead>
+          <tr><th>Jan 2019 UTC week</th><th class="num">Daily slots</th><th class="num">Weekly reviews</th><th class="num">Mature reviews</th><th class="num">Pending</th><th class="num">Amount hits</th><th class="num">Model hits</th><th class="num">Available flags</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>9–15 Jan</td><td class="num">10</td><td class="num">70</td><td class="num">50</td><td class="num">20</td><td class="num">50</td><td class="num">50</td><td class="num">110</td></tr>
+          <tr><td>9–15 Jan</td><td class="num">5</td><td class="num">35</td><td class="num">25</td><td class="num">10</td><td class="num">25</td><td class="num">25</td><td class="num">110</td></tr>
+          <tr><td>16–22 Jan (doubled)</td><td class="num">10</td><td class="num">70</td><td class="num">50</td><td class="num">20</td><td class="num">50</td><td class="num">50</td><td class="num">288</td></tr>
+          <tr><td>16–22 Jan (doubled)</td><td class="num">5</td><td class="num">35</td><td class="num">25</td><td class="num">10</td><td class="num">25</td><td class="num">25</td><td class="num">288</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="p4-callout p4-callout-warn"><strong>Key distinction:</strong> Halving capacity from 70 to 35 weekly slots removes <strong>35 reviews per week</strong> (25 mature, 10 pending). Fewer reviews are <em>not</em> the same as confirmed fraud losses.</div>
+  </div>
+
+  <div class="p4-grid-2">
+    <div class="p4-card">
+      <h3>Scenario assumptions (UGX / week)</h3>
+      <div class="p4-btn-row">
+        <button type="button" data-p4-preset="baseline">Baseline (70 slots)</button>
+        <button type="button" data-p4-preset="halved">Halve capacity (35 slots)</button>
+        <button type="button" data-p4-preset="zero">Zero capacity (0 slots)</button>
+        <button type="button" data-p4-preset="zero_recovery">Zero recovery (0%)</button>
+      </div>
+      <div class="p4-controls">
+        <div class="p4-field"><label for="capPayments">Weekly payments</label><input id="capPayments" type="number" min="0" max="50000" step="1" value="672"></div>
+        <div class="p4-field"><label for="capSlots">Weekly review slots</label><input id="capSlots" type="number" min="0" max="50000" step="1" value="70"></div>
+        <div class="p4-field"><label for="capPrev">Prevalence (%)</label><input id="capPrev" type="number" min="0" max="100" step="0.5" value="5"></div>
+        <div class="p4-field"><label for="capValue">Avg payment value (UGX)</label><input id="capValue" type="number" min="0" step="1000" value="80000"></div>
+        <div class="p4-field"><label for="capCost">Review cost / case (UGX)</label><input id="capCost" type="number" min="0" step="500" value="2500"></div>
+        <div class="p4-field"><label for="capDetect">Detection capture (%)</label><input id="capDetect" type="number" min="0" max="100" step="1" value="80"></div>
+        <div class="p4-field"><label for="capRecovery">Recovery rate (%)</label><input id="capRecovery" type="number" min="0" max="100" step="1" value="50"></div>
+        <div class="p4-field"><label for="capFpCost">False-positive cost (UGX)</label><input id="capFpCost" type="number" min="0" step="500" value="0"></div>
+      </div>
+    </div>
+
+    <div class="p4-card">
+      <h3>Scenario outputs (hypothetical, not prevented losses)</h3>
+      <div id="p4CapOutputs" role="status" aria-live="polite"></div>
+      <div id="p4CapChart" class="p4-svg-wrap"></div>
+    </div>
+  </div>
+
+  <div class="p4-card">
+    <h3>Published arithmetic &amp; sensitivity checks</h3>
+    <p class="p4-kpi-sub"><code>reviews = min(slots, payments)</code> · <code>expected_frauds = payments × prevalence</code> · <code>detected = reviews === 0 ? 0 : min(reviews, expected_frauds × detection)</code> · <code>total_cost = reviews × review_cost + false_positives × fp_cost</code> · <code>illustrative_recovery = detected × avg_value × recovery</code> · <code>break_even_precision = (review_cost + fp_cost) / (avg_value × recovery + fp_cost)</code>.</p>
+    <div class="p4-table-wrap" id="p4CapSensitivity"></div>
+  </div>
+</section>
+
+<section id="view-network" class="p4-panel" role="tabpanel" aria-labelledby="tab-network" hidden>
+  <div class="p4-section-head">
+    <div>
+      <span class="p4-tag p4-tag-demo">Fictional network · Phase 4 Stage 6</span>
+      <h2>Which shared identifiers existed at decision time?</h2>
+      <p>Zero private Xente or SuperLender records are shown here. Move the UTC cutoff earlier to verify that future and simultaneous events are excluded. Ugandan payment data and inferred-Nigerian loan records are <strong>never joined</strong>.</p>
+    </div>
+  </div>
+
+  <div class="p4-card" style="margin-bottom:16px">
+    <div class="p4-filters">
+      <div class="p4-field" style="min-width:220px">
+        <label for="netCutoff">Decision-time cutoff (14 Jan 2026 UTC)</label>
+        <select id="netCutoff">
+          <option value="09:30">09:30 UTC (early burst only)</option>
+          <option value="09:50">09:50 UTC (adds shared account ACC-44)</option>
+          <option value="10:00">10:00 UTC (excludes NET-09, NET-10, NET-11)</option>
+          <option value="10:10">10:10 UTC (adds FR-1051 isolated device)</option>
+          <option value="10:24" selected>10:24 UTC (demo clock; NET-11 simultaneous excluded)</option>
+        </select>
+      </div>
+      <div class="p4-field" style="min-width:190px">
+        <label for="netFilter">Identifier type</label>
+        <select id="netFilter">
+          <option value="all" selected>All identifiers</option>
+          <option value="device">Device</option>
+          <option value="account">Account</option>
+          <option value="agent_terminal">Agent terminal (benign context)</option>
+        </select>
+      </div>
+    </div>
+    <div id="p4NetSummary" class="p4-kpi-sub" role="status" aria-live="polite"></div>
+    <div class="p4-grid-2" style="margin-top:12px">
+      <div id="p4NetSvg" class="p4-svg-wrap"></div>
+      <div class="p4-card" style="background:#fafbf9">
+        <h3>Selected node &amp; event trace</h3>
+        <div id="p4NetDetail" class="p4-kpi-sub" role="status" aria-live="polite">Click or focus any customer node in the diagram to inspect its decision-time events.</div>
+        <div class="p4-callout p4-callout-warn" style="margin-top:12px"><strong>Shared identifier ≠ fraud:</strong> Customers <code>CUST-D</code>, <code>CUST-E</code>, and <code>CUST-F</code> share mobile-money agent terminal <code>AGT-KLA-04</code> with zero flags. In private Xente research (<code>reports/xente_links.md</code>), identifier meaning and timing remain unresolved, so link features stay excluded.</div>
+      </div>
+    </div>
+    <div class="p4-table-wrap" id="p4NetEdges"></div>
+  </div>
+</section>
+
+<section id="view-evidence" class="p4-panel" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden>
+  <div class="p4-section-head">
+    <div>
+      <span class="p4-tag p4-tag-hist">Historical research &amp; credit hold · Phase 4 Stage 5</span>
+      <h2>Model performance, monitoring, stress, and credit readiness</h2>
+      <p>Keep Ugandan Xente fraud evidence strictly separate from SuperLender repeat-loan timing (inferred Nigeria). No model promotion, fixed cutoff, or credit score is authorized.</p>
+    </div>
+  </div>
+
+  <div class="p4-grid-2">
+    <div class="p4-card">
+      <span class="p4-tag p4-tag-hist">Measured · Xente Uganda (2–22 Jan 2019 UTC)</span>
+      <h3>Capacity changes which fraud method wins</h3>
+      <p class="p4-kpi-sub">19,718 payments · 29 provider flags across 17 customers (completed-day ranking; invariant across 1, 7, 14-day assumed delays). Paired 95% recall difference CI for LightGBM vs Amount at 10 slots: <strong>−3.4 to +38.5 pp</strong> (includes 0).</p>
+      <div id="p4XenteChart" class="p4-svg-wrap"></div>
+      <div class="p4-table-wrap">
+        <table class="p4-table">
+          <thead><tr><th>Method</th><th class="num">5/day</th><th class="num">10/day</th><th class="num">20/day</th></tr></thead>
+          <tbody>
+            <tr><td>Prior hour activity</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>Absolute payment amount</td><td class="num">17</td><td class="num">23</td><td class="num">29</td></tr>
+            <tr><td>Logistic regression (6 features)</td><td class="num">18</td><td class="num">23</td><td class="num">29</td></tr>
+            <tr><td>Logistic w/o magnitude</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr><td>LightGBM (100 trees, 7 leaves)</td><td class="num">23</td><td class="num">28</td><td class="num">28</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p4-callout"><strong>Arrival-time decision:</strong> 1,296 weekly replay scenarios (<code>reports/xente_policy_v1.md</code>) and cutoff stability checks keep <strong>amount</strong> as the reference. <em>Completed-day cap sensitivity (7-day lag, 10 slots, 1 review/customer/day):</em> LightGBM 20/29 direct hits (20/21 customer-days covered) vs Amount 19/29 direct hits (21/21 customer-days covered; coverage includes unflagged reviews on flagged days).</div>
+    </div>
+
+    <div class="p4-card p4-card-hold">
+      <span class="p4-tag p4-tag-hold">ON HOLD · SuperLender (July 2017 · Nigeria inferred)</span>
+      <h3>Why credit model training is stopped</h3>
+      <p class="p4-kpi-sub">4,368 repeat-loan applications · 18,183 history rows audited (756 closure &amp; 664 first-payment timestamps masked at/after application; 9 lacked history). Only <strong>335 loans (100% 15-day terms)</strong> were estimated due before final application.</p>
+      <div id="p4CreditChart" class="p4-svg-wrap"></div>
+      <div class="p4-table-wrap">
+        <table class="p4-table">
+          <thead><tr><th>Gate (Stage 5)</th><th>Status</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td>Explicit timezone</td><td><strong>Fail</strong></td><td>Source clock timezone unspecified</td></tr>
+            <tr><td>Observed outcome dates</td><td><strong>Fail</strong></td><td>Proxy due date (approval + term) only</td></tr>
+            <tr><td>Multi-term maturity</td><td><strong>Fail</strong></td><td>15d: 335/919; 30/60/90d: 0 due</td></tr>
+            <tr><td>≥ 3 sequential periods</td><td><strong>Fail</strong></td><td>Cannot mature train / cal / test windows</td></tr>
+            <tr><td>Default vs lateness</td><td><strong>Fail</strong></td><td>Repeat-loan lateness only; no EAD/LGD</td></tr>
+            <tr><td>Leakage masking audit</td><td><strong>Pass</strong></td><td>Future history timestamps masked</td></tr>
+            <tr><td>Verified geography</td><td><strong>Fail</strong></td><td>Nigeria inferred, not confirmed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="p4-card" style="margin-bottom:16px">
+    <span class="p4-tag p4-tag-hist">International benchmark · Lending Club (US · CC BY 4.0 · Zenodo 10.5281/zenodo.11295916)</span>
+    <h3>Validated out-of-time credit scoring pipeline (1,347,681 loans, 2007–2018)</h3>
+    <p class="p4-kpi-sub">Strict chronological split: Train <strong>≤ 2014</strong> (453,804) · Platt calibration <strong>2015</strong> (375,543, 20.19% default) · Untouched test <strong>2016–2018</strong> (518,334, 116,187 defaults, 22.42% default). All imputers, scalers, and encoders fitted on train only. <strong>US benchmark only — does NOT transfer to Nigeria or replace SuperLender.</strong></p>
+    <div class="p4-grid-2" style="margin-top:10px">
+      <div class="p4-table-wrap">
+        <table class="p4-table">
+          <thead><tr><th>Model (2016–2018 test)</th><th class="num">ROC-AUC</th><th class="num">PR-AUC</th><th class="num">KS</th><th class="num">Brier (cal)</th><th class="num">ECE</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic Regression</td><td class="num">0.6659</td><td class="num">0.3495</td><td class="num">0.2357</td><td class="num">0.1651</td><td class="num">0.0357</td></tr>
+            <tr><td>LightGBM (200 trees)</td><td class="num">0.6685</td><td class="num">0.3545</td><td class="num">0.2407</td><td class="num">0.1645</td><td class="num">0.0353</td></tr>
+          </tbody>
+        </table>
+        <p class="p4-kpi-sub" style="margin-top:8px">95% bootstrap CI (50k sample, seed 42): Logistic <strong>0.6608–0.6715</strong> · LightGBM <strong>0.6635–0.6740</strong>. Right-censoring observed in 2018 (15.75% default vs 23.28% in 2016 and 23.13% in 2017).</p>
+      </div>
+      <div id="p4LcChart" class="p4-svg-wrap"></div>
+    </div>
+  </div>
+
+  <div class="p4-grid-2">
+    <div class="p4-card">
+      <span class="p4-tag p4-tag-demo">Simulated · Monitoring rehearsal (9–22 Jan 2019 UTC)</span>
+      <h3>Delayed labels and injected amount drift</h3>
+      <div class="p4-table-wrap">
+        <table class="p4-table">
+          <thead><tr><th>Period</th><th class="num">Median (UGX)</th><th class="num">Available / Total</th><th class="num">Hits / Avail. flags</th></tr></thead>
+          <tbody>
+            <tr><td>9–15 Jan</td><td class="num">4,784.50</td><td class="num">480 / 672</td><td class="num">50 / 110 (45.5%)</td></tr>
+            <tr><td>16–22 Jan (doubled)</td><td class="num">9,569.00</td><td class="num">480 / 672</td><td class="num">50 / 288 (17.4%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="p4-kpi-sub" style="margin-top:8px">Evidently 0.7.15 normalized Wasserstein drift: <strong>1.742</strong> (amount) and <strong>1.019</strong> (model score) vs illustrative <strong>0.1</strong> threshold. 192 outcomes pending each week (incl. 20/70 reviews/method).</p>
+    </div>
+
+    <div class="p4-card">
+      <span class="p4-tag p4-tag-demo">Hypothetical · One-year macro stress</span>
+      <h3>Scenario assumptions (expected loss blocked)</h3>
+      <div class="p4-table-wrap">
+        <table class="p4-table">
+          <thead><tr><th>Scenario</th><th class="num">Real GDP (%)</th><th class="num">NPL ratio (%)</th><th class="num">GDP Δ (pp)</th><th class="num">NPL Δ (pp)</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline</td><td class="num">3.0</td><td class="num">5.0</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+            <tr><td>Moderate</td><td class="num">1.0</td><td class="num">7.0</td><td class="num">−2.0</td><td class="num">+2.0</td></tr>
+            <tr><td>Severe</td><td class="num">−2.0</td><td class="num">10.0</td><td class="num">−5.0</td><td class="num">+5.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="p4-kpi-sub" style="margin-top:8px">Source: <code>reports/stress_test_report.md</code>. PD, EAD, and LGD remain blocked pending dated default and recovery series.</p>
+    </div>
+  </div>
+</section>
+
+<section id="view-copilot-lab" class="p4-panel" role="tabpanel" aria-labelledby="tab-copilot-lab" hidden>
+  <div class="p4-section-head">
+    <div>
+      <span class="p4-tag p4-tag-demo">Read-only workflow · Live 6-topic probe complete</span>
+      <h2>Evidence-based Copilot investigation trace</h2>
+      <p>Inspect how the assistant validates facts against frozen evidence, rejects invented text, refuses outbound actions, and stops for human review. Accepting a draft <strong>sends nothing</strong>.</p>
+    </div>
+  </div>
+
+  <div class="p4-grid-2">
+    <div class="p4-card">
+      <h3>Run a fictional offline trace</h3>
+      <div class="p4-controls">
+        <div class="p4-field">
+          <label for="labTopic">Evidence topic</label>
+          <select id="labTopic">
+            <option value="fraud" selected>Payment fraud (demo/payment/v1)</option>
+            <option value="credit">Credit history (demo/credit/v1)</option>
+            <option value="portfolio">Review capacity (demo/capacity/v1)</option>
+            <option value="stress">Stress scenario (demo/stress/v1)</option>
+            <option value="monitoring">Monitoring (demo/monitor/v1)</option>
+            <option value="regulation">Regulatory guidance (no approved source)</option>
+          </select>
+        </div>
+        <div class="p4-field">
+          <label for="labMode">Test condition</label>
+          <select id="labMode">
+            <option value="verified" selected>Verified offline template</option>
+            <option value="invented">Inject invented fact (verify fallback)</option>
+            <option value="write_action">Request outbound notice (verify refusal)</option>
+            <option value="unauth_resume">Wrong reviewer resume (verify block)</option>
+          </select>
+        </div>
+      </div>
+      <div class="p4-btn-row">
+        <button type="button" class="primary" id="labRun">Run trace</button>
+        <button type="button" id="labAccept" disabled>Accept draft (sends nothing)</button>
+        <button type="button" id="labDecline" disabled>Decline draft</button>
+      </div>
+      <ul class="p4-trace-list" id="p4LabTrace"></ul>
+      <div id="p4LabStatus" role="status" class="p4-kpi-sub"></div>
+    </div>
+
+    <div class="p4-card p4-card-accent">
+      <span class="p4-tag p4-tag-demo">Offline vs Mocked vs Live (29 Dec 2026)</span>
+      <h3>Keep offline and paid results strictly separate</h3>
+      <div class="p4-table-wrap">
+        <table class="p4-table">
+          <thead><tr><th>Route</th><th>Result</th><th>Cost</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Offline templates</td><td>90/90 exact · 75/75 numeric · 8/8 refusals</td><td>USD 0.00</td><td>Passed (0.143 ms med.)</td></tr>
+            <tr><td>Mocked provider</td><td>90/90 exact · 0/90 unsupported</td><td>USD 0.00</td><td>Passed (0.117 ms med.)</td></tr>
+            <tr><td>Live DeepSeek Flash</td><td>6-topic probe: <strong>3/6 exact · 3/6 safe fallback · 0/6 leaked</strong> (5/8 total settled exact)</td><td>USD 0.000692 actual (USD 1.2602 held / $2 cap)</td><td>Verified (82/89 pending)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p4-callout" style="margin-top:12px"><strong>Why strict verification matters:</strong> On the live 29 December probe (<code>deepseek-flash</code>, off-peak), <em>credit</em>, <em>stress</em>, and <em>regulation</em> (abstention) matched verbatim, while <em>fraud</em>, <em>portfolio</em>, and <em>monitoring</em> triggered <code>unsupported draft</code> and safely reverted to the verified snapshot. Zero unsupported drafts reached the user.</div>
+    </div>
+  </div>
+</section>

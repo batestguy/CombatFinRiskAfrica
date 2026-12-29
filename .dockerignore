@@ -6,6 +6,7 @@
 !requirements-monitoring.txt
 !scripts/
 scripts/**
+!scripts/hf_space_api.py
 !scripts/demo_review.py
 !scripts/compose_api.py
 !scripts/smoke_compose.py
@@ -31,3 +32,5 @@ src/**
 prototypes/**
 !prototypes/editorial.html
 !src/serving/evidence.py
+!src/serving/sandbox.py
+!src/serving/whatif.py
