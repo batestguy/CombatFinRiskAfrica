@@ -6,9 +6,16 @@ How many flagged payments can a small review team investigate each day? This pro
 
 This research portfolio uses historical data for evaluation and fictional payments for the local demo. The [portfolio walkthrough](docs/portfolio_evidence.md) connects each skill to a case, study or design decision.
 
-[Watch the walkthrough demo](demo.mp4) · [Photo credits](docs/release_review.md#recording-credits) · [Decision brief](reports/decision_brief.md) · [Architecture](docs/architecture.md) · [Recovery](docs/runbook.md)
+## Try it live & watch the walkthrough
 
-[Open the public fictional demo](https://batestguy.github.io/CombatFinRiskAfrica/) · [Open the live interactive backend (Render free tier)](https://combatfinrisk-sandbox.onrender.com) · [Phase 4 assessment and roadmap](docs/phase_4.md)
+| Resource | Link | What it shows |
+|---|---|---|
+| Offline instant app (GitHub Pages) | [Open workspace](https://batestguy.github.io/CombatFinRiskAfrica/) | Full 6-tab risk intelligence workspace running offline in the browser, no sign-in required. |
+| Live interactive backend (Render free tier) | [Open live sandbox](https://combatfinrisk-sandbox.onrender.com) · [API docs](https://combatfinrisk-sandbox.onrender.com/docs) | Isolated per-visitor temporary SQLite database (30-min idle TTL), `$0/month`. |
+| Captioned walkthrough video (2:54) | [Watch on GitHub](demo.mp4) · [Direct stream / download](https://raw.githubusercontent.com/batestguy/CombatFinRiskAfrica/main/demo.mp4) | 20 self-explanatory captioned scenes covering all 6 tabs and system architecture (with background music). |
+| Architecture, brief & slides | [System architecture](docs/architecture.md) · [Interactive map](docs/system_architecture.html) · [Decision brief](reports/decision_brief.md) · [Slides (PDF)](docs/interview.pdf) · [Presenter deck (PPTX)](docs/interview.pptx) · [Photo credits](docs/release_review.md#recording-credits) | Technical design, executive summary, presentation slides, and image credits. |
+
+[Phase 4 assessment and roadmap](docs/phase_4.md) · [Recovery guide](docs/runbook.md)
 
 The Phase 4 Stages 1–8 workspace is built, verified, and published:
 Executive overview, What-if 81-point sandbox, Capacity & impact simulator,
@@ -51,16 +58,24 @@ python -m scripts.stress_demo
 
 ```mermaid
 flowchart LR
-    A[Fictional payment] --> B[Score and policy] --> C[Case] --> D[Human review]
-    C --> E[Read-only replay] --> F[Draft brief]
-    G[Private studies] --> H[Research evidence]
+    A[Offline 6-tab app<br/>GitHub Pages] --> C[Payment review,<br/>What-if 81, Capacity & Network]
+    B[Live backend sandbox<br/>Render free tier] --> C
+    C --> D[Replay & human review]
+    D --> E[Guarded AI Copilot<br/>schema & exact-fact gates]
+    F[Dual credit track:<br/>SuperLender ON HOLD +<br/>Lending Club US benchmark] --> A
+    F --> B
 ```
 
 ## Current status
 
-The [offline assistant](reports/ai_evaluation.md) covers six fixed topics.
-The first paid attempt left an unresolved reservation. Further calls are
-blocked. See the [handoff](docs/copilot_handoff.md) and [release review](docs/release_review.md).
+The [Copilot evaluation](reports/ai_evaluation.md) covers six fixed topics.
+Offline templates pass `90/90` checks (`$0`). On 29 December 2026, the live
+DeepSeek Flash (`deepseek-flash`) 6-topic probe completed under the `$2.00`
+cap: `3/6` exact matches, `3/6` altered drafts caught and safely reverted,
+and `0/6` leaked (`$0.000692` actual spend across 8 settled calls,
+`$1.2602` total held including prior conservative holds, `$0.74` remaining;
+`82/89` reworded prompts optional; ledger never reset). See the
+[handoff](docs/copilot_handoff.md) and [release review](docs/release_review.md).
 The [stress scenarios](reports/stress_test_report.md) use hypothetical assumptions.
 
 **Phase 3 Stage 2 covers local packaging and automated checks.**
@@ -116,11 +131,15 @@ approved. See the [review burden assessment](reports/operational_fairness.md)
 and [staffing assessment](reports/staffing_review.md) for limitations.
 
 The [operator and processing inventory](docs/processing_facts.md) supports
-the [independent review checklist](docs/clause_review.md). All five
-[register entries](docs/clause_register.csv) remain open. Keep completed
-working copies private. Independent technical review covered descriptive
-burden and the fictional workflow. Protected-group fairness, regulatory
-sign-off and incremental graph value remain unresolved. No live use is approved.
+the [independent review checklist](docs/clause_review.md). On 29 December
+2026, owner internal legal self-review was recorded across all five
+[register entries](docs/clause_register.csv) (`NG01`–`NG04`, `UG01`) —
+explicitly marked internal self-review, not external legal counsel. Formal
+counsel review and live operational safeguards remain required before any
+production use. Keep completed working copies private. Independent
+technical review covered descriptive burden and the fictional workflow.
+Protected-group fairness, regulatory sign-off and incremental graph value
+remain unresolved. No live use is approved.
 
 New outcome tables and charts remain private. The table
 below describes the previously released completed-day comparison.
@@ -130,17 +149,22 @@ The [January comparison](reports/xente_ranking.md) covers two rules, two logisti
 
 | Study | Evidence | Decision |
 |---|---|---|
-| SuperLender repeat loans | Only 335 of 4,368 loans were estimated due before the last application. All 335 had 15-day terms. Nigerian origin is inferred. | Hold training pending longer dated cohorts and reliable outcome timestamps. |
+| SuperLender repeat loans (Nigeria inferred) | Only 335 of 4,368 loans were estimated due before the last application. All 335 had 15-day terms. | **ON HOLD** pending longer dated cohorts and reliable outcome timestamps. |
+| Lending Club loans (US, CC BY 4.0) | `1,347,681` dated US loans ([Zenodo 10.5281/zenodo.11295916](https://zenodo.org/records/11295916)). Chronological split: Train `<=2014`, Platt calibration `2015`, untouched test `2016–2018` (`518,334` loans, `116,187` defaults). LightGBM AUC `0.6685` / Brier `0.1645` vs Logistic AUC `0.6659` / Brier `0.1651` (`6.4x` D1→D10 spread: `6.66%` to `42.66%`). | **International benchmark verified** ([report](reports/credit_benchmark.md)). US data only — does not transfer to Nigeria or replace SuperLender. |
 | Xente payments in Uganda | At 10 daily reviews LightGBM found 28 of 29 flags. Ranking by amount found 23. At 20 reviews amount found all 29 and LightGBM found 28. | Exploratory only. Just 17 customers had flags, and actual reporting delays are unknown. |
 
 The studies keep identities separate. Late settlement does not establish default. Fraud confirmation dates are unavailable.
 
 ## Run a local payment review
 
-Open [City portraits](prototypes/editorial.html) locally for the selected
-Lagos and Kampala layout. It rotates automatically across five themes on
-reload with a fixed 22% illustrated watermark. The [design notes](docs/dashboard_redesign.md)
-explain the private photo and news preview and the deferred Phase 3 automation.
+Open [City portraits](prototypes/editorial.html) locally for the full
+6-tab Phase 4 workspace (Executive overview, Payment review with the
+What-if 81 sandbox, Capacity & impact simulator, Fraud network, Model &
+credit evidence, and Copilot workflow) alongside the alternate
+[Investigation desk](prototypes/desk.html). It rotates automatically
+across five themes on reload with a fixed 22% illustrated watermark. The
+[design notes](docs/dashboard_redesign.md) explain the private photo and
+news preview and the deferred Phase 3 automation.
 
 Open the [design comparison](prototypes/compare.html) locally to switch
 between two independent offline prototypes. Both use fictional Ugandan
@@ -179,6 +203,11 @@ python -m pip install -r requirements.txt
 python -m pytest -q -p no:cacheprovider
 ```
 
+The current Phase 4 service and unit suite passes **137 passed, 11 skipped**
+in the pinned Python 3.14 `.venv`, plus 9 optional Playwright browser
+checks when Playwright and Edge are installed. The local 3-container Docker
+Compose stack is also verified through restart and shutdown.
+
 Tests use synthetic fixtures and require no private archives or paid services.
 
 For the optional browser checks, install `playwright==1.65.2` in the test
@@ -210,13 +239,26 @@ python scripts/xente_ranking.py
 
 The script regenerates two local aggregate CSVs. The Markdown report summarizes the results. Keep private inputs and generated tables out of version control.
 
+## Reproduce the international credit benchmark
+
+Use a separate Python 3.12 environment with the public CC BY 4.0 Lending Club
+archive from [Zenodo 10.5281/zenodo.11295916](https://zenodo.org/records/11295916)
+placed locally under `data/private/credit_benchmark/` (gitignored).
+
+```sh
+python scripts/credit_benchmark.py
+```
+
+This reproduces [reports/credit_benchmark.md](reports/credit_benchmark.md) and
+keeps raw data out of version control.
+
 ## Phases and stages
 
 | Phase | Stages | Status |
 |---|---|---|
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
-| 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
-| 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
+| 1 · Data and credit | Validate features and assess loan outcomes | SuperLender stays ON HOLD (only 335 matured 15-day loans); Lending Club US CC BY 4.0 benchmark verified separately. |
+| 2 · Fraud and review | Compare rankings, build case review and test decisions | Closed for research and local demo. Historical outcome timing and policy validation remain open. |
 | 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Complete for fictional demo + live 6-topic DeepSeek probe (`3/6` exact, `3/6` caught & reverted, `0/6` leaked; `$0.74` left under `$2` cap). `82/89` reworded prompts optional. |
 | 4 · Risk intelligence & hosting | 6-tab workspace, what-if, capacity sim, network, credit benchmark & Render sandbox | **Complete & live** on [GitHub Pages](https://batestguy.github.io/CombatFinRiskAfrica/) and [Render Free Tier](https://combatfinrisk-sandbox.onrender.com). SuperLender stays ON HOLD; Lending Club US benchmark verified. |
 
