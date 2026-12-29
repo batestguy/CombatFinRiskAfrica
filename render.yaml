@@ -1,11 +1,14 @@
 services:
   - type: web
     name: combatfinrisk-sandbox
-    runtime: docker
+    runtime: python
     plan: free
-    dockerfilePath: ./Dockerfile.sandbox
+    region: frankfurt
+    branch: main
+    buildCommand: "pip install --only-binary=:all: starlette==1.10.0 uvicorn==0.54.0 pydantic==2.14.3 httpx2==2.9.1"
+    startCommand: "python -m uvicorn scripts.hf_space_api:app --host 0.0.0.0 --port $PORT --no-access-log"
     healthCheckPath: /health
     autoDeploy: true
     envVars:
-      - key: PORT
-        value: "8000"
+      - key: PYTHON_VERSION
+        value: "3.14.4"

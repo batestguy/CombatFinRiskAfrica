@@ -18,3 +18,9 @@ guarantee a 30-minute case deadline.
 separate from the demo. Revisit a deployment decision only with dated labels,
 authorized use, a fresh evaluation and independent fairness and legal review.
 No measured savings, avoided losses or operational threshold follow from this work.
+
+## 29 December 2026 addendum
+
+- **International credit benchmark (separate from SuperLender):** Validated a forward-time pipeline on `1,347,681` US Lending Club loans (`CC BY 4.0`, untouched `2016–2018` test `n=518,334`): LightGBM AUC `0.6685` vs Logistic `0.6659` (`6.4×` D10/D1 spread). Does **not** transfer to Nigeria; SuperLender stays **ON HOLD**. See [credit_benchmark.md](credit_benchmark.md).
+- **Live Copilot 6-topic probe:** Verified `deepseek-flash` under the `$2` cap (`$0.000692` actual, `$1.2602` total held). `3/6` matched verbatim and `3/6` were caught by the strict validator and safely reverted (`0/6` leaked). See [ai_evaluation.md](ai_evaluation.md).
+- **Internal legal self-review & live sandbox:** Completed owner self-review for demo scope ([clause_review.md](../docs/clause_review.md) — not counsel), passed PostgreSQL 17 scoped clause check, and deployed the isolated free-tier backend on Render (`https://combatfinrisk-sandbox.onrender.com`) alongside GitHub Pages.

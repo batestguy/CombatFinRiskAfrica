@@ -19,19 +19,10 @@
 
 ### Open work and prerequisites
 
-- **Hosted assistant.** Keep using the offline templates. The prior request
-  at 09:56:18 UTC on 27 December has an unresolved USD 0.31488 reservation.
-  Follow the [pilot handoff](copilot_handoff.md) only when provider evidence
-  is available. Do not reset the ledger or use the benchmark to test access.
-- **Research.** Credit training needs dated outcomes across loan terms.
-  Preserve the completed Xente reserve. Any further fraud evaluation needs
-  separate untouched data. See the [decision brief](../reports/decision_brief.md).
-- **Regulatory answers.** Keep abstaining until qualified review clears
-  applicable sources under the [clause checklist](clause_review.md).
-- **Public demonstration.** No public service has been deployed. If requested,
-  confirm the destination and review the fictional assets for publication.
-  Keep the JJMB preview, news workflow, role credentials and private studies
-  outside the public build. Weekly searches remain disabled.
+- **Hosted assistant.** Live 6-topic probe complete (`3/6` exact, `3/6` caught & safely reverted, `0/6` leaked; `$0.000692` actual spend, `$1.2602` held of `$2.00` cap). Keep `82/89` remaining reworded prompts optional and never reset the ledger.
+- **Research.** SuperLender remains **ON HOLD** pending dated outcomes across loan terms. Separately, the Lending Club `CC BY 4.0` US benchmark (`1,347,681` loans, LightGBM AUC `0.6685`) validates the forward-time pipeline without transferring to Nigeria. Preserve the completed Xente reserve.
+- **Regulatory answers.** Owner internal self-review is complete for demo scope (`docs/clause_review.md`, not formal legal advice). Keep assistant abstentions until qualified counsel clears real clauses.
+- **Public demonstrations.** Two `$0/month` public deployments are live: GitHub Pages (`https://batestguy.github.io/CombatFinRiskAfrica/`) and Render Free Tier isolated backend (`https://combatfinrisk-sandbox.onrender.com`). Keep the news workflow, private studies, and local ledgers outside public builds. Weekly searches remain disabled.
 
 ## Phase 4 local delivery · 29 December 2026
 

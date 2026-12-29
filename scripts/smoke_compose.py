@@ -38,13 +38,19 @@ def main():
     with urlopen(base + "/", timeout=3) as response:
         if b'data-service="local"' not in response.read():
             raise RuntimeError("Connected dashboard missing")
+    with urlopen(base + "/health", timeout=3) as response:
+        if response.status != 200 or b'"ok"' not in response.read():
+            raise RuntimeError("Health endpoint check failed")
+    with urlopen(base + "/docs", timeout=3) as response:
+        if response.status != 200 or b"Fictional demo only" not in response.read():
+            raise RuntimeError("Docs endpoint check failed")
     try:
         with urlopen(base + "/queue", timeout=3):
             raise RuntimeError("Anonymous queue access unexpectedly succeeded")
     except HTTPError as exc:
         if exc.code != 401:
             raise
-    print("Dashboard available. Anonymous queue access rejected.")
+    print("Dashboard, health, docs available. Anonymous queue access rejected.")
     if args.case or args.restart:
         check_case(args.restart)
 

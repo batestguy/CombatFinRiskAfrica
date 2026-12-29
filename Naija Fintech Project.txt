@@ -6,8 +6,8 @@ MASTER PROJECT PLAN
 
 PROJECT STATUS
 Current phases      Phases 0–2 research complete under section 02. Credit fitness on hold.
-Current activity    Phase 4 Stages 1–8 built and verified locally. Awaiting owner gates.
-Next                Review Phase 4 human-intervention gates (publish, billing, credit data, legal, hosting).
+Current activity    Phases 0–4 complete, standardized, and live on GitHub Pages + Render Free Tier.
+Next                Optional: run remaining 82/89 live Copilot prompts or acquire dated Nigerian loan records.
 Overall status      Public fictional demo available. Paid and operational use on hold.
 Credit dataset      SuperLender selected for local study. Likely Nigeria.
 Fraud dataset       Xente selected for local study. Uganda.
@@ -1953,6 +1953,25 @@ Verified live over HTTPS: /health 200, /docs 200, / 200, unauth /queue 401,
 two isolated /sandbox/session sessions (5 cases each), cross-session 401,
 replay match, action isolation, and /sandbox/reset restoring 5 cases.
 Linked from Executive overview and README; GitHub Pages stays static fallback.
+
+2026-12-29 | End-to-end standardization, asset refresh, and cleanup
+Audited the full repository for stale pre-Phase-4 claims and old copies:
+- Updated docs/system_architecture.html and docs/architecture.md to show the
+  6-tab workspace, live 6-topic DeepSeek probe (3/6 exact, 3/6 reverted, 0/6
+  leaked), dual credit tracks (SuperLender ON HOLD + Lending Club US benchmark),
+  Stage 3/6 modules, and dual $0/month deployments (GitHub Pages + Render).
+- Aligned render.yaml to the live Render Python 3.14.4 Frankfurt service,
+  expanded scripts/smoke_compose.py with /health and /docs checks, and added
+  all Phase 4 tests and credit benchmark helper checks to .github/workflows/fictional.yml.
+- Updated AGENTS.md, README.md, docs/dashboard_redesign.md, docs/release_review.md,
+  reports/decision_brief.md, docs/presentation.html, and docs/clause_review.md.
+- Rebuilt prototypes/editorial.html & desk.html, 7-slide docs/interview.pptx &
+  docs/interview.pdf, 1-minute silent demo.mp4 (1.06 MB), local narrated
+  walkthrough/CombatFinRiskAfrica-Walkthrough.mp4 & Walkthrough.srt, and
+  CombatFinRiskAfrica.zip (2.73 MB).
+- Deleted superseded 12/27/2026 copies in data/private/ui-preview/ (kept
+  deepseek.html and all research folders), deleted unused combatfinrisk-sandbox:local
+  image (208 MB), and rebuilt/restarted the 3-container local Compose stack.
 
 19. References and Data Sources
 

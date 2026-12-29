@@ -49,7 +49,7 @@ checks leave the source and applicability questions above unresolved.
 
 ## Source check · 23 December 2026
 
-All five entries remain open. The dates below refer to the instruments,
+*(Historical source notes below — see 29 December 2026 self-review status table above for current fictional-demo status.)* The dates below refer to the instruments,
 not to the payment events. A publication date alone does not establish
 which rules governed a particular activity. No end date or complete
 amendment history has been established. Page numbers count PDF pages.

@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;color:#2e2332;background:#faf8fa;font:15px/1.35 "Segoe UI",Arial,sans-serif}
 header{background:#402039;color:white;padding:24px 3%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:4px solid #5fc7ae}
 h1{font:normal 38px Georgia,serif;margin:4px 0}header b{color:#b0eddc;letter-spacing:1.6px;font-size:13px}
-header p{max-width:480px;margin:0;color:#fff5fc;font-size:16px}
+header p{max-width:520px;margin:0;color:#fff5fc;font-size:16px}
 main{margin:0 auto;padding:16px 2.5%;max-width:2000px}
 section{display:grid;grid-template-columns:1.02fr repeat(5,minmax(0,1.2fr));align-items:stretch;gap:24px;padding:12px 0;border-bottom:1px solid #dcd6dc}
 .green{--tone:#075e54;--wash:#dcf2ec}.blue{--tone:#214f76;--wash:#e3eef9}.plum{--tone:#64385f;--wash:#f1e5ef}.amber{--tone:#8d490c;--wash:#fff0d4}
@@ -15,10 +15,10 @@ section div{padding:13px 12px;border-radius:7px;background:white;border:1px soli
 section div:first-of-type{background:var(--wash);border-color:var(--wash)}
 section div:not(:last-child):after{content:"→";font-size:22px;position:absolute;top:50%;right:-24px;width:22px;text-align:center;transform:translateY(-54%);color:var(--tone)}
 section b{display:block;margin-bottom:5px;color:var(--tone);font-size:16px}
-#lane03 div:nth-of-type(3){border:2px dashed #b66a22;background:#fff7e9}
+#lane03 div:nth-of-type(3){border:2px solid #075e54;background:#eef9f5}
 #lane03 div:nth-of-type(2):after,#lane03 div:nth-of-type(3):after{content:"⇢"}
 #lane03{padding-bottom:32px;position:relative}
-#lane03:after{content:"Offline route · Templates go directly to fact and source checks. The separate pilot sends only approved fictional evidence.";position:absolute;bottom:6px;left:17%;color:#804810;font-size:13px}
+#lane03:after{content:"Offline templates (90/90) run by default. Live DeepSeek 6-topic probe (3/6 exact, 3/6 caught & reverted, 0/6 leaked) proves strict validation is mandatory.";position:absolute;bottom:6px;left:17%;color:#075e54;font-size:13px}
 footer{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:18px 0 6px;font-size:14px}
 footer b{display:block;color:#633154;margin-bottom:4px}
 @media screen and (max-width:1200px){section{grid-template-columns:repeat(5,minmax(0,1fr))}h2{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:start;gap:14px}small{margin:0}#lane03:after{left:0}section{row-gap:10px}}
@@ -26,67 +26,67 @@ footer b{display:block;color:#633154;margin-bottom:4px}
 @page{size:1680px 1260px;margin:0}
 @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}}
 </style></head><body>
-<header><div><b>COMBATFINRISKAFRICA &nbsp; / &nbsp; SYSTEM ARCHITECTURE</b><h1>From payment to human review</h1></div>
-<p>The public demo runs in your browser. The local service saves case actions. Research models and the assistant cannot change a decision.</p></header>
+<header><div><b>COMBATFINRISKAFRICA &nbsp; / &nbsp; SYSTEM ARCHITECTURE · PHASE 4</b><h1>From payment to human review</h1></div>
+<p>GitHub Pages runs the instant offline 6-tab demo. Render free tier runs an isolated per-visitor SQLite backend. Research models and the assistant cannot change a decision.</p></header>
 <main>
 <section class="green" id="lane01">
-<h2><small>01 &nbsp; / &nbsp; Local service</small>Payment review</h2>
-<div><b>Fictional payments</b>Authorized submissions to the local service</div>
-<div><b>Starlette API</b>Role checks, input validation and retry protection</div>
-<div><b>Rules and policy</b>Amount, prior activity and list checks decide review</div>
-<div><b>SQLite case record</b>Decision, deadline, history and action receipts</div>
-<div><b>Human reviewer</b>Claim, refer, release or close. Replay the decision.</div>
+<h2><small>01 &nbsp; / &nbsp; Live sandbox + local</small>Payment review</h2>
+<div><b>Fictional payments</b>Canonical FR-1048..1052 cases and authorized submissions</div>
+<div><b>Starlette API</b>Bearer auth, /health, /docs, retries and per-visitor sandbox</div>
+<div><b>Rules + what-if copy</b>Amount, activity, velocity and list checks; 81-pt sandbox</div>
+<div><b>Isolated SQLite DB</b>Per-visitor ephemeral DB (30m TTL) or local persistent store</div>
+<div><b>Human reviewer</b>Claim, refer, release, close, reset and exact decision replay</div>
 </section>
 <section class="green" id="lane02">
 <h2><small>02 &nbsp; / &nbsp; Read only</small>Case assistance</h2>
 <div><b>Authorized case</b>Reviewer or lead requests a brief for an accessible case</div>
-<div><b>Replay check</b>Rebuild the decision from recorded evidence</div>
-<div><b>Evidence summary</b>Score, reasons, rule hits and prior payment count</div>
-<div><b>Draft notice</b>Fixed wording. A replay mismatch stops the brief.</div>
-<div><b>Human review</b>No automatic sending or changes to the case</div>
+<div><b>Replay check</b>Rebuild the decision from recorded evidence before drafting</div>
+<div><b>Evidence summary</b>Score, rule points vs independent triggers, prior count</div>
+<div><b>Draft notice</b>Fixed wording. Replay mismatch or invented fact stops draft.</div>
+<div><b>Human review</b>Interactive workflow trace. Accepting a draft sends nothing.</div>
 </section>
-<section class="amber" id="lane03">
-<h2><small>03 &nbsp; / &nbsp; Hosted call paused</small>Copilot pilot</h2>
-<div><b>Six fictional topics</b>Fixed questions and evidence. No payment notes.</div>
-<div><b>Choose one route</b>Offline templates by default. Only the pilot may call Flash.</div>
-<div><b>Hosted branch · paused</b>LangChain → DeepSeek Flash. Spending limit and usage checks.</div>
-<div><b>Fact and source checks</b>Pydantic validation. Reject mismatches and fall back.</div>
-<div><b>Review the draft</b>LangGraph pause in the demo. Browser snapshot is read only.</div>
+<section class="green" id="lane03">
+<h2><small>03 &nbsp; / &nbsp; Live 6-topic verified</small>Copilot evaluation</h2>
+<div><b>Six fictional topics</b>Fixed menu and frozen evidence. No payment notes sent.</div>
+<div><b>Choose one route</b>Offline templates (90/90, $0) default; live pilot opt-in</div>
+<div><b>DeepSeek Flash live</b>8 settled calls ($0.00069 actual, $1.2602 held / $2 cap)</div>
+<div><b>Fact &amp; citation check</b>Strict Pydantic gate caught 3/6 altered drafts safely</div>
+<div><b>Verified outcome</b>3/6 exact · 3/6 reverted · 0/6 leaked · 82/89 pending</div>
 </section>
 <section class="blue" id="lane04">
 <h2><small>04 &nbsp; / &nbsp; Fictional only</small>Training and recovery</h2>
-<div><b>Generated payments</b>Labelled fixtures with delayed outcomes</div>
-<div><b>Python 3.12 training</b>Logistic model and an amount benchmark</div>
+<div><b>Generated payments</b>Labelled fixtures with simulated 48-hour delayed outcomes</div>
+<div><b>Python 3.12 training</b>Logistic model and amount benchmark (70 → 35 capacity)</div>
 <div><b>MLflow registry</b>PostgreSQL 17 via local socket. Separate artifact volume.</div>
-<div><b>Evidently monitoring</b>Input and score drift checks. Simulated amount change.</div>
-<div><b>Restore version 1</b>Verify scores, rankings and selections. Rules stay separate.</div>
+<div><b>Evidently monitoring</b>Input and score drift checks on simulated doubled amounts</div>
+<div><b>Restore version 1</b>Verify 1,344 scores and 140 selections. Rules stay separate.</div>
 </section>
 <section class="plum" id="lane05">
-<h2><small>05 &nbsp; / &nbsp; Training on hold</small>Credit research</h2>
-<div><b>SuperLender</b>Repeat loans, July 2017. Nigerian origin inferred.</div>
-<div><b>Private preparation</b>Python checks and fingerprints local Parquet files</div>
-<div><b>DuckDB and dbt</b>Bronze raw views, silver typed records, gold features</div>
-<div><b>Decision-time audit</b>Only earlier, available history. One row per application.</div>
-<div><b>Timing report</b>Outcome availability remains uncertain. No credit model.</div>
+<h2><small>05 &nbsp; / &nbsp; Dual credit track</small>Credit readiness &amp; benchmark</h2>
+<div><b>SuperLender · HOLD</b>July 2017 (Nigeria inferred); 335/4,368 15-day loans only</div>
+<div><b>7-gate readiness</b>Blocks local training pending multi-term dated outcomes</div>
+<div><b>Lending Club · US</b>1,347,681 CC BY 4.0 loans (2007–2018), strict gitignored</div>
+<div><b>Forward-time pipeline</b>Train ≤2014 · Platt cal 2015 · Untouched test 2016–2018</div>
+<div><b>Benchmark verified</b>LightGBM AUC 0.6685 vs Logistic 0.6659 (6.4× D10/D1 lift)</div>
 </section>
 <section class="plum" id="lane06">
-<h2><small>06 &nbsp; / &nbsp; Private study</small>Fraud research</h2>
-<div><b>Xente · Uganda</b>Historical payments and separate customer identifiers</div>
-<div><b>Python checks</b>Schema, duplicate events, timing and prior activity</div>
-<div><b>January development</b>Compare amount, activity, logistic models and LightGBM</div>
-<div><b>February reserve</b>One completed comparison with amount. No further tuning.</div>
-<div><b>Local evidence</b>Capacity, stability and burden. No model promotion.</div>
+<h2><small>06 &nbsp; / &nbsp; Fraud + network</small>Fraud research &amp; scenarios</h2>
+<div><b>Xente · Uganda</b>Historical dev study (19,718 payments, 29 flags); Feb sealed</div>
+<div><b>Capacity comparison</b>Amount vs Logistic vs LightGBM at 5, 10 and 20 daily slots</div>
+<div><b>Weekly impact sim</b>70 → 35 review reduction and false-positive break-even math</div>
+<div><b>Past-only network</b>Fictional edges strictly &lt; cutoff; benign AGT-KLA-04 kiosk</div>
+<div><b>Separate studies</b>Zero joins between Ugandan payments and loan records</div>
 </section>
 <section class="blue" id="lane07">
-<h2><small>07 &nbsp; / &nbsp; Fictional demo</small>Release checks</h2>
-<div><b>Repository changes</b>Source, cleared summaries and fictional examples</div>
-<div><b>GitHub Actions</b>Service tests, mocked pilot, training and recovery</div>
-<div><b>Docker Compose</b>Local API, registry and database health checks</div>
-<div><b>Walkthrough</b>Payment replay, restart verification and rollback checks</div>
-<div><b>Portfolio release</b>GitHub Pages hosts the fictional demo. The API stays local.</div>
+<h2><small>07 &nbsp; / &nbsp; Dual live deploy</small>Release &amp; hosting</h2>
+<div><b>Repository checks</b>Public code, cleared aggregates and fictional fixtures only</div>
+<div><b>GitHub Actions CI</b>Service, Copilot, training and Docker Compose smoke tests</div>
+<div><b>Docker Compose local</b>API, registry and Postgres 17 verified on 127.0.0.1:8000</div>
+<div><b>GitHub Pages ($0)</b>Instant offline 6-tab demo with rotating themes &amp; logo</div>
+<div><b>Render Free Tier ($0)</b>combatfinrisk-sandbox.onrender.com (Frankfurt, isolated DB)</div>
 </section>
 <footer>
-<div><b>Local access</b>The browser starts with fictional cases. Connected operations require a role key. The API listens on 127.0.0.1 only. The public demo needs no sign-in.</div>
-<div><b>Research boundaries</b>Credit and fraud identities stay separate. Private records, fitted files and reserved results stay local. Stress scenarios are hypothetical.</div>
-<div><b>Evidence limits</b>PostgreSQL text search uses fictional clauses in a temporary test. No legal corpus is approved. Weekly news search is disabled.</div>
+<div><b>Access and isolation</b>GitHub Pages needs no sign-in or network calls. Render gives each visitor an ephemeral SQLite DB and distinct tokens (30m idle TTL).</div>
+<div><b>Research boundaries</b>Ugandan Xente, held SuperLender, and US Lending Club stay strictly separate. Private records, reserved CSV and ledgers never deploy.</div>
+<div><b>Legal self-review</b>Owner self-review completed for demo scope (not counsel). Postgres 17 scoped clause check passed. Assistant abstains pending legal clearance.</div>
 </footer></main></body></html>

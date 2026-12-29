@@ -3,12 +3,16 @@
 ## Current selection
 
 The owner selected [A · City portraits](../prototypes/editorial.html).
-It pairs Lagos, Nigeria with Kampala, Uganda. Both offline layouts start
-with Palm & Plum, white evidence panels and Strong (22%) background
-artwork. Adjust the theme and opacity independently without clearing the
-case or draft. Reloading restores the defaults. The [comparison](../prototypes/compare.html)
-opens both layouts. The local review service uses this same City portraits
-layout with a connection control enabled only on the local service page.
+It pairs Lagos, Nigeria with Kampala, Uganda in a six-tab Phase 4 workspace
+(Executive overview, Payment review with what-if sandbox, Capacity & impact,
+Fraud network, Model & credit evidence, and Copilot workflow). On reload,
+both offline layouts rotate automatically across five themes with a fixed
+22% illustrated watermark. The [comparison](../prototypes/compare.html)
+opens both layouts. The public static site runs on GitHub Pages
+(`https://batestguy.github.io/CombatFinRiskAfrica/`), and the isolated
+per-visitor backend runs on Render Free Tier
+(`https://combatfinrisk-sandbox.onrender.com`). The local review service
+uses this same City portraits layout.
 
 The repository uses original denomination drawings. A private preview
 uses naira photographs from [Ismail Seghosime](https://www.pexels.com/photo/currency-in-nigeria-5671470/)

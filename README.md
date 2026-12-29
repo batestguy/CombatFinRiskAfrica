@@ -138,9 +138,9 @@ The studies keep identities separate. Late settlement does not establish default
 ## Run a local payment review
 
 Open [City portraits](prototypes/editorial.html) locally for the selected
-Lagos and Kampala layout. It starts with Palm & Plum and a 22% illustrated
-watermark. The [design notes](docs/dashboard_redesign.md) explain the
-private photo and news preview and the deferred Phase 3 automation.
+Lagos and Kampala layout. It rotates automatically across five themes on
+reload with a fixed 22% illustrated watermark. The [design notes](docs/dashboard_redesign.md)
+explain the private photo and news preview and the deferred Phase 3 automation.
 
 Open the [design comparison](prototypes/compare.html) locally to switch
 between two independent offline prototypes. Both use fictional Ugandan
@@ -217,7 +217,8 @@ The script regenerates two local aggregate CSVs. The Markdown report summarizes 
 | 0 · Research | Check data quality, permissions and outcome timing | Timing audits complete. Fraud confirmation delays remain unknown. |
 | 1 · Data and credit | Validate features and assess loan outcomes | Shared checks underway. Credit training on hold. |
 | 2 · Fraud and review | Compare rankings, build case review and test decisions | Local fixes verified and integrity audit complete. Outcome timing and policy validation remain open. |
-| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Stages 1 and 2 passed for the fictional demo. Offline Stage 3 checks passed. Paid evaluation remains blocked. See the Stage 4 scenarios and Stage 5 recording above. |
+| 3 · Operations and delivery | Monitor results, test the Copilot and package the demo | Complete for fictional demo + live 6-topic DeepSeek probe (`3/6` exact, `3/6` caught & reverted, `0/6` leaked; `$0.74` left under `$2` cap). `82/89` reworded prompts optional. |
+| 4 · Risk intelligence & hosting | 6-tab workspace, what-if, capacity sim, network, credit benchmark & Render sandbox | **Complete & live** on [GitHub Pages](https://batestguy.github.io/CombatFinRiskAfrica/) and [Render Free Tier](https://combatfinrisk-sandbox.onrender.com). SuperLender stays ON HOLD; Lending Club US benchmark verified. |
 
 The project owner decides when each task starts. Tasks have no scheduled dates or duration estimates. Required checks still apply.
 

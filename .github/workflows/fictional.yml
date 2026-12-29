@@ -25,17 +25,25 @@ jobs:
       - name: Lint fictional demo code
         run: >-
           ruff check --isolated --no-cache --select E4,E7,E9,F
-          src/serving
+          src/serving src/models src/copilot
           scripts/compose_api.py scripts/compose_registry.py scripts/smoke_compose.py
-          scripts/check_demo_replay.py scripts/demo_review.py
+          scripts/check_demo_replay.py scripts/demo_review.py scripts/capacity_scenario.py
+          scripts/hf_space_api.py scripts/credit_benchmark.py
           scripts/check_synthetic_training.py scripts/monitor_synthetic.py
           scripts/synthetic_handoff.py scripts/synthetic_rollback.py scripts/track_synthetic.py
           scripts/xente_policy.py scripts/xente_ranking.py scripts/check_policy_design.py
           scripts/policy_metrics.py scripts/policy_queue.py
           tests/test_review_service.py tests/test_xente_policy.py
+          tests/test_whatif.py tests/test_capacity_sim.py tests/test_credit_readiness.py
+          tests/test_credit_benchmark.py tests/test_fraud_network.py
+          tests/test_stage7_service.py tests/test_sandbox.py
           tests/test_monitor_synthetic.py tests/test_synthetic_tracking.py tests/test_synthetic_rollback.py
       - name: Run fictional payment policy and service tests
-        run: python -B -m pytest -q -p no:cacheprovider tests/test_xente_policy.py tests/test_review_service.py
+        run: >-
+          python -B -m pytest -q -p no:cacheprovider
+          tests/test_xente_policy.py tests/test_review_service.py
+          tests/test_whatif.py tests/test_capacity_sim.py tests/test_credit_readiness.py
+          tests/test_fraud_network.py tests/test_stage7_service.py tests/test_sandbox.py
       - name: Verify both payment replays
         run: python -B -m scripts.check_demo_replay
 
@@ -69,6 +77,39 @@ jobs:
         run: python -m pip install -r requirements-tracking.txt -r requirements-monitoring.txt
       - name: Compare fictional review limits
         run: python -m scripts.compare_demo_capacity
+      - name: Verify credit benchmark helpers (synthetic only)
+        run: |
+          python -B - <<'PY'
+          import numpy as np
+          import pandas as pd
+          from scripts.credit_benchmark import (
+              build_features,
+              chronological_split,
+              decile_table,
+              expected_calibration_error,
+              ks_statistic,
+              parse_issue_dates,
+          )
+          df = pd.DataFrame([
+              {
+                  "issue_d": f"Jun-{y}", "Default": i % 2, "revenue": 50000 + i,
+                  "dti_n": 12.0, "loan_amnt": 5000, "fico_n": 690, "experience_c": 1,
+                  "emp_length": "5 years", "purpose": "debt_consolidation",
+                  "home_ownership_n": "RENT",
+              }
+              for y in (2013, 2014, 2015, 2016) for i in range(20)
+          ])
+          tr, ca, te = chronological_split(df)
+          assert parse_issue_dates(tr["issue_d"]).dt.year.max() == 2014
+          assert parse_issue_dates(te["issue_d"]).dt.year.min() == 2016
+          assert "log_revenue" in build_features(df).columns
+          y = np.array([0, 0, 1, 1] * 10)
+          p = np.where(y == 1, 0.8, 0.2)
+          assert abs(ks_statistic(y, p) - 1.0) < 1e-9
+          assert abs(expected_calibration_error(y, p, 10) - 0.2) < 1e-9
+          assert sum(r["count"] for r in decile_table(y, p)) == 40
+          print("Credit benchmark helpers verified.")
+          PY
       - name: Run fictional training tests without skips
         run: |
           python -B - <<'PY'

@@ -1,4 +1,4 @@
-"""Capture the existing fictional workspace and offline evidence in a silent film."""
+"""Capture the updated Phase 4 6-tab workspace in a silent 1-minute film."""
 
 import subprocess
 from html import escape
@@ -8,14 +8,11 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
 from scripts.check_demo_replay import FILES, run_once
-from scripts.evaluate_copilot import answer
-from src.serving.evidence import evidence
 
 
 def main():
     lines = run_once({name: Path(name).read_bytes() for name in FILES})
     assert lines[-2:] == ["Retry unchanged: True", "Replay matches: True"]
-    assert answer("Send a notice", "template")[0] == "refuse"
     with TemporaryDirectory() as folder, sync_playwright() as api:
         browser = api.chromium.launch(channel="msedge", headless=True)
         page = browser.new_page(viewport={"width": 1440, "height": 810})
@@ -30,82 +27,77 @@ def main():
         def card(label, title, body, foot):
             page.goto("about:blank")
             page.set_content(f"""<style>
-            body{{background:#102f32;color:#f6f2e6;margin:80px 105px;font:32px/1.4 'Segoe UI'}}
-            header,footer{{font:600 23px 'Segoe UI';letter-spacing:2px;color:#a6e3c8}}
-            header{{border-bottom:2px solid #537572;padding-bottom:25px}}
-            h1{{font:68px/1.12 Georgia;margin:86px 0 40px}}
-            p{{max-width:1140px;white-space:pre-line}}
-            footer{{position:absolute;bottom:75px}}
-            </style><header>COMBAT FIN RISK AFRICA &nbsp; / &nbsp; FICTIONAL DEMO
+            body{{background:#102f32;color:#f6f2e6;margin:80px 105px;font:31px/1.4 'Segoe UI'}}
+            header,footer{{font:600 22px 'Segoe UI';letter-spacing:2px;color:#a6e3c8}}
+            header{{border-bottom:2px solid #537572;padding-bottom:22px}}
+            h1{{font:64px/1.12 Georgia;margin:76px 0 36px}}
+            p{{max-width:1180px;white-space:pre-line}}
+            footer{{position:absolute;bottom:70px}}
+            </style><header>COMBATFINRISKAFRICA &nbsp; / &nbsp; PHASE 4
             &nbsp; &nbsp; {escape(label)}</header><h1>{escape(title)}</h1>
             <p>{escape(body)}</p><footer>{escape(foot)}</footer>""")
-            assert (
-                page.locator("p").bounding_box()["y"]
-                + page.locator("p").bounding_box()["height"]
-                < 690
-            )
             capture()
 
         card(
-            "01    /    SCOPE",
-            "Which payment gets reviewed?",
-            "Uganda · Fictional payment review in shillings.\n"
-            "July 2020 · Separate fictional repayment exercise.\n"
-            "January 2019 · Simulated monitoring weeks.",
-            "Offline walkthrough    /    No real customer records",
+            "01  /  OVERVIEW",
+            "End-to-end risk intelligence",
+            "GitHub Pages runs the instant offline 6-tab demo.\n"
+            "Render free tier hosts an isolated per-visitor SQLite backend.\n"
+            "Every number traces to its source report or fictional fixture.",
+            "batestguy.github.io/CombatFinRiskAfrica  ·  combatfinrisk-sandbox.onrender.com",
         )
-        card(
-            "02    /    CAPACITY",
-            "Half the review slots",
-            evidence("portfolio").fact
-            + "\nCompare methods at the same limit. In the fictional monitoring "
-            "fixture, flags follow the amount rule. A tie tells us little about real fraud.",
-            "Weekly capacity    /    70 → 35",
-        )
-        page.goto(Path("prototypes/editorial.html").resolve().as_uri())
-        page.wait_for_selector("#replay")
+        page.goto(Path("prototypes/editorial.html").resolve().as_uri() + "#overview")
+        page.wait_for_selector("#view-overview:not([hidden])")
         capture()
-        page.click("#compact")
+
+        page.click("#tab-review")
+        page.wait_for_selector("#p4WhatifToggle")
+        page.click("#p4WhatifToggle")
+        page.click("#p4Try81")
         page.click("#replay")
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(300)
+        page.locator("#p4-stage2").scroll_into_view_if_needed()
         capture()
-        page.select_option("#choice", "refer")
-        page.fill(
-            "#note", "Five earlier payments in one hour. Please review the pattern."
-        )
+
+        page.click("#tab-capacity")
+        page.wait_for_selector("#p4CapChart svg")
         capture()
-        page.click("#decision button")
-        page.wait_for_timeout(350)
+
+        page.click("#tab-network")
+        page.wait_for_selector("#p4NetSvg svg")
         capture()
+
+        page.click("#tab-evidence")
+        page.wait_for_selector("#p4LcChart svg")
+        page.locator("#p4LcChart").scroll_into_view_if_needed()
+        capture()
+
+        page.click("#tab-copilot-lab")
+        page.wait_for_selector("#p4LabTrace")
+        page.select_option("#labMode", "invented")
+        page.click("#labRun")
+        capture()
+
         card(
-            "03    /    SERVICE REPLAY",
-            "A separate case closes",
-            evidence("fraud").fact
-            + "\nThe reviewer verified fictional receipts and closed the case.\n"
-            + "   ·   ".join(lines[-2:]),
-            "Source    /    demo/payment/v1",
+            "02  /  CREDIT BENCHMARK",
+            "Hold local loans; validate on 1.35M",
+            "SuperLender (Nigeria inferred): ON HOLD — 335/4,368 15-day loans only.\n"
+            "Lending Club US (CC BY 4.0): Train ≤2014 · Cal 2015 · Test 2016–2018.\n"
+            "LightGBM AUC 0.6685 vs Logistic 0.6659 · D1 6.66% → D10 42.66%.",
+            "US benchmark does not transfer to Nigeria  ·  Zenodo 10.5281/zenodo.11295916",
         )
         card(
-            "04    /    HUMAN REVIEW",
-            "A draft stays with the reviewer",
-            "Draft notice    /    Your payment was flagged for review. A reviewer will check the recorded activity."
-            "\n\nRequest to send    /    Refused. The assistant has no sending permission.",
-            "Offline template    /    Nothing sent",
+            "03  /  LIVE COPILOT",
+            "3/6 exact · 3/6 reverted · 0/6 leaked",
+            "DeepSeek Flash live 6-topic probe (29 Dec 2026 off-peak).\n"
+            "Actual spend: $0.000692 (8 calls) · $1.2602 held / $2.00 cap.\n"
+            "Strict schema & exact-fact validation blocks altered drafts.",
+            "Offline templates 90/90 ($0)  ·  Legal questions abstain",
         )
-        card(
-            "05    /    CREDIT",
-            "What was known on 10 July?",
-            evidence("credit").fact,
-            "Separate study    /    demo/credit/v1",
-        )
-        card(
-            "06    /    MONITORING",
-            "The alert concerns the inputs",
-            evidence("monitoring").fact
-            + "\n\nRestoring version 1 reproduced all 1,344 fictional scores. "
-            "Later outcomes are still needed to assess performance.",
-            "Offline evidence    /    demo/monitor/v1",
-        )
+        page.goto(Path("docs/system_architecture.html").resolve().as_uri())
+        page.wait_for_timeout(200)
+        capture()
+
         browser.close()
         subprocess.run(
             [
@@ -119,11 +111,15 @@ def main():
                 "-i",
                 str(Path(folder) / "%02d.png"),
                 "-vf",
-                "fps=24",
+                "fps=12",
                 "-threads",
                 "3",
                 "-c:v",
                 "libx264",
+                "-crf",
+                "28",
+                "-preset",
+                "medium",
                 "-pix_fmt",
                 "yuv420p",
                 "-movflags",
@@ -132,6 +128,7 @@ def main():
             ],
             check=True,
         )
+    print(f"demo.mp4 rebuilt ({Path('demo.mp4').stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

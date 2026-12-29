@@ -27,8 +27,7 @@ For the current handoff see section 18 and docs/release_review.md.
 Verify hosted checks against the exact revision being handed over.
 Rebuild the portable presentation with python -m scripts.package_demo
 after both prototypes. See README.md for the packaging environment.
-Read docs/release_review.md. Paid calls remain blocked by unresolved usage.
-See reports/ai_evaluation.md. Do not reset the ledger or retry.
+Read docs/release_review.md. Phase 4 Stages 1–8 are built and live on GitHub Pages and Render Free Tier (combatfinrisk-sandbox.onrender.com). Live DeepSeek 6-topic probe completed (3/6 exact, 3/6 caught & reverted, 0/6 leaked; $0.74 left under $2 cap). Do not reset the ledger. Lending Club CC BY 4.0 international credit benchmark is verified separately while SuperLender stays ON HOLD. Owner internal legal self-review is recorded in docs/clause_review.md (not counsel).
 Read docs/copilot_handoff.md before Copilot work, docs/compose_demo.md for packaging,
 reports/stage1_closeout.md and docs/synthetic_checks.md for the
 release checks. Keep training and
