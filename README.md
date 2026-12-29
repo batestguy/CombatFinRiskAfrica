@@ -6,7 +6,7 @@ How many flagged payments can a small review team investigate each day? This pro
 
 This research portfolio uses historical data for evaluation and fictional payments for the local demo. The [portfolio walkthrough](docs/portfolio_evidence.md) connects each skill to a case, study or design decision.
 
-[Watch the one-minute demo](demo.mp4) · [Photo credits](docs/release_review.md#recording-credits) · [Decision brief](reports/decision_brief.md) · [Architecture](docs/architecture.md) · [Recovery](docs/runbook.md)
+[Watch the walkthrough demo](demo.mp4) · [Photo credits](docs/release_review.md#recording-credits) · [Decision brief](reports/decision_brief.md) · [Architecture](docs/architecture.md) · [Recovery](docs/runbook.md)
 
 [Open the public fictional demo](https://batestguy.github.io/CombatFinRiskAfrica/) · [Open the live interactive backend (Render free tier)](https://combatfinrisk-sandbox.onrender.com) · [Phase 4 assessment and roadmap](docs/phase_4.md)
 
