@@ -12,10 +12,22 @@ This research portfolio uses historical data for evaluation and fictional paymen
 |---|---|---|
 | Offline instant app (GitHub Pages) | [Open workspace](https://batestguy.github.io/CombatFinRiskAfrica/) | Full 6-tab risk intelligence workspace running offline in the browser, no sign-in required. |
 | Live interactive backend (Render free tier) | [Open live sandbox](https://combatfinrisk-sandbox.onrender.com) · [API docs](https://combatfinrisk-sandbox.onrender.com/docs) | Isolated per-visitor temporary SQLite database (30-min idle TTL), `$0/month`. |
-| Captioned walkthrough video (2:54) | [Watch on GitHub](demo.mp4) · [Direct stream / download](https://raw.githubusercontent.com/batestguy/CombatFinRiskAfrica/main/demo.mp4) | 20 self-explanatory captioned scenes covering all 6 tabs and system architecture (with background music). |
+| Captioned walkthrough video (2:54) | **[Download MP4 (4.8 MB)](https://github.com/batestguy/CombatFinRiskAfrica/raw/main/demo.mp4?download=true)** · [Watch on GitHub](demo.mp4) · [Stream in browser](https://raw.githubusercontent.com/batestguy/CombatFinRiskAfrica/main/demo.mp4) | 20 self-explanatory captioned scenes covering all 6 tabs and system architecture (with background music). |
 | Architecture, brief & slides | [System architecture](docs/architecture.md) · [Interactive map](docs/system_architecture.html) · [Decision brief](reports/decision_brief.md) · [Slides (PDF)](docs/interview.pdf) · [Presenter deck (PPTX)](docs/interview.pptx) · [Photo credits](docs/release_review.md#recording-credits) | Technical design, executive summary, presentation slides, and image credits. |
 
 [Phase 4 assessment and roadmap](docs/phase_4.md) · [Recovery guide](docs/runbook.md)
+
+## Walkthrough video & screenshots
+
+[![Download the 2:54 captioned Phase 4 walkthrough video (4.8 MB MP4)](docs/screenshots/walkthrough_thumb.png)](https://github.com/batestguy/CombatFinRiskAfrica/raw/main/demo.mp4?download=true)
+
+**[Download Walkthrough Video (MP4, 4.8 MB)](https://github.com/batestguy/CombatFinRiskAfrica/raw/main/demo.mp4?download=true)** · **[Stream in Browser](https://raw.githubusercontent.com/batestguy/CombatFinRiskAfrica/main/demo.mp4)** · **[View Video on GitHub](demo.mp4)**
+
+| Executive Overview & 6-Tab Workspace | Payment Review & What-If 81 Sandbox |
+|---|---|
+| ![Executive Overview showing the 6-tab Phase 4 workspace](docs/screenshots/01_overview.png) | ![Payment Review showing case FR-1048 and What-If 81 sandbox](docs/screenshots/02_payment_whatif.png) |
+| **International Credit Benchmark (1.35M Lending Club Loans)** | **Seven-Lane System Architecture** |
+| ![Lending Club out-of-time metrics and default rate decile chart](docs/screenshots/03_credit_benchmark.png) | ![Seven-lane CombatFinRiskAfrica system architecture diagram](docs/screenshots/04_architecture.png) |
 
 The Phase 4 Stages 1–8 workspace is built, verified, and published:
 Executive overview, What-if 81-point sandbox, Capacity & impact simulator,
