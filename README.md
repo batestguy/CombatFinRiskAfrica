@@ -8,7 +8,7 @@ This research portfolio uses historical data for evaluation and fictional paymen
 
 [Watch the one-minute demo](demo.mp4) · [Photo credits](docs/release_review.md#recording-credits) · [Decision brief](reports/decision_brief.md) · [Architecture](docs/architecture.md) · [Recovery](docs/runbook.md)
 
-[Open the public fictional demo](https://batestguy.github.io/CombatFinRiskAfrica/) · [Phase 4 assessment and proposed roadmap](docs/phase_4.md)
+[Open the public fictional demo](https://batestguy.github.io/CombatFinRiskAfrica/) · [Open the live interactive backend (Render free tier)](https://combatfinrisk-sandbox.onrender.com) · [Phase 4 assessment and roadmap](docs/phase_4.md)
 
 The Phase 4 Stages 1–8 workspace is built, verified, and published:
 Executive overview, What-if 81-point sandbox, Capacity & impact simulator,

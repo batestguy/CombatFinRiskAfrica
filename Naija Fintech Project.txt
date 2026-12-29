@@ -1945,6 +1945,15 @@ free-tier credit scoring benchmark):
   locally in Docker (health, docs, 401 unauth, 2 isolated sessions, replay,
   cross-session 401, action isolation, reset). Ready for Render Blueprint deploy.
 
+2026-12-29 | Live Render free-tier sandbox deployed and verified
+After owner completed Render browser login, created and deployed
+combatfinrisk-sandbox (srv-dcprj6nlot8c739ef5cg, plan: free, region: frankfurt,
+Python 3.14.4) at https://combatfinrisk-sandbox.onrender.com from main.
+Verified live over HTTPS: /health 200, /docs 200, / 200, unauth /queue 401,
+two isolated /sandbox/session sessions (5 cases each), cross-session 401,
+replay match, action isolation, and /sandbox/reset restoring 5 cases.
+Linked from Executive overview and README; GitHub Pages stays static fallback.
+
 19. References and Data Sources
 
 Catalogue leads reviewed 2026-12-20. Links identify sources, not permission.

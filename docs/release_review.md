@@ -39,7 +39,7 @@ All Phase 4 Stages 1–8 work is built and verified:
 - **Live DeepSeek Flash (`deepseek-flash`):** `8` verified settled calls (`USD 0.000692184` actual; `USD 1.260212184` total held / `$2.00` cap); 6-topic probe matched `3/6` verbatim (`credit`, `stress`, `regulation` abstention) and safely caught & reverted `3/6` (`fraud`, `portfolio`, `monitoring`; `0/6` leaked).
 - **International credit benchmark (`CC BY 4.0`, Zenodo `10.5281/zenodo.11295916`):** `1,347,681` US Lending Club loans (`2007–2018`), untouched `2016–2018` test (`n=518,334`): Logistic AUC `0.6659`, LightGBM AUC `0.6685` (6.4× D10/D1 spread). SuperLender remains **ON HOLD**.
 - **Owner internal legal self-review:** Completed in `docs/clause_register.csv` & `docs/clause_review.md` (not formal legal advice); PostgreSQL 17 scoped clause test passed.
-- **Free-tier isolated sandbox:** `src/serving/sandbox.py`, `Dockerfile.sandbox`, and `render.yaml` verified in local Docker (HF Docker Spaces returned `402 PRO-only`; ready for `$0/month` Render Blueprint deploy).
+- **Free-tier isolated sandbox:** LIVE at [https://combatfinrisk-sandbox.onrender.com](https://combatfinrisk-sandbox.onrender.com) (`$0/month` Render Free Tier, Frankfurt, `srv-dcprj6nlot8c739ef5cg`). Verified live over HTTPS (health, docs, 401 unauth, 2 isolated sessions, replay, cross-session 401, action isolation, reset). GitHub Pages remains the static fallback.
 - **Portable archive:** `CombatFinRiskAfrica.zip` embeds all updated reports including `reports/credit_benchmark.md`.
 
 ## Portable presentation · 27 December 2026

@@ -1,7 +1,10 @@
-# Stage 7 · Isolated hosted fictional demo (free-tier container ready)
+# Stage 7 · Isolated hosted fictional demo (LIVE on Render Free Tier)
 
-**Status — container built and verified locally (29 December 2026); ready for free-tier Render Blueprint deploy.**
-Hugging Face Docker Spaces returned `402 Payment Required` (Docker/Gradio on `cpu-basic` now requires PRO), so the `$0/month` container target is **Render Free Tier** (`render.yaml` + `Dockerfile.sandbox`). GitHub Pages (`https://batestguy.github.io/CombatFinRiskAfrica/`) remains the live `$0/month` zero-network static fallback.
+**Status — deployed and verified live (29 December 2026).**
+- **Live interactive backend (`$0/month` Render Free Tier, Frankfurt):** [https://combatfinrisk-sandbox.onrender.com](https://combatfinrisk-sandbox.onrender.com) (service `srv-dcprj6nlot8c739ef5cg`, Python `3.14.4`, `plan: free`, auto-sleeps when idle and wakes on demand)
+- **Live static fallback (`$0/month` GitHub Pages):** [https://batestguy.github.io/CombatFinRiskAfrica/](https://batestguy.github.io/CombatFinRiskAfrica/)
+
+Verified end-to-end over HTTPS on the live URL: `/health` (`200`), `/docs` (`200`), `/` (`200`), anonymous `/queue` (`401`), two isolated `/sandbox/session` sessions seeded with 5 fictional cases, replay match, cross-session token rejection (`401`), mutation isolation, and `/sandbox/reset` restoring 5 cases.
 
 ## What is built and verified locally
 
